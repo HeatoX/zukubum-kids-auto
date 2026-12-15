@@ -64,15 +64,25 @@ _DANGLING_ES = {
 
 def _fuente(tam):
     tam = max(12, int(tam))
-    win = Path(r"C:\Windows\Fonts")
-    for fn in ("ariblk.ttf", "trebucbd.ttf", "segoeuib.ttf", "arialbd.ttf"):
-        p = win / fn
+    candidates = [
+        Path(r"C:\Windows\Fonts\ariblk.ttf"),
+        Path(r"C:\Windows\Fonts\trebucbd.ttf"),
+        Path(r"C:\Windows\Fonts\segoeuib.ttf"),
+        Path(r"C:\Windows\Fonts\arialbd.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+    ]
+    for p in candidates:
         if p.exists():
             try:
                 return ImageFont.truetype(str(p), tam)
             except Exception:
                 continue
-    return ImageFont.load_default()
+    try:
+        return ImageFont.load_default(size=tam)
+    except Exception:
+        return ImageFont.load_default()
 
 
 def _limpiar_txt(s):
