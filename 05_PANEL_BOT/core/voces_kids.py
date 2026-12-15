@@ -177,6 +177,7 @@ def _sintetizar_trozo_personaje(texto_tr, char_obj, emocion, out_tr, prev_txt=No
     ds, dsty, mspd, _, _ = EMOCIONES_EL.get(emocion, (-0.02, +0.05, 1.0, 1.0, 0.32))
 
     # CAPA 1: ElevenLabs con la voz propia del personaje (omitir en modo $0 para ir directo a Gemini Human TTS)
+    import os
     free_cloud = str(os.environ.get("KIDS_FREE_CLOUD_MODE", "")).strip().lower() in {"1", "true", "yes"}
     if usar_elevenlabs and not free_cloud and el_cfg.get("voice_id"):
         try:
