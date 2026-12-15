@@ -113,7 +113,7 @@ def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
         for key in keys[:2]:
             raw_tmp = None
             try:
-                client = genai.Client(api_key=key)
+                client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
                 resp = client.models.generate_content(
                     model=tts_mod,
                     contents=instruccion,
