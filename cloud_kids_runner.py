@@ -51,11 +51,24 @@ def _save_state(state: Dict[str, Any]) -> None:
 
 
 def _pick_next_topic(state: Dict[str, Any]) -> Dict[str, Any]:
+    import random
     from core.zukubum_brand import EVERGREEN_PACK
     used = {t.lower().strip() for t in state.get("used_titles", [])}
-    for item in EVERGREEN_PACK:
-        if item["titulo"].lower().strip() not in used:
-            return item
+    unused = [item for item in EVERGREEN_PACK if item["titulo"].lower().strip() not in used]
+
+    # Auto-optimización COPPA: ponderar temas inéditos según los pilares que más vistas generan
+    if unused:
+        try:
+            from core.zukubum_growth_analyst import load_kids_insights
+            weights = (load_kids_insights() or {}).get("pillar_weights") or {}
+            if weights:
+                item_w = [float(weights.get(it["pilar"], 1.0)) for it in unused]
+                chosen = random.choices(unused, weights=item_w, k=1)[0]
+                logger.info("🦕📈 [Auto-Optimización Kids] Tema priorizado por métricas: %s (pilar=%s)", chosen["titulo"], chosen["pilar"])
+                return chosen
+        except Exception:
+            pass
+        return unused[0]
 
     # Si ya se produjo el pack evergreen, usar cancionero_kids.json
     canc_file = ROOT / "02_UNIVERSO_KIDS" / "cancionero_kids.json"
@@ -66,7 +79,7 @@ def _pick_next_topic(state: Dict[str, Any]) -> Dict[str, Any]:
             for c in items:
                 t = str(c.get("titulo") or c.get("title") or "").strip()
                 if t and t.lower() not in used:
-                    return {"titulo": t, "pilar": c.get("pilar", "cancion_baile"), "bpm": c.get("bpm", 126), "accion": "aplaude, salta y gira"}
+                    return {"titulo": t, "pilar": c.get("pilar", "baile_cuerpo"), "bpm": c.get("bpm", 126), "accion": "aplaude, salta y gira"}
         except Exception:
             pass
     return EVERGREEN_PACK[0]
@@ -154,7 +167,20 @@ def main() -> None:
     parser.add_argument("--topic", type=str, default="")
     parser.add_argument("--upload-youtube", action="store_true")
     parser.add_argument("--privacy", type=str, default=os.getenv("YOUTUBE_PRIVACY", "public"))
+    parser.add_argument("--analyze-only", action="store_true", help="Solo ejecutar el Bot Analista Kids COPPA")
     args = parser.parse_args()
+
+    # Bot Analista Semanal COPPA automático (cada 6 días o bajo demanda con --analyze-only)
+    try:
+        from core.zukubum_growth_analyst import run_kids_growth_analysis, should_run_weekly_kids_analysis
+        if args.analyze_only:
+            run_kids_growth_analysis(notify_telegram=True)
+            return
+        if args.upload_youtube and should_run_weekly_kids_analysis():
+            logger.info("🦕📊 Ejecutando análisis semanal COPPA de métricas ZukuBum Kids...")
+            run_kids_growth_analysis(notify_telegram=True)
+    except Exception as ga_err:
+        logger.debug("Kids GrowthAnalyst omitido: %s", ga_err)
 
     # Forzar modo $0 (Gemini TTS en lugar de ElevenLabs)
     os.environ["ELEVENLABS_API_KEY"] = ""
