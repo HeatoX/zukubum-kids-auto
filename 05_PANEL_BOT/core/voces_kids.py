@@ -90,7 +90,16 @@ def duracion(path):
 
 async def _edge_tts(texto, v, out):
     import edge_tts
-    await edge_tts.Communicate(texto, v["edge"], rate=v.get("rate", "+0%"), pitch=v.get("pitch", "+0Hz")).save(str(out))
+    txt = str(texto or "").strip() or "Hola amiguitos"
+    voices_try = [v.get("edge", "es-MX-DaliaNeural"), "es-MX-DaliaNeural", "es-CO-SalomeNeural", "es-ES-ElviraNeural"]
+    last_err = None
+    for vn in dict.fromkeys(voices_try):
+        try:
+            await edge_tts.Communicate(txt, vn, rate=v.get("rate", "+0%"), pitch="+0Hz").save(str(out))
+            return
+        except Exception as e:
+            last_err = e
+    raise last_err
 
 
 def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):

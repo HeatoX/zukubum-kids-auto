@@ -204,21 +204,31 @@ def main() -> None:
             regenerar=False,
         )
         if isinstance(res, dict):
-            v = res.get("video_16_9") or res.get("video_mp4") or res.get("video_path")
-            th = res.get("portada_16_9") or res.get("miniatura")
+            v = res.get("video_16_9") or res.get("videoclip_16_9") or res.get("video_mp4") or res.get("video_path") or res.get("mp4_16_9")
+            th = res.get("portada_16_9") or res.get("thumbnail_16_9") or res.get("miniatura")
             if v:
                 out_video = Path(v)
             if th:
                 out_thumb = Path(th)
 
-    # Buscar el MP4 más reciente en 06_SALIDA_KIDS o salida si el motor devolvió estructura distinta
+    # Buscar el MP4 más reciente en 06_SALIDA_KIDS, salida o 'videos para subir'
     if not out_video or not out_video.is_file():
         candidates = []
-        for d in (ROOT / "06_SALIDA_KIDS", BOT_DIR / "salida"):
+        for d in (ROOT / "videos para subir", ROOT / "06_SALIDA_KIDS", BOT_DIR / "salida"):
             if d.is_dir():
-                candidates.extend(d.rglob("*.mp4"))
+                for mp4 in d.rglob("*.mp4"):
+                    # Evitar clips sueltos dentro de IMAGENES/ o shots_916/
+                    low = str(mp4).lower()
+                    if "imagenes" in low or "shots_916" in low or "_tmp" in low:
+                        continue
+                    candidates.append(mp4)
         if candidates:
-            out_video = max(candidates, key=lambda p: p.stat().st_mtime)
+            # Preferir videoclip 16:9 en modo cancion, o SHORT.mp4 en modo short
+            if args.mode == "cancion":
+                pref = [p for p in candidates if "16_9" in p.name.lower() or "videoclip" in p.name.lower()]
+                out_video = max(pref or candidates, key=lambda p: p.stat().st_mtime)
+            else:
+                out_video = max(candidates, key=lambda p: p.stat().st_mtime)
 
     if not out_video or not out_video.is_file():
         raise RuntimeError("No se generó ningún archivo MP4 de salida.")
