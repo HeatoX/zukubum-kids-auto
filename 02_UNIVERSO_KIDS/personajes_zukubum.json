@@ -21,8 +21,8 @@
       "especie": "Dinosaurio bebé amigable",
       "rol": "Protagonista alegre, bailarín y curioso",
       "personalidad": "Súper entusiasta, adora saltar, tocar maracas y enseñar nuevas canciones a sus amigos",
-      "gemini_voice": "Puck",
-      "voz": { "edge": "es-CO-SalomeNeural", "rate": "+4%", "pitch": "+0Hz" },
+      "gemini_voice": "Aoede",
+      "voz": { "edge": "es-MX-DaliaNeural", "rate": "+4%", "pitch": "+0Hz" },
       "prompt": "Pixar 3D animation cute adorable baby emerald-green dinosaur character with soft round sunny-yellow belly, tiny rounded turquoise back spikes, big sparkling joyful eyes, wide happy smile, wearing a cheerful red-and-yellow bow tie and holding colorful musical maracas"
     },
     {

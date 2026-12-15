@@ -105,7 +105,7 @@ def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
         return False
 
     instruccion = (
-        f"Lee en español latino cálido, alegre y expresivo para niños pequeños (emoción: {emocion}). "
+        f"Habla con voz femenina juvenil, súper alegre, cariñosa y llena de emoción estilo Disney Junior para niños pequeños (emoción: {emocion}). "
         f"Lee únicamente esta frase exacta, sin agregar palabras extra:\n{texto}"
     )
     max_dur_esperada = max(6.5, len(str(texto or "")) * 0.20)
