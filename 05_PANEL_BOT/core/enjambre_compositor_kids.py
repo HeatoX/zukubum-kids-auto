@@ -127,7 +127,7 @@ ESTRUCTURA OBLIGATORIA DE 9 BLOQUES (29 LÍNEAS TOTALES):
 (3 líneas: Presenta al personaje con detalle visual y cómico, 6-8 sílabas, rima A-B-A o A-A-B)
 
 [Pre-Chorus]
-(2 líneas: Pregunta interactiva + respuesta gritada o cuenta 1, 2, 3)
+(2 líneas cantadas con melodía alegre que preparan el coro; PROHIBIDO usar gritos hablados o cuentas robóticas como '1, 2, 3, ¡ya!' o '¡Uno, dos, tres, yaaa!')
 
 [Chorus]
 (4 líneas estructura A-A-B-A con el Gancho repetido al menos 3 veces y acción corporal clara)

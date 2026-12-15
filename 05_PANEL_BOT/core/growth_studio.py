@@ -335,7 +335,7 @@ def _fmt_chapter_ts(sec: float) -> str:
 
 def crear_recopilacion_youtube(
     slugs: list,
-    titulo_recopilacion: str = "30 Minutos de Canciones Infantiles para Bailar | Lilo y la Pandilla Arcoíris",
+    titulo_recopilacion: str = "30 Minutos de Canciones Infantiles para Bailar | ZukuBum Kids",
     duracion_objetivo_min: int = 0,
     progress_cb=None,
 ) -> dict:
