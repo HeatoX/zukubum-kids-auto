@@ -1,0 +1,54 @@
+═══════════════════════════════════════════════════════════════════════════════
+☀️ GUÍA OFICIAL DE IDENTIDAD Y BRANDING — CANAL YOUTUBE KIDS
+🎨 NOMBRE OFICIAL: LiloSol Kids
+═══════════════════════════════════════════════════════════════════════════════
+
+1. DATOS DE IDENTIDAD DEL CANAL (PARA YOUTUBE STUDIO):
+-------------------------------------------------------------------------------
+• NOMBRE DEL CANAL:
+  LiloSol Kids
+  (Alternativa con SEO: LiloSol Kids - Canciones y Cuentos Infantiles)
+
+• IDENTIFICADOR / HANDLE DE YOUTUBE (COMPROBADO 100% DISPONIBLE):
+  @LiloSolKids
+  (URL directa: https://www.youtube.com/@LiloSolKids)
+
+• ESLOGAN OFICIAL:
+  ¡Canta, baila y aprende jugando! 🌈☀️
+
+• DESCRIPCIÓN PARA LA PESTAÑA "INFORMACIÓN" (COPIAR Y PEGAR):
+  ¡Bienvenidos a LiloSol Kids! 🦊✨ El hogar donde la música, la alegría y la imaginación cobran vida para los más pequeños.
+  
+  Únete a Lilo el zorrito, Mimí la conejita, Toto el osito, Pipa la patita y el sabio Abuelo Bubú en el mágico Valle Arcoíris. Juntos cantamos canciones pegadizas, bailamos coreografías divertidas y aprendemos valores positivos, números, colores y hábitos saludables.
+  
+  🌟 Contenido 100% seguro para niños (Made for Kids):
+  • Animaciones 3D de alta calidad estilo Pixar/Disney.
+  • Canciones infantiles alegres y pedagógicas.
+  • Cuentos educativos con subtítulos Karaoke palabra por palabra.
+  
+  ¡Suscríbete y activa la campanita para no perderte ningún estreno familiar! 🎶💛
+
+-------------------------------------------------------------------------------
+2. ARCHIVOS DE IMAGEN LISTOS PARA SUBIR EN YOUTUBE STUDIO:
+   (Ruta: YouTube Studio -> Personalización -> Marca)
+-------------------------------------------------------------------------------
+
+A) FOTO DE PERFIL / LOGO (800 x 800 px · Aspecto 1:1):
+   - Archivo con bisel dorado y marco sol: LOGO_CANAL_YOUTUBE_800x800.jpg
+   - Archivo en arte 3D original:          LOGO_CANAL_YOUTUBE_ORIGINAL.jpg
+   -> Cumple con la visualización circular de YouTube, mostrando a Lilo sonriente saludando junto a su sol kawaii dorado.
+
+B) IMAGEN DEL BANNER (2560 x 1440 px · Formato 16:9 Oficial):
+   - Banner completo con logotipo 3D y eslogan: BANNER_YOUTUBE_2560x1440_CON_TITULO.jpg
+   - Banner en arte puro 3D sin textos:        BANNER_YOUTUBE_2560x1440_LIMPIO_SIN_TEXTO.jpg
+   -> Diseñado con la Safe Area Oficial (1546 x 423 px en el centro) para que se vea impecable en teléfonos móviles, computadoras, tablets y Smart TVs sin cortar nada importante.
+
+-------------------------------------------------------------------------------
+3. PALETA DE COLORES OFICIAL DE LA MARCA (HEX CODES):
+-------------------------------------------------------------------------------
+• Naranja Lilo (Energía y Vitalidad):   #FF7824
+• Amarillo Sol (Alegría y Luz):         #FFDC36
+• Azul Cielo (Confianza y Amistad):     #36BCFF
+• Verde Valle (Naturaleza y Frescura):  #48CC84
+• Azul Marino (Texto y Contraste):      #123A70
+═══════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,262 @@
+"""
+Orquestador Cloud 100% Autónomo para ZUKUBUM KIDS (@ZukuBumKids).
+
+Funciona a $0 en GitHub Actions (sin PC encendida):
+1. Fuerza modo gratuito: usa las 6 voces Gemini 2.5 Flash Human TTS mapeadas en personajes_kids.json
+   (Aoede, Puck, Leda, Fenrir, Kore, Orus) sin gastar ElevenLabs.
+2. Rota el Pack Evergreen estilo Drilo (Cumpleaños, Baile del Cuerpo, Escuela, Frutas, Días, Animales)
+   + canciones/cuentos inéditos con memoria anti-repetición en 02_UNIVERSO_KIDS/zukubum_rotation_state.json.
+3. Publica automáticamente en YouTube marcando OBLIGATORIAMENTE `selfDeclaredMadeForKids: True` (COPPA).
+4. Envía el video + ficha lista a Telegram.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import logging
+import os
+import sys
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+ROOT = Path(__file__).resolve().parent
+BOT_DIR = ROOT / "05_PANEL_BOT"
+for p in (str(ROOT), str(BOT_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s", datefmt="%H:%M:%S")
+logger = logging.getLogger("ZukuBumKids.CloudRunner")
+
+STATE_FILE = ROOT / "02_UNIVERSO_KIDS" / "zukubum_rotation_state.json"
+TOKEN_FILE = ROOT / "02_UNIVERSO_KIDS" / "youtube_token.json"
+
+
+def _load_state() -> Dict[str, Any]:
+    if STATE_FILE.is_file():
+        try:
+            return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"used_titles": [], "history": []}
+
+
+def _save_state(state: Dict[str, Any]) -> None:
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    state["history"] = state.get("history", [])[-300:]
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _pick_next_topic(state: Dict[str, Any]) -> Dict[str, Any]:
+    from core.zukubum_brand import EVERGREEN_PACK
+    used = {t.lower().strip() for t in state.get("used_titles", [])}
+    for item in EVERGREEN_PACK:
+        if item["titulo"].lower().strip() not in used:
+            return item
+
+    # Si ya se produjo el pack evergreen, usar cancionero_kids.json
+    canc_file = ROOT / "02_UNIVERSO_KIDS" / "cancionero_kids.json"
+    if canc_file.is_file():
+        try:
+            data = json.loads(canc_file.read_text(encoding="utf-8"))
+            items = data if isinstance(data, list) else data.get("canciones", [])
+            for c in items:
+                t = str(c.get("titulo") or c.get("title") or "").strip()
+                if t and t.lower() not in used:
+                    return {"titulo": t, "pilar": c.get("pilar", "cancion_baile"), "bpm": c.get("bpm", 126), "accion": "aplaude, salta y gira"}
+        except Exception:
+            pass
+    return EVERGREEN_PACK[0]
+
+
+def _upload_to_youtube_kids(
+    video_path: Path,
+    title: str,
+    description: str,
+    tags: List[str],
+    thumbnail_path: Optional[Path] = None,
+    privacy: str = "public",
+) -> Optional[str]:
+    """Sube el video a YouTube cumpliendo COPPA (selfDeclaredMadeForKids=True)."""
+    if not TOKEN_FILE.is_file():
+        logger.warning("Token OAuth no encontrado en %s (subida YouTube omitida).", TOKEN_FILE)
+        return None
+
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    creds = Credentials.from_authorized_user_file(str(TOKEN_FILE))
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+        TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
+
+    yt = build("youtube", "v3", credentials=creds)
+    body = {
+        "snippet": {
+            "title": title[:95],
+            "description": description[:4900],
+            "tags": tags[:20],
+            "categoryId": "10",  # Music / Kids Entertainment
+            "defaultLanguage": "es",
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": True,  # OBLIGATORIO COPPA para YouTube Kids
+            "embeddable": True,
+        },
+    }
+    media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=4 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+
+    vid_id = resp.get("id")
+    if vid_id and thumbnail_path and thumbnail_path.is_file():
+        try:
+            yt.thumbnails().set(videoId=vid_id, media_body=MediaFileUpload(str(thumbnail_path))).execute()
+        except Exception as exc:
+            logger.debug("Miniatura omitida: %s", exc)
+    return vid_id
+
+
+def _notify_telegram(video_path: Path, title: str, yt_url: str) -> None:
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return
+    import requests
+    caption = f"🦊🎵 *ZUKUBUM KIDS — LISTO*\n\n📌 {title}\n" + (f"🚀 YouTube: {yt_url}\n" if yt_url else "")
+    api = f"https://api.telegram.org/bot{token}"
+    try:
+        if video_path.is_file() and (video_path.stat().st_size / (1024 * 1024)) <= 49.0:
+            with open(video_path, "rb") as vf:
+                requests.post(
+                    f"{api}/sendVideo",
+                    data={"chat_id": chat_id, "caption": caption[:1000], "parse_mode": "Markdown", "supports_streaming": "true"},
+                    files={"video": (video_path.name, vf, "video/mp4")},
+                    timeout=180,
+                ).raise_for_status()
+        else:
+            requests.post(f"{api}/sendMessage", json={"chat_id": chat_id, "text": caption, "parse_mode": "Markdown"}, timeout=30)
+    except Exception as exc:
+        logger.warning("Telegram omitido: %s", exc)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="ZukuBum Kids — Piloto Automático ($0)")
+    parser.add_argument("--mode", choices=["short", "cancion"], default="short")
+    parser.add_argument("--topic", type=str, default="")
+    parser.add_argument("--upload-youtube", action="store_true")
+    parser.add_argument("--privacy", type=str, default=os.getenv("YOUTUBE_PRIVACY", "public"))
+    args = parser.parse_args()
+
+    # Forzar modo $0 (Gemini TTS en lugar de ElevenLabs)
+    os.environ["ELEVENLABS_API_KEY"] = ""
+    os.environ["KIDS_FREE_CLOUD_MODE"] = "1"
+
+    from core.zukubum_brand import BRAND_CONFIG, build_choreography_prompt_addon, format_kids_title
+
+    t0 = time.time()
+    state = _load_state()
+    pick = {"titulo": args.topic, "pilar": "baile_cuerpo", "bpm": 126, "accion": "aplaude, salta y gira"} if args.topic else _pick_next_topic(state)
+    title_yt = format_kids_title(pick["titulo"])
+    logger.info("🦊 Iniciando ZukuBum Kids [%s]: %s", args.mode.upper(), title_yt)
+
+    out_video: Optional[Path] = None
+    out_thumb: Optional[Path] = None
+
+    if args.mode == "short":
+        from core import shorts_kids_engine as ske
+        slug = f"zukubum_short_{datetime.datetime.now().strftime('%Y%m%d_%H%M')}"
+        out_dir = ROOT / "06_SALIDA_KIDS" / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        res = ske.producir_short_kids_independiente(
+            titulo_tema=f"{pick['titulo']} ({pick['accion']})",
+            output_dir=out_dir,
+            pilar=pick["pilar"],
+            estilo_visual="3d_pixar",
+            modo="wan_ia",
+            personaje_voz="zuku",
+        )
+        if isinstance(res, dict):
+            v = res.get("video_mp4") or res.get("video_path") or res.get("mp4_path") or res.get("video")
+            th = res.get("miniatura_a") or res.get("thumbnail_path") or res.get("miniatura")
+            if v:
+                out_video = Path(v)
+            if th:
+                out_thumb = Path(th)
+    elif args.mode == "cancion":
+        from core.musica_kids_engine import producir_cancion_con_videoclip
+        res = producir_cancion_con_videoclip(
+            title=pick["titulo"],
+            idea=f"Canción infantil pegadiza con coreografía guiada ({pick['accion']}) con Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala en Isla Melodía",
+            estilo_musical="fiesta_plim_plim",
+            estilo_visual="3d_pixar",
+            personaje_lider="zuku",
+            modo_audio="auto",
+            modo_diversion="aceleron_plim_plim",
+            regenerar=False,
+        )
+        if isinstance(res, dict):
+            v = res.get("video_16_9") or res.get("video_mp4") or res.get("video_path")
+            th = res.get("portada_16_9") or res.get("miniatura")
+            if v:
+                out_video = Path(v)
+            if th:
+                out_thumb = Path(th)
+
+    # Buscar el MP4 más reciente en 06_SALIDA_KIDS o salida si el motor devolvió estructura distinta
+    if not out_video or not out_video.is_file():
+        candidates = []
+        for d in (ROOT / "06_SALIDA_KIDS", BOT_DIR / "salida"):
+            if d.is_dir():
+                candidates.extend(d.rglob("*.mp4"))
+        if candidates:
+            out_video = max(candidates, key=lambda p: p.stat().st_mtime)
+
+    if not out_video or not out_video.is_file():
+        raise RuntimeError("No se generó ningún archivo MP4 de salida.")
+
+    desc = (
+        f"¡Bienvenidos a {BRAND_CONFIG['channel_name']}! 🦊🎵 {BRAND_CONFIG['tagline']}\n\n"
+        f"Hoy cantamos y aprendemos con: {pick['titulo']}.\n"
+        f"¡{pick['accion'].capitalize()} junto a Zuko el zorrito y toda su pandilla!\n\n"
+        "🌟 Contenido 100% seguro y educativo para niños (Made for Kids).\n"
+        "#ZukuBumKids #CancionesInfantiles #VideosParaNiños #AprenderJugando"
+    )
+
+    yt_url = ""
+    if args.upload_youtube:
+        vid_id = _upload_to_youtube_kids(
+            video_path=out_video,
+            title=title_yt,
+            description=desc,
+            tags=BRAND_CONFIG["default_tags"],
+            thumbnail_path=out_thumb,
+            privacy=args.privacy,
+        )
+        if vid_id:
+            yt_url = f"https://youtu.be/{vid_id}"
+            logger.info("🚀 Publicado en YouTube Kids: %s", yt_url)
+
+    _notify_telegram(out_video, title_yt, yt_url)
+
+    state.setdefault("used_titles", []).append(pick["titulo"])
+    state.setdefault("history", []).append({
+        "date": datetime.datetime.now().isoformat(timespec="seconds"),
+        "mode": args.mode,
+        "titulo": pick["titulo"],
+        "youtube": yt_url,
+    })
+    _save_state(state)
+    logger.info("✨ ZukuBum Kids completado en %.1fs -> %s", time.time() - t0, out_video)
+
+
+if __name__ == "__main__":
+    main()

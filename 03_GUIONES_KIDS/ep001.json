@@ -1,0 +1,288 @@
+{
+  "episodio": 1,
+  "titulo": "El Tren Rojo de Compartir",
+  "formato": "cuento_valores",
+  "estilo_visual": "3d_pixar",
+  "edad_objetivo": "2 a 6 años",
+  "valor_principal": "Compartir multiplica la alegría",
+  "musica_prompt": "cheerful sunny children animated series soundtrack, playful marimba, bright ukulele, pizzicato strings, soft wooden flute, 108 BPM, happy major key, Bluey and Pixar style, high fidelity stereo",
+  "cancion_letra": "",
+  "planos": [
+    {
+      "id": 1,
+      "dur": 4.8,
+      "tipo": "ALEGRE",
+      "cam": "gentle crane down over sunny meadow",
+      "escena_es": "Mañana soleada en el Valle Arcoíris con casitas en árboles frutales, mariposas y flores de colores.",
+      "prompt": "sunny colorful meadow valley with cozy treehouses in fruit trees, pastel rainbow in clear blue sky, fluttering butterflies, blooming yellow and pink flowers",
+      "chars": [],
+      "badge": "🌈 VALLE ARCOÍRIS",
+      "titulo_pantalla": "LILO Y LA PANDILLA ARCOÍRIS",
+      "subtitulo_pantalla": "EL TREN ROJO DE COMPARTIR",
+      "sfx": "magia",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "narrador",
+        "emocion": "entusiasta",
+        "texto": "¡Hola, amigos! ¡Qué mañana tan brillante en el Valle Arcoíris!"
+      }
+    },
+    {
+      "id": 2,
+      "dur": 5.0,
+      "tipo": "ALEGRE",
+      "cam": "medium shot slow push in",
+      "escena_es": "Lilo el zorrito salta feliz junto a un arbusto de flores y descubre un trencito de madera color rojo brillante.",
+      "prompt": "standing on green grass discovering a shiny bright red wooden toy train on a sunny picnic blanket, wide amazed happy eyes, mouth closed smiling",
+      "chars": ["lilo"],
+      "badge": "🚂 ROJO",
+      "sfx": "xilofono",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "narrador",
+        "emocion": "curiosa",
+        "texto": "Miren lo que encontró Lilo… ¿Saben de qué color es ese trencito? … ¡Sí, es rojo!"
+      }
+    },
+    {
+      "id": 3,
+      "dur": 4.8,
+      "tipo": "DIVERTIDO",
+      "cam": "close-up expressive character",
+      "escena_es": "Lilo abraza el trencito rojo con ojos brillantes y hace el sonido del tren con alegría.",
+      "prompt": "close-up holding a shiny red wooden toy train, speaking joyfully with bright excited smile",
+      "chars": ["lilo"],
+      "badge": "🚂 ¡CHU-CHUUU!",
+      "sfx": "silbato",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "lilo",
+        "emocion": "entusiasta",
+        "texto": "¡Chu-chuuu! ¡Miren qué tren tan rápido! ¡Va por toda la colina!"
+      }
+    },
+    {
+      "id": 4,
+      "dur": 4.8,
+      "tipo": "ALEGRE",
+      "cam": "medium two-shot pan right",
+      "escena_es": "Mimí la conejita llega dando saltitos con bloques amarillos y azules para armar un puente.",
+      "prompt": "hopping happily carrying colorful yellow and blue wooden building blocks on sunny green meadow, joyful friendly smile, speaking",
+      "chars": ["mimi"],
+      "badge": "✨ POR FAVOR",
+      "sfx": "boing",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "mimi",
+        "emocion": "dulce",
+        "texto": "¡Hola, Lilo! Traje bloques para un puente… ¿Podemos jugar juntos, por favor?"
+      }
+    },
+    {
+      "id": 5,
+      "dur": 4.8,
+      "tipo": "EMOCION",
+      "cam": "close-up gentle push in",
+      "escena_es": "Lilo esconde el trencito detrás de su espalda un poquito dudoso, sin querer soltarlo.",
+      "prompt": "close-up holding red wooden toy train tightly to chest, hesitant doubtful expression, speaking shyly",
+      "chars": ["lilo"],
+      "badge": "",
+      "sfx": "pop",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "lilo",
+        "emocion": "dudoso",
+        "texto": "Mmm… es que lo acabo de encontrar… quiero manejarlo yo solito."
+      }
+    },
+    {
+      "id": 6,
+      "dur": 5.0,
+      "tipo": "ALEGRE",
+      "cam": "medium shot playful",
+      "escena_es": "Toto el osito y Pipa la patita llegan con una estación de juguete y campanitas de colores.",
+      "prompt": "two cute animal friends standing on sunny grass holding a colorful toy train station, smiling kindly, mouth closed",
+      "chars": ["toto", "pipa"],
+      "badge": "🦆 ¡CUAC, CUAC!",
+      "sfx": "patito",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "pipa",
+        "emocion": "divertida",
+        "texto": "¡Cuac, cuac! ¡Nosotros trajimos la estación de colores para el tren!"
+      }
+    },
+    {
+      "id": 7,
+      "dur": 5.0,
+      "tipo": "EMOCION",
+      "cam": "wide shot sunny meadow",
+      "escena_es": "Lilo se sienta apartado a empujar el trencito en círculo pequeño, pero sin vías ni puente pronto se aburre.",
+      "prompt": "sitting alone on grass pushing a small red wooden toy train in a tiny circle, looking bored and thoughtful, mouth closed",
+      "chars": ["lilo"],
+      "badge": "",
+      "sfx": "silbato",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "narrador",
+        "emocion": "tierna",
+        "texto": "Lilo empujó su tren una y otra vez… pero sin puente ni estación, jugar solito ya no era tan divertido."
+      }
+    },
+    {
+      "id": 8,
+      "dur": 5.0,
+      "tipo": "TIERNO",
+      "cam": "medium shot warm sunlight",
+      "escena_es": "El Abuelo Bubú se acerca sonriendo desde su árbol sabio y se agacha junto a Lilo.",
+      "prompt": "close-up kind grandfather owl with golden glasses smiling warmly in sunny garden, speaking gently",
+      "chars": ["bubu"],
+      "badge": "🦉 CONSEJO SABIO",
+      "sfx": "magia",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "bubu",
+        "emocion": "sabio",
+        "texto": "Pequeño Lilo… un juguete guardado da una sonrisa, pero compartido construye todo un mundo."
+      }
+    },
+    {
+      "id": 9,
+      "dur": 4.8,
+      "tipo": "INTERACTIVO",
+      "cam": "close-up Lilo looking at camera smiling",
+      "escena_es": "Las orejitas de Lilo se levantan contentas al tener una gran idea.",
+      "prompt": "close-up cute little orange fox perking up ears with a bright realization smile, mouth closed looking at camera",
+      "chars": ["lilo"],
+      "badge": "💡 ¡GRAN IDEA!",
+      "sfx": "xilofono",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "narrador",
+        "emocion": "interactiva",
+        "texto": "¡Lilo tuvo una gran idea! Amigos en casa… ¿creen que debería compartir su tren? … ¡Claro que sí!"
+      }
+    },
+    {
+      "id": 10,
+      "dur": 4.8,
+      "tipo": "ALEGRE",
+      "cam": "medium shot joyful run",
+      "escena_es": "Lilo corre alegre hacia sus amigos extendiendo el trencito rojo con una gran sonrisa.",
+      "prompt": "close-up cute little orange fox holding out the bright red wooden toy train with a big warm smile, speaking happily",
+      "chars": ["lilo"],
+      "badge": "💛 COMPARTIR",
+      "sfx": "boing",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "lilo",
+        "emocion": "feliz",
+        "texto": "¡Mimí, Toto, Pipa! ¡Vengan! ¡Construyamos juntos la vía más grande del valle!"
+      }
+    },
+    {
+      "id": 11,
+      "dur": 5.2,
+      "tipo": "INTERACTIVO",
+      "cam": "overhead shot colorful blocks",
+      "escena_es": "Mimí coloca tres arcos brillantes —uno azul, dos amarillo, tres verde— formando un puente arcoíris.",
+      "prompt": "placing three large colorful wooden arches blue yellow and green on sunny picnic rug to build a toy bridge, cheerful smile, mouth closed",
+      "chars": ["mimi"],
+      "badge": "1 · 2 · 3",
+      "sfx": "xilofono",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "narrador",
+        "emocion": "interactiva",
+        "texto": "¡Ayúdenme a contar los arcos del puente! Uno… dos… ¡y tres arcos de colores!"
+      }
+    },
+    {
+      "id": 12,
+      "dur": 4.8,
+      "tipo": "DIVERTIDO",
+      "cam": "medium shot upbeat",
+      "escena_es": "Toto toca una melodía alegre en su ukelele mientras Pipa coloca la campanita dorada en la estación.",
+      "prompt": "cute honey bear cub strumming tiny wooden ukulele cheerfully on sunny meadow, big happy smile, speaking",
+      "chars": ["toto"],
+      "badge": "🎵 ¡MÚSICA!",
+      "sfx": "magia",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "toto",
+        "emocion": "feliz",
+        "texto": "¡Con música de ukelele el expreso arcoíris viaja mucho más feliz!"
+      }
+    },
+    {
+      "id": 13,
+      "dur": 5.0,
+      "tipo": "ALEGRE",
+      "cam": "dynamic tracking shot along toy track",
+      "escena_es": "El tren rojo cruza a toda marcha bajo los tres arcos de colores y hace sonar la campana de la estación.",
+      "prompt": "close-up bright red wooden toy train rolling smoothly under colorful rainbow wooden arches on sunny grass, sparkling light, joyful",
+      "chars": [],
+      "badge": "🚂 ¡ALLÁ VAMOS!",
+      "sfx": "silbato",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "narrador",
+        "emocion": "entusiasta",
+        "texto": "¡Allá va el tren rojo! Cruzó el puente de Mimí y llegó directo a la estación de Pipa y Toto."
+      }
+    },
+    {
+      "id": 14,
+      "dur": 4.8,
+      "tipo": "ALEGRE",
+      "cam": "close-up bunny smiling",
+      "escena_es": "Mimí empuja el tren de vuelta hacia Lilo riendo con cariño.",
+      "prompt": "close-up fluffy white bunny in yellow overalls smiling brightly and speaking with gratitude",
+      "chars": ["mimi"],
+      "badge": "🌸 ¡GRACIAS!",
+      "sfx": "risa",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "mimi",
+        "emocion": "dulce",
+        "texto": "¡Muchas gracias por compartir, Lilo! ¡Ahora es tu turno en el puente!"
+      }
+    },
+    {
+      "id": 15,
+      "dur": 5.0,
+      "tipo": "CELEBRACION",
+      "cam": "wide group shot sunny meadow",
+      "escena_es": "Los cuatro amigos y el Abuelo Bubú aplauden y saltan felices alrededor de su gran circuito de colores.",
+      "prompt": "group of cute adorable cartoon animal friends clapping and jumping joyfully around a colorful wooden toy train track in sunny flowery meadow, mouth closed smiling",
+      "chars": ["lilo", "mimi", "toto", "pipa"],
+      "badge": "⭐ ¡MUY BIEN!",
+      "sfx": "aplausos",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "narrador",
+        "emocion": "feliz",
+        "texto": "¡Bravo, pandilla! Hoy aprendimos que cuando compartimos nuestros juguetes, la diversión se hace gigante."
+      }
+    },
+    {
+      "id": 16,
+      "dur": 5.0,
+      "tipo": "CELEBRACION",
+      "cam": "gentle pull back waving goodbye",
+      "escena_es": "Lilo saluda a la cámara moviendo la manita mientras el cielo brilla con un suave arcoíris.",
+      "prompt": "close-up cute little orange fox waving paw happily at camera in sunny meadow with pastel rainbow in sky, speaking cheerfully",
+      "chars": ["lilo"],
+      "badge": "👋 ¡HASTA PRONTO!",
+      "titulo_pantalla": "¡GRACIAS POR JUGAR!",
+      "subtitulo_pantalla": "PRÓXIMA AVENTURA · LAS PALABRAS MÁGICAS DE PIPA",
+      "sfx": "magia",
+      "amb": "pajaritos",
+      "dlg": {
+        "quien": "lilo",
+        "emocion": "entusiasta",
+        "texto": "¡Gracias por jugar con nosotros, amigos! ¡Nos vemos en la próxima aventura!"
+      }
+    }
+  ]
+}

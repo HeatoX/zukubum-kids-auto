@@ -1,0 +1,3318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌈 Estudio Mágico Kids · Panel Creador de Videos y Shorts para Niños</title>
+<style>
+  :root {
+    --bg: #f2f8ff;
+    --card: #ffffff;
+    --navy: #142c4c;
+    --muted: #557092;
+    --line: #d9e8fa;
+    --sky: #1b8ef2;
+    --sky-soft: #e6f3ff;
+    --sun: #ffc82c;
+    --sun-soft: #fff8df;
+    --coral: #ff6448;
+    --coral-dark: #e54b2f;
+    --mint: #16b877;
+    --mint-soft: #e4fbf1;
+    --purple: #845ef7;
+    --purple-soft: #f2edff;
+    --radius: 18px;
+    --shadow: 0 8px 24px rgba(20, 44, 76, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  /* TOP HEADER */
+  header {
+    background: linear-gradient(90deg, #1565c0 0%, #1b8ef2 48%, #16b877 100%);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(21, 101, 192, 0.22);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 44px; height: 44px;
+    border-radius: 14px;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+  .brand h1 { font-size: 18.5px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand small { display: block; font-size: 11.8px; opacity: 0.93; font-weight: 500; }
+
+  nav.tabs {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: none;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+  .tab-btn.active {
+    background: var(--sun);
+    color: #142c4c;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+  }
+  .tab-btn.tab-shorts-highlight {
+    border: 1.5px solid rgba(255, 224, 102, 0.75);
+  }
+  .header-pills {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    flex-wrap: wrap;
+  }
+  .pill-hf {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill-el {
+    background: rgba(255, 200, 44, 0.26);
+    border: 1px solid rgba(255, 232, 150, 0.65);
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .btn-folder-top {
+    border: none;
+    background: #fff;
+    color: var(--navy);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* LAYOUT */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    min-height: calc(100vh - 70px);
+  }
+  @media (max-width: 980px) {
+    .studio-grid { grid-template-columns: 1fr; }
+  }
+
+  /* SIDEBAR */
+  aside.sidebar {
+    background: #fff;
+    border-right: 2px solid var(--line);
+    padding: 16px;
+    overflow-y: auto;
+    max-height: calc(100vh - 70px);
+    position: sticky;
+    top: 70px;
+  }
+  .btn-new-custom {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #ff6448, #ff922b);
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 100, 72, 0.3);
+    margin-bottom: 8px;
+    transition: transform 0.15s;
+  }
+  .btn-new-custom:hover { transform: translateY(-2px); }
+  .btn-go-shorts {
+    width: 100%;
+    border: 2px solid #d0bfff;
+    background: var(--purple-soft);
+    color: #5f3dc4;
+    padding: 10px 12px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-bottom: 13px;
+    transition: all 0.15s;
+  }
+  .btn-go-shorts:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .filter-bar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .f-chip {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--navy);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .f-chip.active { background: var(--sky); color: #fff; border-color: var(--sky); }
+
+  .bloque-hdr {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    font-weight: 800;
+    margin: 14px 4px 6px;
+  }
+  .ep-item {
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    margin-bottom: 6px;
+    background: #f8fbff;
+    transition: all 0.15s;
+  }
+  .ep-item:hover { background: var(--sky-soft); }
+  .ep-item.active {
+    background: var(--sun-soft);
+    border-color: var(--sun);
+    box-shadow: 0 3px 10px rgba(255, 200, 44, 0.2);
+  }
+  .ep-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .ep-num { font-size: 11.5px; font-weight: 800; color: var(--sky); }
+  .ep-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .st-listo { background: var(--mint-soft); color: #0c7c4e; }
+  .st-guion { background: var(--sky-soft); color: #1261a6; }
+  .st-plan { background: #eef3f9; color: #637b99; }
+  .st-error { background: #ffe5e5; color: #b91c1c; }
+  .ep-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+  .ep-fmt { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* MAIN PANEL */
+  main.workspace {
+    padding: 22px 26px 60px;
+    max-width: 1180px;
+  }
+  .container-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 22px 60px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 2px solid var(--line);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #fffdf4 55%, #eef8ff 100%);
+    border: 2.5px solid #ffd452;
+  }
+  .card-shorts-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f6f2ff 50%, #fff9e6 100%);
+    border: 2.5px solid #b197fc;
+  }
+  .ep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--sky-soft);
+    color: #0e63b8;
+  }
+  .tag.age { background: var(--purple-soft); color: #5f3dc4; }
+  .tag.safe { background: var(--mint-soft); color: #0b8253; }
+  .tag.el { background: var(--sun-soft); color: #9c6500; border: 1px solid #ffe066; }
+  .ep-main-title { font-size: 26px; font-weight: 900; color: var(--navy); }
+  .ep-teaching {
+    margin-top: 6px;
+    font-size: 14.5px;
+    color: var(--muted);
+    background: #f6faff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--sky);
+  }
+
+  /* STYLE CARDS */
+  .lbl-sec {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+    margin: 14px 0 8px;
+  }
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .style-grid { grid-template-columns: 1fr; } }
+  .style-opt {
+    border: 2px solid var(--line);
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .style-opt:hover { border-color: var(--sky); }
+  .style-opt.selected {
+    border-color: var(--coral);
+    background: #fff6f3;
+    box-shadow: 0 4px 12px rgba(255, 100, 72, 0.14);
+  }
+  .style-opt strong { display: block; font-size: 14px; margin-bottom: 3px; }
+  .style-opt span { font-size: 12px; color: var(--muted); }
+
+  /* CONTROLS */
+  .prod-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  select, input[type="text"], textarea {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    color: var(--navy);
+    background: #fff;
+  }
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--sky);
+  }
+  .btn-giant {
+    border: none;
+    background: linear-gradient(135deg, #16b877 0%, #0ca678 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 14px 24px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(22, 184, 119, 0.32);
+    transition: all 0.16s;
+  }
+  .btn-giant:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  .btn-giant:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .btn-giant-purple {
+    border: none;
+    background: linear-gradient(135deg, #845ef7 0%, #ff6448 100%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 14px 24px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(132, 94, 247, 0.32);
+    transition: all 0.16s;
+  }
+  .btn-giant-purple:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .btn-giant-purple:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .btn {
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: var(--sky-soft); border-color: var(--sky); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+  .btn-primary { background: var(--sky); color: #fff; border-color: var(--sky); }
+  .btn-primary:hover { background: #1577cf; color: #fff; }
+  .btn-coral { background: var(--coral); color: #fff; border-color: var(--coral); }
+  .btn-coral:hover { background: var(--coral-dark); color: #fff; }
+  .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .btn-purple:hover { background: #7048e8; color: #fff; }
+  .btn-mint { background: var(--mint); color: #fff; border-color: var(--mint); }
+  .btn-mint:hover { background: #0ca678; color: #fff; }
+  .btn-sun { background: var(--sun); color: var(--navy); border-color: #eeb515; }
+  .btn-sun:hover { background: #ffd43b; }
+
+  /* PROGRESS MONITOR */
+  .prog-box {
+    margin-top: 16px;
+    background: #fff;
+    border: 2px solid #cbe2fc;
+    border-radius: 15px;
+    padding: 15px 18px;
+  }
+  .prog-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  .prog-track {
+    width: 100%;
+    height: 16px;
+    background: #e9f2fc;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1b8ef2, #16b877, #ffc82c, #ff6448);
+    background-size: 200% 100%;
+    transition: width 0.35s ease;
+    border-radius: 999px;
+  }
+  .prog-logs {
+    margin-top: 10px;
+    background: #10243e;
+    color: #d8eeff;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    max-height: 155px;
+    overflow-y: auto;
+  }
+
+  /* MEDIA & THUMBS & SHORTS */
+  .video-wrap video {
+    width: 100%;
+    max-height: 460px;
+    border-radius: 14px;
+    background: #0d1f36;
+  }
+  .thumbs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 780px) { .thumbs-grid { grid-template-columns: 1fr; } }
+  .thumb-card {
+    border: 2px solid var(--line);
+    border-radius: 13px;
+    overflow: hidden;
+    background: #f9fcff;
+  }
+  .thumb-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .thumb-card div { padding: 8px 10px; font-size: 12px; font-weight: 800; }
+
+  .shorts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+  }
+  @media (max-width: 780px) { .shorts-grid { grid-template-columns: 1fr; } }
+  .short-card {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    background: #f9fcff;
+    text-align: center;
+  }
+  .short-card video {
+    width: 100%;
+    max-height: 360px;
+    border-radius: 10px;
+    background: #0d1f36;
+  }
+  .short-card p { font-size: 12px; font-weight: 800; margin-top: 6px; }
+
+  /* STANDALONE SHORTS FACTORY (MONOPOLIO CERO ARCHITECTURE FOR KIDS) */
+  .weekly-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .day-card {
+    border: 2px solid var(--line);
+    border-radius: 15px;
+    padding: 13px 14px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+    transition: all 0.16s;
+  }
+  .day-card.produciendo {
+    border-color: var(--purple);
+    background: #f8f5ff;
+    box-shadow: 0 5px 15px rgba(132, 94, 247, 0.16);
+  }
+  .day-card.listo {
+    border-color: var(--mint);
+    background: #f1fdf7;
+  }
+  .day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .day-name {
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--purple);
+    background: var(--purple-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .day-cat {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--sky);
+  }
+  .day-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.32;
+  }
+  .day-hook {
+    font-size: 12px;
+    color: var(--muted);
+    background: #f6faff;
+    padding: 7px 9px;
+    border-radius: 9px;
+    border-left: 3px solid var(--sun);
+  }
+  .day-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .ideas-explorer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 11px;
+    margin: 12px 0 16px;
+  }
+  .idea-card {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fbfdff;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .idea-card:hover {
+    border-color: var(--purple);
+    background: #f9f6ff;
+    transform: translateY(-2px);
+  }
+  .idea-card.selected {
+    border-color: var(--coral);
+    background: #fff6f3;
+    box-shadow: 0 5px 14px rgba(255, 100, 72, 0.15);
+  }
+  .idea-card-cat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--purple);
+    margin-bottom: 5px;
+  }
+  .idea-card-title {
+    font-size: 13.8px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .idea-card-hook {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .shorts-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .short-ready-card {
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 13px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: 0 4px 14px rgba(20, 44, 76, 0.05);
+  }
+  .short-ready-card video {
+    width: 100%;
+    aspect-ratio: 9/16;
+    max-height: 410px;
+    border-radius: 12px;
+    background: #0d1f36;
+    object-fit: contain;
+  }
+  .mini-posters-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .mini-posters-row img {
+    width: 100%;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+  }
+
+  /* SCENES STORYBOARD */
+  .scenes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .scene-card {
+    border: 1.8px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fbfdff;
+  }
+  .scene-card.interactive {
+    border-color: #ffb800;
+    background: #fffdf4;
+  }
+  .sc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .sc-badge {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .sc-dlg {
+    background: #eef6ff;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .sc-meta {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* FORM WIZARD */
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-weight: 800; font-size: 13.5px; margin-bottom: 5px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; }
+  .idea-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .idea-chip {
+    background: var(--sun-soft);
+    border: 1.5px solid #ffd452;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .idea-chip:hover { background: var(--sun); }
+  .idea-chip.active {
+    background: var(--purple);
+    color: #fff;
+    border-color: var(--purple);
+  }
+
+  /* CHARACTERS & SFX */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+    gap: 14px;
+  }
+  .char-card {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .el-voice-box {
+    background: #fffdf2;
+    border: 1.5px solid #ffe066;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .sfx-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+  .sfx-btn {
+    border: 2px solid var(--line);
+    background: #f8fbff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .sfx-btn:hover { background: var(--sun-soft); border-color: var(--sun); }
+
+  pre.copy-box {
+    background: #f5f9ff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    white-space: pre-wrap;
+    font-size: 12.5px;
+    max-height: 260px;
+    overflow-y: auto;
+    margin-top: 8px;
+  }
+
+  /* ESTUDIO DE CANCIONES Y VIDEOCLIPS INFANTILES (BANDA MUSICAL KIDS) */
+  .tab-btn.tab-music-highlight {
+    background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
+    color: #d9480f;
+    border: 1.5px solid #ffc078;
+  }
+  .tab-btn.tab-music-highlight.active {
+    background: linear-gradient(135deg, #ff6448 0%, #f76707 100%);
+    color: #fff;
+    border-color: #f76707;
+    box-shadow: 0 4px 12px rgba(247, 103, 7, 0.32);
+  }
+  .btn-go-music {
+    width: 100%;
+    border: 2px solid #ffc078;
+    background: #fff4e6;
+    color: #d9480f;
+    padding: 10px 12px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-bottom: 13px;
+    transition: all 0.15s;
+  }
+  .btn-go-music:hover { background: var(--coral); color: #fff; border-color: var(--coral); }
+  .card-music-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #fff9db 48%, #fff0f6 100%);
+    border: 2.5px solid #ffa94d;
+  }
+  .songbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .song-card {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.16s;
+  }
+  .song-card:hover {
+    border-color: #ffa94d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(247, 103, 7, 0.10);
+  }
+  .song-card.produced {
+    background: #f6fffb;
+    border-color: #63e6be;
+  }
+  .mv-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+  }
+  @media (max-width: 760px) { .mv-gallery-grid { grid-template-columns: 1fr; } }
+  .mv-ready-card {
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 5px 16px rgba(20, 44, 76, 0.06);
+  }
+  .mv-covers-row {
+    display: grid;
+    grid-template-columns: 1.5fr 0.85fr 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  .mv-covers-row img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    object-fit: cover;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 32, 56, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 2.5px solid #ffd452;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px 24px;
+    box-shadow: 0 18px 50px rgba(15, 32, 56, 0.32);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">🌈</div>
+    <div>
+      <h1>PANEL CREADOR DE VIDEOS, SHORTS Y CANCIONES PARA NIÑOS</h1>
+      <small>Voces ElevenLabs · Canciones Cantadas + Videoclips Karaoke · Shorts 9:16 + Videos Largos · COPPA</small>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="estudio" onclick="cambiarVista('estudio')">🎬 Videos Largos 1-Clic</button>
+    <button class="tab-btn tab-shorts-highlight" data-tab="shorts" onclick="cambiarVista('shorts')">📱 Fábrica de Shorts 9:16</button>
+    <button class="tab-btn tab-music-highlight" data-tab="canciones" onclick="cambiarVista('canciones')">🎵 Canciones y Videoclips</button>
+    <button class="tab-btn" data-tab="crear" onclick="cambiarVista('crear')">✨ Crear Video a Medida</button>
+    <button class="tab-btn" data-tab="voces" onclick="cambiarVista('voces')">🦊 Voces ElevenLabs & SFX</button>
+    <button class="tab-btn" data-tab="formula" onclick="cambiarVista('formula')">📊 Estudio YouTube Kids</button>
+    <button class="tab-btn" data-tab="tokens" onclick="cambiarVista('tokens')">🔑 Tokens & Ajustes</button>
+    <button class="tab-btn" style="background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border:none;" data-tab="quantum" onclick="cambiarVista('quantum');cargarQuantumStudio();">⚡ Estudio Cuántico 2.0</button>
+  </nav>
+
+  <div class="header-pills">
+    <span class="pill-el" id="hdr-el" onclick="cambiarVista('voces')">🎙️ ElevenLabs…</span>
+    <span class="pill-hf" id="hdr-hf" onclick="cambiarVista('tokens')">⚡ ZeroGPU…</span>
+    <button class="btn-folder-top" onclick="abrirCarpetaCanciones('')">🎵 Canciones Listas</button>
+    <button class="btn-folder-top" onclick="abrirCarpetaShorts('')">📱 Shorts Listos</button>
+    <button class="btn-folder-top" onclick="abrirCarpetaSalida()">📂 Videos Listos</button>
+  </div>
+</header>
+
+<!-- ==================== VISTA 1: ESTUDIO 1-CLIC (VIDEOS LARGOS) ==================== -->
+<section id="view-estudio" class="view active">
+  <div class="studio-grid">
+    <aside class="sidebar">
+      <button class="btn-new-custom" onclick="cambiarVista('crear')">
+        ✨ + CREAR NUEVO VIDEO LARGO
+      </button>
+      <button class="btn-go-shorts" style="margin-bottom:7px;" onclick="cambiarVista('shorts')">
+        📱 + CREAR SHORTS INFANTILES 9:16
+      </button>
+      <button class="btn-go-music" onclick="cambiarVista('canciones')">
+        🎵 + CREAR CANCIÓN Y VIDEOCLIP
+      </button>
+      <div class="filter-bar" id="filter-bar">
+        <button class="f-chip active" onclick="filtrarEps('todos', this)">Todos</button>
+        <button class="f-chip" onclick="filtrarEps('cuento_valores', this)">💛 Valores</button>
+        <button class="f-chip" onclick="filtrarEps('habitos_rutinas', this)">🪥 Hábitos</button>
+        <button class="f-chip" onclick="filtrarEps('aprende_jugando', this)">🔢 Aprende</button>
+        <button class="f-chip" onclick="filtrarEps('aventura_musical', this)">🎵 Canción</button>
+      </div>
+      <div id="lista-episodios"></div>
+    </aside>
+
+    <main class="workspace" id="ep-workspace">
+      <div class="card">Cargando estudio infantil…</div>
+    </main>
+  </div>
+</section>
+
+<!-- ==================== VISTA 2: FÁBRICA DE SHORTS INFANTILES 9:16 (INDEPENDIENTE) ==================== -->
+<section id="view-shorts" class="view">
+  <div class="container-page">
+
+    <!-- CONFIGURACIÓN GLOBAL DE PRODUCCIÓN DE SHORTS -->
+    <div class="card card-shorts-hero">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div class="tag-row">
+            <span class="tag age">📱 Formato Vertical Nativo 1080×1920 (9:16)</span>
+            <span class="tag el">🎙️ Voces ElevenLabs Multi-Personaje + Pausa Interactiva</span>
+            <span class="tag safe">💬 Subtítulos Karaoke Zona Segura + 3 Pósters + COPPA</span>
+          </div>
+          <h2 style="font-size:25px;font-weight:900;">📱 Fábrica Independiente de Shorts para Niños (40–52 s)</h2>
+          <p style="color:var(--muted);font-size:14px;margin-top:4px;">
+            Crea Shorts infantiles 100% independientes del video largo con la arquitectura de <b>Monopolio Cero</b> adaptada a preescolar: <b>10 micro-cortes dinámicos (8 escenas IA 9:16 + 2 Flashcards Educativas 3D animadas)</b>, voces ElevenLabs de cada personaje, subtítulos karaoke palabra por palabra, portada incrustada en el fotograma 0 y ficha COPPA lista para subir.
+          </p>
+        </div>
+        <button class="btn btn-sun" onclick="abrirCarpetaShorts('')">📂 Abrir Carpeta Shorts Listos</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px;padding-top:14px;border-top:1.5px dashed #d0bfff;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎨 Estilo Visual de los Shorts</label>
+          <select id="sh-estilo">
+            <option value="3d_pixar">🎬 3D Pixar / Disney Luminoso</option>
+            <option value="2d_bluey">🎨 2D Ilustración Cálida (Estilo Bluey / Plim Plim)</option>
+            <option value="claymation">🧸 Plastilina 3D Artesanal (Claymation)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎙️ Casting de Voces ElevenLabs</label>
+          <select id="sh-voz">
+            <option value="auto">🎭 Multi-Personaje Automático (Narradora + Lilo + Mimí + Toto + Pipa + Bubú)</option>
+            <option value="narrador">🌟 Solo La Voz Amiga (Narradora Cálida Oficial)</option>
+            <option value="lilo">🦊 Protagonista Lilo el Zorrito (Gigi Alegre)</option>
+            <option value="mimi">🐰 Protagonista Mimí la Conejita (Mimi Dulce)</option>
+            <option value="toto">🐻 Protagonista Toto el Osito (Will Tierno)</option>
+            <option value="pipa">🦆 Protagonista Pipa la Patita (Jessica Juguetona)</option>
+            <option value="bubu">🦉 Protagonista Abuelo Bubú (Abuelo Sabio Oficial)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🚀 Motor Visual 9:16</label>
+          <select id="sh-modo">
+            <option value="wan_ia">🌟 Animación IA Vertical (FLUX 9:16 + Wan 2.2 + Flashcards 3D)</option>
+            <option value="rapido_dinamico">⚡ Rápido Dinámico 24fps (~90s · FLUX 9:16 + 4 Cámaras + Flashcards 3D)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- MONITOR EN VIVO DE LA COLA DE SHORTS -->
+      <div class="prog-box" id="sh-prog-box">
+        <div class="prog-top">
+          <span id="sh-prog-hdr">✨ Fábrica de Shorts lista · Cola 1 a 1 inactiva</span>
+          <span id="sh-prog-pct">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="sh-prog-fill"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <span style="font-size:12.5px;color:var(--muted);">Los Shorts terminados aparecen automáticamente abajo en la Galería y en <code>SHORTS_LISTOS_YOUTUBE_KIDS</code>.</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-sm btn-coral" id="btn-sh-cancel" style="display:none;" onclick="cancelarColaShorts()">⏹ Detener Cola</button>
+            <button class="btn btn-sm" id="btn-sh-reset" onclick="resetColaShorts()">🔄 Limpiar Monitor</button>
+          </div>
+        </div>
+        <div class="prog-logs" id="sh-prog-logs" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- CARD 1: PILOTO SEMANAL ALEATORIO DE 7 SHORTS (LUNES A DOMINGO) -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="font-size:20px;">🗓️ Piloto Semanal Aleatorio: 7 Shorts Infantiles (Lunes a Domingo · Cerebro Anti-Repetición)</h2>
+          <p style="font-size:13px;color:var(--muted);">
+            Un pilar pedagógico distinto cada día de la semana (Contar, Colores, Animales, Valores, Hábitos, Emociones y Mini-Canción) sin repetir jamás Shorts ya producidos. Puedes cambiar cualquier día o producir uno solo o los 7 en cola 1 a 1.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sun" onclick="cargarPlanSemanalShorts()">🎲 Sortear Otros 7 de la Semana</button>
+          <button class="btn btn-purple" id="btn-sh-batch" onclick="producirPlanSemanal(null)">🚀 Producir Semana Completa (7 en Cola)</button>
+        </div>
+      </div>
+
+      <div class="weekly-grid" id="weekly-plan-grid">
+        <div style="padding:14px;color:var(--muted);">Generando plan semanal infantil…</div>
+      </div>
+    </div>
+
+    <!-- CARD 2: CREADOR DE SHORT INDIVIDUAL + EXPLORADOR VISUAL DE IDEAS -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:20px;">✨ Crear 1 Short Infantil Individual (Explorador de Ideas + Tema Libre)</h2>
+          <p style="font-size:13px;color:var(--muted);">Haz clic en una tarjeta educativa para cargarla, pulsa <b>🎲 Sorpréndeme</b>, genera ideas nuevas con Gemini IA o escribe tu propio tema abajo.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-sun" onclick="sorprenderShort()">🎲 Sorpréndeme</button>
+          <button class="btn btn-sm btn-coral" id="btn-ideas-ia" onclick="generarIdeasShortsIA()">🔥 +8 Nuevas Ideas con IA</button>
+        </div>
+      </div>
+
+      <div class="idea-chips" id="sh-pilar-chips">
+        <span class="idea-chip active" onclick="filtrarIdeasShorts('todos', this)">🌈 Todos</span>
+        <span class="idea-chip" onclick="filtrarIdeasShorts('numeros_contar', this)">🔢 Contar Jugando</span>
+        <span class="idea-chip" onclick="filtrarIdeasShorts('colores_formas', this)">🎨 Colores y Formas</span>
+        <span class="idea-chip" onclick="filtrarIdeasShorts('animales_sonidos', this)">🐾 Animales y Sonidos</span>
+        <span class="idea-chip" onclick="filtrarIdeasShorts('valores_corazon', this)">💛 Valores del Corazón</span>
+        <span class="idea-chip" onclick="filtrarIdeasShorts('habitos_superheroes', this)">🪥 Hábitos Diarios</span>
+        <span class="idea-chip" onclick="filtrarIdeasShorts('calma_emociones', this)">🎈 Calma y Emociones</span>
+        <span class="idea-chip" onclick="filtrarIdeasShorts('mini_canciones', this)">🎵 Mini-Canción</span>
+      </div>
+
+      <div class="ideas-explorer-grid" id="short-ideas-grid"></div>
+
+      <div style="background:#f7faff;border:2px solid var(--line);border-radius:15px;padding:16px;">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>🌟 Título o Tema del Short Infantil (puedes escribir cualquier idea personalizada)</label>
+            <input type="text" id="short-titulo" oninput="onShortTituloInput()" placeholder="Ej: Adivina qué animal soy / Contamos 5 Manzanas con Lilo">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>🎬 Formato del Short</label>
+            <select id="short-formato" data-auto-set="1" onchange="this.dataset.autoSet='0'">
+              <option value="auto" selected>🤖 Automático Inteligente (según tema)</option>
+              <option value="adivinanza">🕵️ Adivinanza con Pistas + Quiz</option>
+              <option value="reto_numeros">🔢 Reto Matemático + Quiz</option>
+              <option value="mini_cuento">📖 Mini-Cuento Animado</option>
+              <option value="sabias_que">💡 ¿Sabías Qué? + Quiz</option>
+              <option value="mini_cancion">🎵 Mini-Canción Coreografía</option>
+              <option value="juego_movimiento">🕺 Juego de Movimiento (Lilo Dice)</option>
+              <option value="emociones">🎈 Historia de Emociones y Calma</option>
+              <option value="chiste_risas">😂 Situación Cómica Infantil</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>🎓 Pilar Educativo</label>
+            <select id="short-pilar">
+              <option value="numeros_contar">🔢 Contar Jugando (Números)</option>
+              <option value="colores_formas">🎨 Colores y Formas</option>
+              <option value="animales_sonidos">🐾 Animales y Sonidos</option>
+              <option value="valores_corazon" selected>💛 Valores del Corazón</option>
+              <option value="habitos_superheroes">🪥 Hábitos de Superhéroe</option>
+              <option value="calma_emociones">🎈 Calma y Emociones</option>
+              <option value="mini_canciones">🎵 Mini-Canción Rítmica</option>
+            </select>
+          </div>
+        </div>
+        <div class="prod-controls">
+          <button class="btn-giant-purple" id="btn-sh-single" onclick="producirShortIndividual()">
+            📱 CREAR Y MONTAR SHORT INFANTIL 9:16 AHORA (1 CLIC)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: GALERÍA DE SHORTS INFANTILES LISTOS -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:20px;">📚 Shorts Infantiles 9:16 Listos para Subir <span id="shorts-count-badge" class="tag safe">0 listos</span></h2>
+          <p style="font-size:13px;color:var(--muted);">Cada Short incluye video vertical <code>1080×1920</code> con portada en fotograma 0, karaoke zona segura, 3 pósters verticales (incluyendo póster sin texto) y ficha COPPA.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" onclick="cargarGaleriaShorts()">🔄 Actualizar Galería</button>
+          <button class="btn btn-sm btn-sun" onclick="abrirCarpetaShorts('')">📂 Abrir Carpeta Raíz</button>
+        </div>
+      </div>
+      <div class="shorts-gallery-grid" id="shorts-galeria-grid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== VISTA 2B: ESTUDIO DE CANCIONES Y VIDEOCLIPS INFANTILES (BANDA MUSICAL KIDS) ==================== -->
+<section id="view-canciones" class="view">
+  <div class="container-page">
+
+    <!-- HERO Y CONFIGURACIÓN DEL ESTUDIO DE CANCIONES Y VIDEOCLIPS INFANTILES -->
+    <div class="card card-music-hero">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div class="tag-row">
+            <span class="tag" style="background:#fff0f6;color:#c2255c;">🎵 Estudio Musical Infantil Profesional</span>
+            <span class="tag el">👩‍🎤 Voz Femenina Dulce Cristal-Clear (HeartMuLa 3B ES + ACE-Step + YuE 2)</span>
+            <span class="tag safe">🎬 Video 3D Animado Real (Wan 2.2 IA) + Karaoke \kf + Kit 16 Archivos</span>
+          </div>
+          <h2 style="font-size:25px;font-weight:900;">🎵 Estudio de Canciones y Videoclips 3D Animados (Voz Femenina + 16:9 + Short 9:16)</h2>
+          <p style="color:var(--muted);font-size:14px;margin-top:4px;">
+            Compone y produce canciones infantiles profesionales con <b>voz femenina dulce y dicción cristalina en español</b> (con control de calidad automático por IA), storyboard visual fiel verso por verso al protagonista de la canción, <b>animación de video 3D real (`Wan 2.2` / `LTX-Video` ZeroGPU)</b>, <b>Videoclip Oficial 16:9 (`1920×1080`) con Karaoke `\kf` palabra por palabra</b>, <b>Short Musical 9:16 (`1080×1920`)</b> y entrega automática de los <b>16 archivos oficiales en `videos para subir`</b>.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-coral" onclick="producirCancionAuto100()">🎲 100% Auto: Inventar y Producir Videoclip</button>
+          <button class="btn btn-sun" onclick="abrirCarpetaCanciones('')">📂 Abrir Carpeta Canciones Listas</button>
+        </div>
+      </div>
+
+      <!-- SELECTORES GLOBALES DEL ESTUDIO MUSICAL -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px;padding-top:14px;border-top:1.5px dashed #ffc078;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎼 Estilo Musical Infantil</label>
+          <select id="song-estilo-musical">
+            <option value="fiesta_plim_plim" selected>🎪 Fiesta Súper Alegre Plim Plim (Pop-Ska Rápido · 134 BPM)</option>
+            <option value="baile_energia">🐸 Turbo Baile Saltarín & Juegos (Estilo Chu Chu Ua · 136 BPM)</option>
+            <option value="rock_escolar">🎸 Ska-Rock Infantil de Fiesta (Show Circo · 134 BPM)</option>
+            <option value="granja_zenon">🐮 Fiesta Bailarina de la Granja (130 BPM)</option>
+            <option value="vitamina_kids">☀️ Show Musical Soleado & Coreografía (130 BPM)</option>
+            <option value="ronda_luli">🌸 Pop Infantil Brillante & Palmas (128 BPM)</option>
+            <option value="cuna_estrellita">🌙 Nana de Cajita Musical (Hora de Dormir · 78 BPM)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎨 Estilo Visual del Videoclip</label>
+          <select id="song-estilo-visual">
+            <option value="3d_pixar">🎬 3D Pixar / Disney Musical Luminoso</option>
+            <option value="2d_cartoon">🎨 2D Cartoon Musical Colorido</option>
+            <option value="plastilina_clay">🧸 Plastilina 3D Stop-Motion Musical</option>
+            <option value="acuarela_cuento">🌸 Cuento Ilustrado Acuarela Mágica</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎤 Protagonista / Solista + Coro</label>
+          <select id="song-personaje">
+            <option value="lilo">🦊 Lilo el Zorrito + Coro Pandilla Arcoíris</option>
+            <option value="mimi">🐰 Mimí la Conejita + Coro Infantil</option>
+            <option value="toto">🐻 Toto el Osito + Coro Infantil</option>
+            <option value="pipa">🦆 Pipa la Patita + Coro Infantil</option>
+            <option value="bubu">🦉 Abuelo Bubú + Coro Infantil</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎚️ Motor Vocal Femenino Hugging Face (23 Tokens ZeroGPU)</label>
+          <select id="song-modo-audio">
+            <option value="banda_estudio">🎺 Banda Fiesta Plim Plim + Voces Estudio (Instantáneo · 134 BPM · Sin cuota HF)</option>
+            <option value="auto" selected>🤖 Cascada Inteligente Verificada (HeartMuLa 3B ES → ACE-Step Femenino → YuE 2 · Control Calidad IA)</option>
+            <option value="heartmula_ia">👩‍🎤 HeartMuLa 3B Español Femenino (Máxima Dicción y Dulzura Vocal ~94% Claridad)</option>
+            <option value="acestep_ia">🎶 ACE-Step Studio Femenino (Voz Cantada + Banda Real Rápida)</option>
+            <option value="yue2_ia">🎤 YuE 2 Studio Femenino (Auto-Quota Fit)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- MONITOR EN VIVO DE PRODUCCIÓN MUSICAL -->
+      <div class="prog-box" id="song-prog-box">
+        <div class="prog-top">
+          <span id="song-prog-hdr">✨ Estudio Musical Infantil listo · Selecciona una canción del catálogo o compón una nueva</span>
+          <span id="song-prog-pct">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="song-prog-fill"></div></div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+          Cada producción entrega los 16 archivos oficiales en <code>videos para subir/KIDS_Lanzamiento_XXX_...</code>: <code>video_youtube_16_9.mp4</code> (Animación 3D Real Wan 2.2) + <code>video_shorts_9_16.mp4</code> + <code>4_AUDIO_MASTER_ESTUDIO.wav</code> (Voz Femenina -14 LUFS) + <code>3_MINIATURA_YOUTUBE_ALTO_CTR.jpg</code> + Portadas, Subtítulos Karaoke y Fichas YouTube.
+        </div>
+        <div class="prog-logs" id="song-prog-logs" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- CARD 1: COMPOSITOR GEMINI IA DE CANCIONES INFANTILES (FLUJO BANDA MUSICAL) -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:20px;">🏆 Compositor de Hits Virales IA v5 (Gancho-Firma · Coro A-A-B-A · Pregunta-Respuesta · 128–136 BPM)</h2>
+          <p style="font-size:13px;color:var(--muted);">
+            Escribe una idea, hábito, juego o animalito, elige el <b>Modo de Diversión</b> o pulsa <b>🎲 Inventar Idea Divertida con IA</b>. Cada canción se compone 3 veces y se elige la más pegadiza con el <b>Hit Score</b> (gancho repetido, coro corto, título en el coro, pregunta-respuesta); si el coro no llega a 85 se pule automáticamente.
+          </p>
+        </div>
+        <button class="btn btn-sm btn-sun" id="btn-song-inspirar" onclick="inspirarIdeaCancionIA()">🎲 Inventar Idea Divertida con IA</button>
+      </div>
+
+      <div class="idea-chips">
+        <span class="idea-chip" onclick="cargarChispaCancion('El Baile del Cangrejito Patas Locas', 'Un cangrejito rojo con sombrero de playa que camina de costadito, toca las maracas con sus pinzas diciendo ¡clac, clac! y juega a la estatua.', 'baile_energia', 'estatua_congelada')">🦀 Cangrejito Patas Locas</span>
+        <span class="idea-chip" onclick="cargarChispaCancion('El Monito Tito y su Banana Maraca', 'Un monito travieso que usa una banana amarilla como micrófono, mueve la pancita diciendo ¡uah, uah! y hace cosquillas.', 'granja_zenon', 'cosquillas_risa')">🐒 Monito Banana Maraca</span>
+        <span class="idea-chip" onclick="cargarChispaCancion('El Tren Chu-Chú de las Frutas', 'Un trencito alegre que recoge manzanas rojas, plátanos amarillos y uvas moradas haciendo ¡chu-chuuu! mientras los niños saltan.', 'ronda_luli', 'auto')">🚂 Tren de las Frutas</span>
+        <span class="idea-chip" onclick="cargarChispaCancion('Dino-Rock del Ukelele Chiquitito', 'Un pequeño T-Rex de bracitos cortos con gafas de sol que toca un ukelele chiquitito diciendo ¡roar, roar! y congela su colita.', 'rock_escolar', 'estatua_congelada')">🦖 Dino-Rock Ukelele</span>
+        <span class="idea-chip" onclick="cargarChispaCancion('La Tortuguita Lenta y el Cohete Veloz', 'Juego musical cómico donde todos caminan en cámara lenta como tortuguita y de pronto saltan rápido como cohete espacial.', 'baile_energia', 'camara_lenta_rapida')">🐢⚡ Tortuga vs. Cohete</span>
+        <span class="idea-chip" onclick="cargarChispaCancion('Respiro Como un Globito de Luz', 'Toto enseña el superpoder mágico de calmar el enojo oliendo una florcita y soplando una velita diciendo ¡fuuu, fuuu!', 'vitamina_kids', 'magia_superpoder')">🎈 Globito de la Calma</span>
+        <span class="idea-chip" onclick="cargarChispaCancion('Duerme Pequeña Estrellita de Algodón', 'Nana suave con celesta y arpa donde una estrellita esponjosa arropa a todos los animalitos del Valle Arcoíris.', 'cuna_estrellita', 'auto')">🌙 Nana de Algodón</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:12px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎵 Título de la Canción (Opcional · La IA lo crea)</label>
+          <input type="text" id="song-idea-title" placeholder="Ej: El Baile del Cangrejito Patas Locas">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>💡 Idea, Protagonista, Accesorio Gracioso o Juego</label>
+          <input type="text" id="song-idea-text" placeholder="Ej: Un cangrejito con gafas de sol que toca maracas diciendo ¡clac, clac! y juega a la estatua">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎭 Modo de Diversión y Juego Infantil</label>
+          <select id="song-modo-diversion">
+            <option value="aceleron_plim_plim" selected>🚀 ¡Más Rápido! Fiesta & Palmas Estilo Plim Plim</option>
+            <option value="auto">🎲 Sorpresa Divertida Automática</option>
+            <option value="estatua_congelada">🗿 Juego de la Estatua Congelada</option>
+            <option value="camara_lenta_rapida">🐢⚡ Tortuga Lenta vs. Cohete Rápido</option>
+            <option value="imitacion_animales">🐸🐮 Festival de Sonidos y Animales</option>
+            <option value="cosquillas_risa">🤭🎉 Pancita, Cosquillas y Risa</option>
+            <option value="magia_superpoder">✨🦸‍♂️ Magia y Superpoderes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prod-controls" style="margin-top:14px;">
+        <button class="btn-giant" id="btn-song-compose-prod" onclick="componerYProducirCancion()">
+          🚀 COMPONER Y PRODUCIR VIDEOCLIP DE UNA VEZ (16:9 + SHORT 9:16)
+        </button>
+        <button class="btn btn-primary" id="btn-song-only-lyrics" onclick="componerSoloVerLetra()">
+          ✨ Solo Componer y Ver / Mejorar Letra Primero
+        </button>
+        <button class="btn btn-coral" id="btn-song-auto" onclick="producirCancionAuto100()">
+          🎲 100% Auto y Producir
+        </button>
+        <button class="btn btn-coral" id="btn-song-cancel" style="display:none;" onclick="cancelarProduccionCancion()">
+          ⏹ Detener
+        </button>
+        <label style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="chk-song-regenerar"> 🔄 Regenerar desde cero
+        </label>
+      </div>
+    </div>
+
+    <!-- CARD 2: CATÁLOGO DEL CANCIONERO INFANTIL (16+ ÉXITOS ORIGINALES) -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:20px;">
+            📚 Cancionero Infantil Original (Estructura Unificada Viral 29 Versos)
+            <span id="songs-cat-badge" class="tag">16 canciones</span>
+            <span id="songs-pending-badge" class="tag el">16 pendientes</span>
+            <span id="songs-prod-badge" class="tag safe">0 producidas</span>
+          </h2>
+          <p style="font-size:13px;color:var(--muted);">
+            Catálogo de éxitos infantiles con ganchos repetitivos, onomatopeyas, coreografías y juegos de estatua. Pulsa <b>📜 Ver / Mejorar Letra</b> para editar o potenciar los versos con IA, o <b>🚀 Producir Videoclip</b> para grabarla completa.
+          </p>
+        </div>
+        <button class="btn btn-sm" onclick="cargarCatalogoCanciones()">🔄 Actualizar Catálogo</button>
+      </div>
+
+      <!-- FILTROS POR ESTADO Y POR GÉNERO -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;margin-bottom:8px;align-items:center;">
+        <span style="font-size:12px;font-weight:900;color:var(--navy);margin-right:2px;">ESTADO:</span>
+        <span class="idea-chip active" id="chip-filter-pendientes" style="font-weight:900;background:#fff3bf;color:#8c5800;border:1.5px solid #ffd43b;" onclick="filtrarEstadoCanciones('pendientes', this)">⏳ Solo Pendientes por Crear (<span id="count-chip-pending">14</span>)</span>
+        <span class="idea-chip" id="chip-filter-producidas" style="font-weight:900;" onclick="filtrarEstadoCanciones('producidas', this)">✅ Ya Creadas / Producidas (<span id="count-chip-produced">4</span>)</span>
+        <span class="idea-chip" id="chip-filter-todas" style="font-weight:900;" onclick="filtrarEstadoCanciones('todas', this)">🌈 Catálogo Completo (<span id="count-chip-total">18</span>)</span>
+      </div>
+
+      <div class="idea-chips" id="song-cat-filter-chips" style="margin-top:4px;margin-bottom:6px;">
+        <span class="idea-chip active" onclick="filtrarCatalogoCanciones('todos', this)">🌈 Todos los Ritmos</span>
+        <span class="idea-chip" onclick="filtrarCatalogoCanciones('fiesta_plim_plim', this)">🎪 Fiesta Plim Plim</span>
+        <span class="idea-chip" onclick="filtrarCatalogoCanciones('ronda_luli', this)">🌸 Ronda Pop</span>
+        <span class="idea-chip" onclick="filtrarCatalogoCanciones('granja_zenon', this)">🐮 Granja Alegre</span>
+        <span class="idea-chip" onclick="filtrarCatalogoCanciones('vitamina_kids', this)">☀️ Show Jardín</span>
+        <span class="idea-chip" onclick="filtrarCatalogoCanciones('baile_energia', this)">🕺 Coreografía</span>
+        <span class="idea-chip" onclick="filtrarCatalogoCanciones('rock_escolar', this)">🎸 Banda Fiesta</span>
+        <span class="idea-chip" onclick="filtrarCatalogoCanciones('cuna_estrellita', this)">🌙 Cuna</span>
+      </div>
+
+      <div class="songbook-grid" id="songbook-catalog-grid"></div>
+    </div>
+
+    <!-- CARD 3: GALERÍA DE VIDEOCLIPS Y SHORTS MUSICALES PRODUCIDOS -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="font-size:20px;">🎬 Videoclips Oficiales 16:9 y Shorts Musicales 9:16 Producidos</h2>
+          <p style="font-size:13px;color:var(--muted);">
+            Reproduce tus videoclips con Karaoke palabra por palabra, descarga el Short vertical 9:16 del coro, escucha el Master de Audio (-14 LUFS) y copia la ficha YouTube Kids (COPPA).
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" onclick="cargarCatalogoCanciones()">🔄 Actualizar Galería</button>
+          <button class="btn btn-sm btn-sun" onclick="abrirCarpetaCanciones('')">📂 Abrir Carpeta Raíz</button>
+        </div>
+      </div>
+
+      <div class="mv-gallery-grid" id="songs-produced-grid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL VISOR Y EDITOR DE LETRA DE CANCIÓN INFANTIL -->
+<div class="modal-backdrop" id="modal-letra-cancion" onclick="if(event.target===this) cerrarModalLetra()">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <h2 style="font-size:21px;font-weight:900;" id="modal-song-header">📜 Letra de la Canción Infantil</h2>
+      <button class="btn btn-sm" onclick="cerrarModalLetra()">✖ Cerrar</button>
+    </div>
+
+    <div id="modal-song-eval-bar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;background:#fff9db;border:1.5px solid #ffd43b;border-radius:12px;font-size:12px;font-weight:800;color:#8c5800;"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>🎵 Título de la Canción</label>
+        <input type="text" id="modal-song-title">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>🌱 Tema / Juego / Enseñanza</label>
+        <input type="text" id="modal-song-theme">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>🎼 Estilo Musical</label>
+        <select id="modal-song-estilo">
+          <option value="fiesta_plim_plim">🎪 Fiesta Plim Plim (134 BPM)</option>
+          <option value="baile_energia">🐸 Turbo Baile (136 BPM)</option>
+          <option value="rock_escolar">🎸 Ska-Rock Fiesta (134 BPM)</option>
+          <option value="granja_zenon">🐮 Granja Bailarina (130 BPM)</option>
+          <option value="vitamina_kids">☀️ Show Soleado (130 BPM)</option>
+          <option value="ronda_luli">🌸 Pop Brillante (128 BPM)</option>
+          <option value="cuna_estrellita">🌙 Nana de Cuna (78 BPM)</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>🎨 Estilo Visual Videoclip</label>
+        <select id="modal-song-visual">
+          <option value="3d_pixar">🎬 3D Pixar Musical</option>
+          <option value="2d_cartoon">🎨 2D Cartoon Musical</option>
+          <option value="plastilina_clay">🧸 Plastilina 3D</option>
+          <option value="acuarela_cuento">🌸 Acuarela Cuento</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>🎤 Protagonista</label>
+        <select id="modal-song-lider">
+          <option value="lilo">🦊 Lilo el Zorrito</option>
+          <option value="mimi">🐰 Mimí la Conejita</option>
+          <option value="toto">🐻 Toto el Osito</option>
+          <option value="pipa">🦆 Pipa la Patita</option>
+          <option value="bubu">🦉 Abuelo Bubú</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>🎭 Juego a Inyectar con IA</label>
+        <select id="modal-song-diversion">
+          <option value="aceleron_plim_plim" selected>🚀 ¡Más Rápido! Fiesta & Palmas Estilo Plim Plim</option>
+          <option value="auto">🎲 Sorpresa Automática</option>
+          <option value="estatua_congelada">🗿 Juego de la Estatua</option>
+          <option value="camara_lenta_rapida">🐢⚡ Tortuga vs. Cohete</option>
+          <option value="imitacion_animales">🐸🐮 Sonidos Locos</option>
+          <option value="cosquillas_risa">🤭🎉 Cosquillas y Risa</option>
+          <option value="magia_superpoder">✨🦸‍♂️ Magia y Superpoder</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <label style="margin-bottom:0;">🎤 Letra Oficial Unificada (9 Bloques · 29 Versos Cantados · 4 Estribillos Idénticos)</label>
+        <button class="btn btn-sm btn-sun" id="btn-modal-mejorar-ia" onclick="mejorarLetraModalIA()">✨ Hacer 10x Más Divertida con IA</button>
+      </div>
+      <textarea id="modal-song-lyrics" rows="16" style="font-family:Consolas,monospace;font-size:13px;line-height:1.45;"></textarea>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <button class="btn" onclick="copiarLetraModal()">📋 Copiar Letra</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="guardarLetraModal(false)">💾 Guardar en Cancionero</button>
+        <button class="btn btn-coral" onclick="guardarLetraModal(true)">🚀 Guardar y Producir Videoclip Ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VISTA 3: CREAR VIDEO LARGO A MEDIDA ==================== -->
+<section id="view-crear" class="view">
+  <div class="container-page">
+    <div class="card card-hero">
+      <h2 style="font-size:24px;margin-bottom:6px;">✨ Creador de Videos Infantiles Largos a Medida (16:9 · 1 Clic)</h2>
+      <p style="color:var(--muted);margin-bottom:16px;">
+        Elige una idea rápida o escribe cualquier enseñanza, rutina, canción o cuento. El panel escribe el guion interactivo (estilo Bluey / Plim Plim / Pocoyó), valida que sea 100% seguro para niños, graba las voces con <b>ElevenLabs Multi-Personaje</b> y pausas interactivas, anima las escenas, compone la música alegre continua con efectos cartoon y te entrega el video + 3 miniaturas + 3 Shorts derivados listos para YouTube Kids.
+      </p>
+
+      <div class="lbl-sec">💡 Ideas rápidas (clic para rellenar):</div>
+      <div class="idea-chips">
+        <span class="idea-chip" onclick="usarIdea('¡A Lavarse los Dientes Cantando!', 'Enseñar a los niños el hábito divertido de cepillarse los dientes arriba, abajo y en circulitos después de comer.', 'aventura_musical')">🪥 Canción Lavarse los Dientes</span>
+        <span class="idea-chip" onclick="usarIdea('La Canasta Mágica de los Colores', 'Aprender los colores primarios (rojo, amarillo, azul y verde) buscando frutas deliciosas con preguntas interactivas.', 'aprende_jugando')">🎨 Aprender los Colores</span>
+        <span class="idea-chip" onclick="usarIdea('Contamos hasta Cinco con los Animalitos', 'Aprender a contar del 1 al 5 saltando y jugando en la pradera con pausas para que el niño cuente en voz alta.', 'aprende_jugando')">🔢 Contar del 1 al 5</span>
+        <span class="idea-chip" onclick="usarIdea('Las Palabras Mágicas: Por Favor y Gracias', 'Descubrir cómo decir por favor y gracias con una sonrisa hace felices a todos nuestros amigos.', 'cuento_valores')">💛 Por Favor y Gracias</span>
+        <span class="idea-chip" onclick="usarIdea('El Globo de Respirar cuando Me Enojo', 'Aprender a calmar la frustración respirando suave como si infláramos un globo brillante de colores.', 'cuento_valores')">🎈 Calmar las Emociones</span>
+        <span class="idea-chip" onclick="usarIdea('¡Hora de Guardar los Juguetes!', 'Convertir el momento de recoger y ordenar el cuarto en una misión divertida en equipo antes de cenar.', 'habitos_rutinas')">🧸 Guardar los Juguetes</span>
+      </div>
+
+      <div class="form-group">
+        <label>🌟 Título alegre del video infantil</label>
+        <input type="text" id="new-titulo" placeholder="Ej: El Arcoíris de las Frutas y los Colores">
+      </div>
+
+      <div class="form-group">
+        <label>📚 ¿Qué van a aprender los niños en este episodio? (Enseñanza / Valor / Tema / Canción)</label>
+        <textarea id="new-tema" rows="3" placeholder="Ej: Enseñar a los niños a compartir sus juguetes, esperar su turno con alegría y trabajar en equipo en el parque soleado."></textarea>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
+        <div class="form-group">
+          <label>🎓 Formato Pedagógico</label>
+          <select id="new-formato">
+            <option value="cuento_valores">💛 Cuento de Valores y Emociones (Estilo Bluey / Plim Plim)</option>
+            <option value="habitos_rutinas">🪥 Hábitos y Rutinas Diarias (Dientes, Ordenar, Dormir)</option>
+            <option value="aprende_jugando">🔢 Aprende Jugando Interactivo (Colores, Números, Animales)</option>
+            <option value="aventura_musical">🎵 Aventura Musical / Canción Infantil en Español</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>🎨 Estilo de Animación</label>
+          <select id="new-estilo">
+            <option value="3d_pixar">🎬 3D Pixar / Disney Luminoso</option>
+            <option value="2d_bluey">🎨 2D Ilustración Cálida (Estilo Bluey / Plim Plim)</option>
+            <option value="claymation">🧸 Plastilina 3D Artesanal (Claymation)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>👶 Edad Objetivo</label>
+          <select id="new-edad">
+            <option value="1 a 3 años">👶 1 a 3 años (Bebés y Preescolar Temprano)</option>
+            <option value="2 a 6 años" selected>🧒 2 a 6 años (Preescolar / Jardín Infantil - Ideal)</option>
+            <option value="5 a 8 años">🎒 5 a 8 años (Primaria Temprana)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>🚀 Motor de Video</label>
+          <select id="new-modo">
+            <option value="wan_ia">🌟 Animación IA en Movimiento (Wan 2.2 + ACE-Step)</option>
+            <option value="rapido_cuento">⚡ Modo Rápido Cuento Animado 24fps (~2 min)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prod-controls">
+        <button class="btn-giant" onclick="crearNuevoVideo('producir')">
+          🎬 CREAR Y MONTAR VIDEO COMPLETO AHORA (1 CLIC)
+        </button>
+        <button class="btn btn-primary" onclick="crearNuevoVideo('guion')">
+          ✍️ Crear y Escribir Primero el Guion
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VISTA 4: VOCES ELEVENLABS, SFX CARTOON Y MÚSICA ==================== -->
+<section id="view-voces" class="view">
+  <div class="container-page">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin-bottom:4px;">🦊 Casting Infantil ElevenLabs (Sincronizado con Monopolio Cero)</h2>
+          <p style="color:var(--muted);font-size:13.8px;">
+            Cada personaje tiene su propia voz humana expresiva en <b>ElevenLabs</b> acorde a su personalidad infantil, con respaldo automático en <b>Gemini 2.5 Human TTS</b> y <b>Edge Studio</b>, ecualización luminosa y pausas interactivas reales de <b>0.72 s</b> en preguntas (<code>…</code>). Puedes cambiar la voz de cualquier personaje o pegar cualquier <code>Voice ID</code> de ElevenLabs.
+          </p>
+        </div>
+        <button class="btn btn-sm btn-sun" onclick="cambiarVista('tokens')">⚙️ Configurar Modelo / Tokens ElevenLabs</button>
+      </div>
+
+      <div id="demo-motor-info" style="display:none;margin-bottom:8px;padding:8px 12px;border-radius:10px;background:var(--mint-soft);color:#0b8253;font-weight:800;font-size:13px;"></div>
+      <audio id="demo-audio-player" controls style="width:100%;margin-bottom:16px;display:none;"></audio>
+      <div class="char-grid" id="char-grid"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2>🎵 Estudio Sonoro Infantil Mejorado (4 Buses Independientes)</h2>
+          <p style="color:var(--muted);font-size:13.5px;">
+            1) Voz ElevenLabs Cristalina (-14 LUFS) · 2) <b>SFX Cartoon One-Shot</b> (suenan una sola vez en el momento exacto, sin bucles) · 3) Ambiente Soleado Suave · 4) Música Alegre Continua con <b>Voice-Pocket EQ (-4.0 dB @ 1850 Hz) + Sidechain Ducking</b>.
+          </p>
+        </div>
+        <button class="btn btn-coral" onclick="mejorarAudioIA()">☁️ Generar SFX Reales en IA (Stable Audio 3)</button>
+      </div>
+
+      <div class="lbl-sec">✨ Efectos Cartoon Puntuales (One-Shot · Clic para escuchar):</div>
+      <div class="sfx-pills" id="sfx-oneshots"></div>
+
+      <div class="lbl-sec">🌤️ Ambientes Soleados Suaves (Fondo natural delicado):</div>
+      <div class="sfx-pills" id="sfx-ambientes"></div>
+
+      <div class="lbl-sec">🎶 Tema Musical Infantil Maestro de Respaldo (Do Mayor · Marimba & Celesta):</div>
+      <div id="sfx-musica-base" style="margin-top:8px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VISTA 5: ESTUDIO YOUTUBE KIDS ==================== -->
+<section id="view-formula" class="view">
+  <div class="container-page">
+    <div class="card">
+      <h2 style="margin-bottom:10px;">📊 Estudio Completo: Mejores Canales Infantiles y Reglas YouTube Kids (COPPA)</h2>
+      <pre class="copy-box" id="estudio-md-box" style="max-height:none;font-family:inherit;font-size:14px;line-height:1.6;background:#fff;"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VISTA 6: TOKENS (ELEVENLABS + HF) & AJUSTES ==================== -->
+<section id="view-tokens" class="view">
+  <div class="container-page">
+
+    <!-- DIAGNÓSTICO INTEGRAL EN VIVO -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <h2>🩺 Diagnóstico Integral del Estudio en Vivo</h2>
+        <button class="btn btn-sm" onclick="cargarSalud()">🔄 Verificar Ahora</button>
+      </div>
+      <div id="salud-grid" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+
+    <!-- ELEVENLABS + GEMINI POOL -->
+    <div class="card card-hero">
+      <h2>🎙️ Pool de Tokens ElevenLabs + Gemini TTS (Sincronizado con Monopolio Cero)</h2>
+      <p style="color:var(--muted);margin:6px 0 14px;">
+        Conectado automáticamente a tus credenciales de <code>Monopolio Cero\config\.env</code> mediante canal IPv4 directo ultrarrápido. Si algún token agota créditos, rota automáticamente al siguiente o a tus claves Gemini 2.5 Human TTS sin detener el video.
+      </p>
+      <div id="el-resumen" style="margin-bottom:10px;font-weight:800;"></div>
+      <div id="el-lista" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:12px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>🎚️ Modelo ElevenLabs para Voces Infantiles</label>
+          <select id="el-modelo-sel" onchange="cambiarModeloEL()">
+            <option value="eleven_flash_v2_5">⚡ Eleven Flash v2.5 (Español Nativo · Ultrarrápido · Ahorra 50% créditos - Recomendado)</option>
+            <option value="eleven_multilingual_v2">🎭 Eleven Multilingual v2 (Expresividad Clásica · Coste estándar)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>➕ Añadir más tokens ElevenLabs (<code>sk_...</code>) o Gemini (<code>AIza...</code>)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="el-nuevos" placeholder="sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+            <button class="btn btn-primary" onclick="agregarTokensEL()">Guardar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUGGING FACE POOL -->
+    <div class="card">
+      <h2>🔑 Pool de Tokens Hugging Face ZeroGPU (Rotación Automática Gratuita)</h2>
+      <p style="color:var(--muted);margin:6px 0 14px;">
+        Sincronizado automáticamente con tus 23 tokens gratuitos para renderizar ilustraciones <b>FLUX.1</b> (16:9 y 9:16), animación <b>Wan 2.2 / LTX-Video</b>, canciones/música continua <b>ACE-Step / Stable Audio 3</b> y efectos <b>TangoFlux</b> sin interrupciones.
+      </p>
+      <div id="hf-resumen" style="margin-bottom:12px;font-weight:800;"></div>
+      <div id="hf-lista" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;"></div>
+      <div class="form-group">
+        <label>➕ Añadir más tokens Hugging Face (pega uno o varios <code>hf_...</code>)</label>
+        <textarea id="hf-nuevos" rows="2" placeholder="hf_xxxxxxxxxxxxxxxxxxxxxxxxx"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="agregarTokensHF()">Guardar Tokens HF</button>
+    </div>
+
+    <!-- AJUSTES DE EDICIÓN -->
+    <div class="card">
+      <h2 style="margin-bottom:10px;">⚙️ Ajustes de Edición Infantil</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+        <div class="form-group">
+          <label>🔑 Gemini API Key Extra (Opcional · Ya sincroniza las de Monopolio Cero)</label>
+          <input type="text" id="cfg-gemini" placeholder="Vacío = Usa las 3 claves de Monopolio Cero">
+        </div>
+        <div class="form-group">
+          <label>🎵 Volumen Base Música Alegre (0.20 a 0.55)</label>
+          <input type="text" id="cfg-vol" value="0.36">
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin:10px 0 16px;font-weight:800;">
+        <label><input type="checkbox" id="cfg-subs" checked> 💬 Subtítulos Infantiles Legibles en Pantalla</label>
+        <label><input type="checkbox" id="cfg-badges" checked> ⭐ Badges Visuales Educativos (Colores/Palabras/Números)</label>
+      </div>
+      <button class="btn btn-primary" onclick="guardarConfig()">💾 Guardar Ajustes</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VISTA 8: ESTUDIO CUÁNTICO 2.0 ==================== -->
+<section id="view-quantum" class="view">
+  <div style="max-width:1360px;margin:0 auto;display:grid;gap:18px;">
+    <div class="card" style="border:2px solid #7c3aed;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 style="margin:0;color:#7c3aed;">⚡ ESTUDIO CUÁNTICO 2.0 — CONTROL TOTAL Y CRECIMIENTO 10X</h2>
+          <small style="color:#64748b;">Guardián Gemini Vision QA · Consistencia FLUX.1-Kontext · Lip-Sync 3D · Cortes al Beat · Cola Persistente SQLite · Recopilaciones · Doblaje EN/PT · YouTube API v3</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="cargarQuantumStudio()">🔄 Actualizar</button>
+          <button class="btn btn-secondary" onclick="limpiarTemporalesQuantum()">🧹 Limpiar Temporales</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0;font-weight:800;">
+        <label><input type="checkbox" id="q-vision-qa" checked onchange="guardarAjustesQuantum()"> 👁️ Guardián Gemini Vision QA</label>
+        <label><input type="checkbox" id="q-kontext" checked onchange="guardarAjustesQuantum()"> 🦊 Consistencia FLUX.1-Kontext</label>
+        <label><input type="checkbox" id="q-lipsync" checked onchange="guardarAjustesQuantum()"> 🎤 Lip-Sync 3D (ZeroGPU)</label>
+        <label><input type="checkbox" id="q-endscreen" checked onchange="guardarAjustesQuantum()"> 📺 Pantalla Final 8s (Siguiente Video + Suscríbete)</label>
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:2px solid #f59e0b;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3 style="margin:0;color:#b45309;">🔥 Imán de Búsquedas de Padres (Regla 70/30 — Clásicos Virales & Rutinas)</h3>
+          <small style="color:#78350f;">Títulos exactos que millones de padres buscan en YouTube Kids. Compone la letra y la envía directo a tu Cola Nocturna en 1 clic.</small>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="q-iman-sel" style="padding:9px;border-radius:8px;border:1px solid #f59e0b;font-weight:700;min-width:300px;"></select>
+          <button class="btn btn-primary" onclick="crearHitImanQuantum()">⚡ Componer y Encolar Hit SEO</button>
+        </div>
+      </div>
+      <div id="q-iman-msg" style="font-size:12px;font-weight:700;color:#92400e;margin-top:6px;"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px;">
+      <!-- PANEL IZQUIERDO: EDITOR QUIRÚRGICO DE LANZAMIENTOS -->
+      <div class="card">
+        <h3 style="margin-top:0;">🎨 Editor Quirúrgico (1 Miniatura Oficial + Escenas Individuales)</h3>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+          <select id="q-release-sel" onchange="renderDetalleQuantum()" style="flex:1;padding:10px;border-radius:10px;border:1px solid #cbd5e1;font-weight:700;"></select>
+        </div>
+        <div id="q-release-detail" style="font-size:14px;color:#334155;">Cargando lanzamientos…</div>
+      </div>
+
+      <!-- PANEL DERECHO: RECOPILACIONES, DOBLAJE, YOUTUBE Y COLA SQLITE -->
+      <div style="display:grid;gap:18px;align-content:start;">
+        <div class="card">
+          <h3 style="margin-top:0;">🎬 Fábrica de Recopilaciones y Maratón TV (30–60 Min)</h3>
+          <input type="text" id="q-comp-title" value="30 Minutos de Canciones Infantiles para Bailar | Lilo y la Pandilla Arcoíris" style="width:100%;padding:9px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:8px;">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <label style="font-weight:700;font-size:13px;">Duración:</label>
+            <select id="q-comp-dur" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;">
+              <option value="0">Exacta (solo seleccionadas)</option>
+              <option value="30" selected>🔥 Maratón TV 30 Minutos</option>
+              <option value="60">🏆 Maratón TV 60 Minutos (1 Hora)</option>
+            </select>
+          </div>
+          <div id="q-comp-list" style="max-height:140px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin-bottom:10px;"></div>
+          <button class="btn btn-primary" onclick="encolarRecopilacionQuantum()">➕ Encolar Recopilación / Maratón Full HD</button>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">🌍 Doblaje Multi-Idioma & 🚀 YouTube API v3</h3>
+          <div id="q-yt-status" style="font-size:13px;padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:10px;">Verificando YouTube API…</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="encolarDoblajeQuantum('en')">🇺🇸 Crear Versión Inglés (EN)</button>
+            <button class="btn btn-secondary" onclick="encolarDoblajeQuantum('pt')">🇧🇷 Crear Versión Portugués (PT)</button>
+            <button class="btn btn-primary" onclick="encolarYoutubeQuantum(false)">🚀 Subir 16:9 a YouTube (Privado COPPA)</button>
+            <button class="btn btn-secondary" onclick="encolarYoutubeQuantum(true)">📱 Subir Short 9:16</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;">🌙 Cola Persistente SQLite (Fábrica Nocturna)</h3>
+            <button class="btn btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="limpiarColaQuantum()">Limpiar finalizadas</button>
+          </div>
+          <div id="q-jobs-list" style="margin-top:10px;max-height:260px;overflow:auto;font-size:13px;">Sin tareas en cola.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let STATE = {
+  episodios: [],
+  estilos: {},
+  formatos: {},
+  personajes: [],
+  catalogoVocesEL: [],
+  epActual: 1,
+  filtro: 'todos',
+  activoPrevio: false,
+  // Shorts Factory state
+  shortsPlan: [],
+  shortsIdeas: [],
+  shortsPilarFiltro: 'todos',
+  shortsGaleria: [],
+  shortsActivoPrevio: false,
+  // Songs & Music Videos Studio state
+  songsCatalog: [],
+  songsProduced: [],
+  songsEstilos: {},
+  songsFiltroEstilo: 'todos',
+  songsActivoPrevio: false,
+};
+
+const FMT_ICONS = {
+  cuento_valores: '💛 Valores y Emociones',
+  habitos_rutinas: '🪥 Hábitos y Rutinas',
+  aprende_jugando: '🔢 Aprende Jugando',
+  aventura_musical: '🎵 Aventura Musical',
+};
+
+const SFX_EMOJI = {
+  magia: '✨', boing: '🏀', xilofono: '🎶', risa: '😄', pop: '🫧',
+  aplausos: '👏', silbato: '🚂', patito: '🦆', perrito: '🐶', gatito: '🐱', tambor: '🥁',
+  pajaritos: '🐦', parque: '🌳', agua: '💧'
+};
+
+async function api(url, method='GET', body=null) {
+  const opts = { method, headers: {} };
+  if (body !== null) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  const r = await fetch(url, opts);
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.error || 'Error en petición');
+  return d;
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function cambiarVista(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + id);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-tab') === id);
+  });
+  if (id === 'shorts') inicializarVistaShorts();
+  if (id === 'canciones') inicializarVistaCanciones();
+  if (id === 'voces') cargarAudioEstudio();
+  if (id === 'tokens') { cargarSalud(); cargarPoolEL(); cargarPoolHF(); cargarConfig(); }
+}
+
+function actualizarPillsHeader(d) {
+  if (d.hf_total !== undefined) {
+    document.getElementById('hdr-hf').textContent = `⚡ ${d.hf_disponibles}/${d.hf_total} Tokens ZeroGPU`;
+  }
+  if (d.el_total !== undefined) {
+    document.getElementById('hdr-el').textContent = d.el_disponibles > 0
+      ? `🎙️ ElevenLabs (${d.el_disponibles}/${d.el_total} · +${d.gemini_keys || 0} Gemini)`
+      : `🎙️ Gemini TTS (${d.gemini_keys || 0} claves)`;
+  }
+}
+
+async function inicializar() {
+  try {
+    await _inicializarInterno();
+  } catch (e) {
+    console.error('Error inicializando panel:', e);
+  }
+  setInterval(pollProgresoGlobal, 1800);
+}
+
+async function _inicializarInterno() {
+  const d = await api('/api/proyecto');
+  STATE.episodios = d.episodios;
+  STATE.estilos = d.estilos;
+  STATE.formatos = d.formatos;
+  STATE.personajes = d.personajes;
+  STATE.catalogoVocesEL = d.catalogo_voces_elevenlabs || [];
+  actualizarPillsHeader(d);
+  document.getElementById('estudio-md-box').textContent = d.estudio_md || '';
+  renderListaEpisodios();
+  renderPersonajes();
+  await seleccionarEp(STATE.epActual);
+}
+
+/* ==================== VIDEOS LARGOS (16:9) ==================== */
+function filtrarEps(f, btn) {
+  STATE.filtro = f;
+  document.querySelectorAll('#filter-bar .f-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderListaEpisodios();
+}
+
+function renderListaEpisodios() {
+  const box = document.getElementById('lista-episodios');
+  let html = '';
+  let bloqueActual = '';
+  for (const ep of STATE.episodios) {
+    if (STATE.filtro !== 'todos' && ep.formato !== STATE.filtro) continue;
+    if (ep.bloque !== bloqueActual) {
+      bloqueActual = ep.bloque;
+      html += `<div class="bloque-hdr">${esc(bloqueActual)}</div>`;
+    }
+    const stClass = ep.tiene_video_listo ? 'st-listo' : (ep.tiene_guion ? 'st-guion' : 'st-plan');
+    const stTxt = ep.tiene_video_listo ? '✅ LISTO' : (ep.tiene_guion ? '📜 GUION' : 'PLAN');
+    const act = Number(ep.num) === Number(STATE.epActual) ? 'active' : '';
+    html += `
+      <div class="ep-item ${act}" onclick="seleccionarEp(${ep.num})">
+        <div class="ep-top">
+          <span class="ep-num">KIDS #${String(ep.num).padStart(3,'0')}</span>
+          <span class="ep-badge ${stClass}">${stTxt}</span>
+        </div>
+        <div class="ep-title">${esc(ep.titulo)}</div>
+        <div class="ep-fmt">${esc(FMT_ICONS[ep.formato] || ep.formato)}</div>
+      </div>`;
+  }
+  box.innerHTML = html || '<p style="padding:12px;color:var(--muted);">No hay episodios en este filtro.</p>';
+}
+
+async function seleccionarEp(n) {
+  STATE.epActual = Number(n);
+  renderListaEpisodios();
+  const d = await api(`/api/ep/${n}`);
+  renderWorkspace(d);
+}
+
+function renderWorkspace(d) {
+  const ep = d.info;
+  const g = d.guion;
+  const estiloSel = (g && g.estilo_visual) || ep.estilo_visual || '3d_pixar';
+  const estilosMeta = [
+    { id: '3d_pixar', icon: '🎬', nom: '3D Pixar / Disney Luminoso', sub: 'Texturas suaves, luz cálida soleada y ojos expresivos' },
+    { id: '2d_bluey', icon: '🎨', nom: '2D Ilustración Cálida (Bluey / Plim Plim)', sub: 'Acuarela pastel tierna, líneas suaves de cuento' },
+    { id: 'claymation', icon: '🧸', nom: 'Plastilina 3D Artesanal (Claymation)', sub: 'Stop-motion táctil y encantador para preescolar' },
+  ];
+
+  const styleCards = estilosMeta.map(s => `
+    <div class="style-opt ${estiloSel === s.id ? 'selected' : ''}" onclick="cambiarEstiloEp(${ep.num}, '${s.id}')">
+      <strong>${s.icon} ${esc(s.nom)}</strong>
+      <span>${esc(s.sub)}</span>
+    </div>`).join('');
+
+  let mediaHtml = '';
+  if (d.video) {
+    const thumbsHtml = (d.thumbs_ab || []).map(t => `
+      <div class="thumb-card">
+        <a href="${t.url}" target="_blank"><img src="${t.url}" alt="${esc(t.nombre)}"></a>
+        <div>🖼️ ${esc(t.nombre.replace('.jpg','').replaceAll('_',' '))}</div>
+      </div>`).join('');
+
+    const shortsHtml = (d.shorts || []).map(s => `
+      <div class="short-card">
+        <video controls preload="metadata" src="${s.url}"></video>
+        <p>📱 ${esc(s.nombre)}</p>
+      </div>`).join('');
+
+    const textosHtml = (d.textos_kit || []).map((t, idx) => `
+      <details style="margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;">
+        <summary style="font-weight:800;cursor:pointer;">📄 ${esc(t.nombre)}</summary>
+        <div style="margin-top:8px;text-align:right;">
+          <button class="btn btn-sm btn-sun" onclick="copiarTextoKit(${idx})">📋 Copiar Texto</button>
+        </div>
+        <pre class="copy-box" id="kit-txt-${idx}">${esc(t.contenido)}</pre>
+      </details>`).join('');
+
+    mediaHtml = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2>🎉 Video Infantil Final + Kit Completo YouTube Kids (COPPA)</h2>
+          <button class="btn btn-coral" onclick="abrirCarpetaEp(${ep.num})">📂 Abrir Carpeta Lista para Subir</button>
+        </div>
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="${d.thumb || ''}">
+            <source src="${d.video}" type="video/mp4">
+            ${d.vtt ? `<track kind="subtitles" srclang="es" label="Español" src="${d.vtt}" default>` : ''}
+          </video>
+        </div>
+
+        ${thumbsHtml ? `<div class="lbl-sec" style="margin-top:18px;">🖼️ 3 Miniaturas Infantiles A/B/C (Incluye Miniatura B Sin Texto para Preescolar 1-4 años):</div><div class="thumbs-grid">${thumbsHtml}</div>` : ''}
+        ${shortsHtml ? `<div class="lbl-sec" style="margin-top:18px;">📱 3 Shorts Verticales 9:16 Derivados del Episodio:</div><div class="shorts-grid">${shortsHtml}</div>` : ''}
+        ${textosHtml ? `<div class="lbl-sec" style="margin-top:18px;">📋 Guía Anti-Bloqueo COPPA + Título y Descripción SEO para Padres:</div>${textosHtml}` : ''}
+      </div>`;
+  }
+
+  let guionHtml = '';
+  if (g && Array.isArray(g.planos)) {
+    const valOk = d.validacion && d.validacion.ok;
+    const stats = (d.validacion && d.validacion.stats) || {};
+    const timMap = d.timings || {};
+    const cards = g.planos.map(s => {
+      const dlg = s.dlg || {};
+      const tm = timMap[String(s.id)];
+      const esInt = s.tipo === 'INTERACTIVO' || String(dlg.texto || '').includes('¿');
+      const motorCorto = tm && tm.motor ? tm.motor.split('(')[0].trim() : '';
+      return `
+        <div class="scene-card ${esInt ? 'interactive' : ''}">
+          <div class="sc-head">
+            <span>🎬 Escena #${String(s.id).padStart(2,'0')} (${tm ? tm.dur : s.dur}s)</span>
+            <span style="color:${esInt ? '#d97706' : 'var(--sky)'};">${esInt ? '🗣️ INTERACTIVO' : esc(s.tipo)}</span>
+          </div>
+          ${s.badge ? `<span class="sc-badge">${esc(s.badge)}</span>` : ''}
+          <div style="font-size:12.5px;color:var(--navy);">${esc(s.escena_es || s.prompt)}</div>
+          <div class="sc-dlg">
+            <strong>🎙️ ${esc((dlg.quien || 'narrador').toUpperCase())} (${esc(dlg.emocion || 'alegre')})${motorCorto ? ` · <span style="color:#0b8253;">✓ ${esc(motorCorto)}</span>` : ''}:</strong><br>
+            «${esc(dlg.texto || '')}»
+          </div>
+          <div class="sc-meta">
+            <span>🔊 SFX: <b>${SFX_EMOJI[s.sfx] || '✨'} ${esc(s.sfx || 'magia')}</b></span>
+            <span>🌤️ Amb: <b>${esc(s.amb || 'pajaritos')}</b></span>
+          </div>
+        </div>`;
+    }).join('');
+
+    guionHtml = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2>📖 Guion Pedagógico e Interactivo (${g.planos.length} escenas · ~${stats.duracion || 80}s base)</h2>
+            <p style="font-size:13px;color:${valOk ? '#0b8253' : '#d9480f'};font-weight:800;">
+              ${valOk ? `✅ Validado 100% Seguro para Niños · ${stats.badges || 0} Badges Visuales · ${stats.interactivos || 0} Momentos Interactivos` : '⚠️ Requiere revisión: ' + esc((d.validacion?.errores || []).join(', '))}
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="accionEp(${ep.num}, 'generar_guion')">✍️ Reescribir con IA</button>
+            <button class="btn" onclick="accionEp(${ep.num}, 'voces')">🎙️ Grabar Voces ElevenLabs (${d.voces_listas}/${g.planos.length})</button>
+            <button class="btn" onclick="accionEp(${ep.num}, 'montar')">🎞️ Re-Montar Video + Kit</button>
+          </div>
+        </div>
+
+        ${g.cancion_letra ? `<div style="margin-top:12px;background:var(--sun-soft);padding:12px 14px;border-radius:12px;"><strong>🎵 Letra de Canción Infantil Integrada (ACE-Step):</strong><pre style="white-space:pre-wrap;font-family:inherit;font-size:13px;margin-top:4px;">${esc(g.cancion_letra)}</pre></div>` : ''}
+
+        <div class="scenes-grid">${cards}</div>
+
+        <details style="margin-top:16px;">
+          <summary style="cursor:pointer;font-weight:800;color:var(--muted);">🛠️ Editar JSON del Guion Manualmente</summary>
+          <textarea id="json-guion-editor" rows="14" style="width:100%;margin-top:10px;font-family:Consolas,monospace;font-size:12.5px;">${esc(JSON.stringify(g, null, 2))}</textarea>
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="guardarGuionManual(${ep.num})">💾 Guardar Cambios del Guion</button>
+        </details>
+      </div>`;
+  } else {
+    guionHtml = `
+      <div class="card">
+        <h3>📝 Este episodio aún no tiene el guion escrito</h3>
+        <p style="color:var(--muted);margin:6px 0 12px;">Puedes pulsar directamente el botón verde <b>CREAR Y MONTAR VIDEO INFANTIL COMPLETO</b> arriba (que escribirá el guion automáticamente) o generar primero el guion aquí para revisarlo:</p>
+        <button class="btn btn-primary" onclick="accionEp(${ep.num}, 'generar_guion')">✍️ Escribir Guion Educativo con IA Ahora</button>
+      </div>`;
+  }
+
+  document.getElementById('ep-workspace').innerHTML = `
+    <div class="card card-hero">
+      <div class="ep-header">
+        <div>
+          <div class="tag-row">
+            <span class="tag">KIDS #${String(ep.num).padStart(3,'0')} · ${esc(FMT_ICONS[ep.formato] || ep.formato)}</span>
+            <span class="tag age">👶 ${esc((g && g.edad_objetivo) || ep.edad_objetivo || '2 a 6 años')}</span>
+            <span class="tag el">🎙️ Voces ElevenLabs Multi-Personaje</span>
+            <span class="tag safe">🛡️ 100% Seguro YouTube Kids (COPPA)</span>
+          </div>
+          <h2 class="ep-main-title">${esc((g && g.titulo) || ep.titulo)}</h2>
+        </div>
+        <button class="btn btn-sun" onclick="abrirCarpetaEp(${ep.num})">📂 Carpeta YouTube Kids</button>
+      </div>
+
+      <div class="ep-teaching">
+        <strong>🌱 Enseñanza Pedagógica:</strong> ${esc((g && g.valor_principal) || ep.trama)}
+      </div>
+
+      <div class="lbl-sec">1️⃣ Elige el Estilo Visual de Animación:</div>
+      <div class="style-grid">${styleCards}</div>
+
+      <div class="lbl-sec">2️⃣ Producción Automática Todo-en-Uno (Guion → Voces ElevenLabs Interactivas → Animación → Música/SFX → Video + 3 Miniaturas + 3 Shorts):</div>
+      <div class="prod-controls">
+        <select id="sel-modo-prod">
+          <option value="wan_ia">🌟 Animación IA en Movimiento (Wan 2.2 + Música ACE-Step / 23 Tokens HF)</option>
+          <option value="rapido_cuento">⚡ Modo Rápido Cuento Animado 24fps (~2 min · Ideal para vista previa rápida)</option>
+        </select>
+        <label style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="chk-regenerar"> 🔄 Regenerar desde cero
+        </label>
+      </div>
+
+      <div class="prod-controls">
+        <button class="btn-giant" id="btn-producir-main" onclick="lanzarProduccion(${ep.num}, '${estiloSel}')">
+          🎬 CREAR Y MONTAR VIDEO INFANTIL COMPLETO (1 CLIC)
+        </button>
+        <button class="btn btn-coral" id="btn-pausar-main" style="display:none;" onclick="pausarProduccion()">
+          ⏸ Pausar de Forma Segura
+        </button>
+      </div>
+
+      <div class="prog-box" id="prog-box">
+        <div class="prog-top">
+          <span id="prog-fase">✨ Estudio listo (${d.clips_listos}/${d.clips_totales || 16} escenas en caché · ${d.voces_listas} voces)</span>
+          <span id="prog-pct">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px;" id="prog-detalle">Pulsa el botón verde para crear el video completo con voces ElevenLabs y entregarlo en tu carpeta.</div>
+        <div class="prog-logs" id="prog-logs" style="display:none;"></div>
+      </div>
+    </div>
+
+    ${mediaHtml}
+    ${guionHtml}
+  `;
+}
+
+async function cambiarEstiloEp(n, estilo) {
+  await api(`/api/ep/${n}/cambiar_estilo`, 'POST', { estilo_visual: estilo });
+  await seleccionarEp(n);
+}
+
+async function lanzarProduccion(n, estilo) {
+  try {
+    const modo = document.getElementById('sel-modo-prod').value;
+    const regenerar = document.getElementById('chk-regenerar').checked;
+    await api(`/api/ep/${n}/producir`, 'POST', { modo, estilo_visual: estilo, regenerar });
+    STATE.activoPrevio = true;
+    pollProgresoGlobal();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function pausarProduccion() {
+  await api('/api/progreso/cancelar', 'POST');
+}
+
+let _pollingGlobal = false;
+async function pollProgresoGlobal() {
+  if (_pollingGlobal) return;
+  _pollingGlobal = true;
+  try {
+    await _pollProgresoGlobalInterno();
+  } finally {
+    _pollingGlobal = false;
+  }
+}
+
+async function _pollProgresoGlobalInterno() {
+  // 1) Progreso de Video Largo
+  try {
+    const p = await api('/api/progreso');
+    const fill = document.getElementById('prog-fill');
+    if (fill) {
+      fill.style.width = `${p.pct || 0}%`;
+      document.getElementById('prog-pct').textContent = `${p.pct || 0}%${p.segundos ? ` · ${Math.round(p.segundos)}s` : ''}`;
+      if (p.activo || (p.logs && p.logs.length)) {
+        document.getElementById('prog-fase').textContent = `${p.tarea ? p.tarea + ' · ' : ''}${p.fase || ''}`;
+        document.getElementById('prog-detalle').textContent = p.detalle || '';
+      }
+      const logsEl = document.getElementById('prog-logs');
+      if (p.logs && p.logs.length) {
+        logsEl.style.display = 'block';
+        logsEl.textContent = p.logs.join('\n');
+        logsEl.scrollTop = logsEl.scrollHeight;
+      }
+      const btnP = document.getElementById('btn-producir-main');
+      const btnC = document.getElementById('btn-pausar-main');
+      if (btnP && btnC) {
+        btnP.disabled = p.activo;
+        btnC.style.display = p.activo ? 'inline-block' : 'none';
+      }
+    }
+    if (STATE.activoPrevio && !p.activo) {
+      STATE.activoPrevio = false;
+      const pr = await api('/api/proyecto');
+      STATE.episodios = pr.episodios;
+      actualizarPillsHeader(pr);
+      await seleccionarEp(STATE.epActual);
+    } else if (p.activo) {
+      STATE.activoPrevio = true;
+    }
+  } catch (_) {}
+
+  // 2) Progreso de la Fábrica Independiente de Shorts 9:16
+  try {
+    const sh = await api('/api/shorts/estado');
+    const sFill = document.getElementById('sh-prog-fill');
+    if (sFill) {
+      sFill.style.width = `${sh.pct || 0}%`;
+      document.getElementById('sh-prog-pct').textContent = `${sh.pct || 0}%${sh.segundos ? ` · ${sh.segundos}s` : ''}`;
+      document.getElementById('sh-prog-hdr').textContent = sh.encabezado || 'Listo';
+      const sLogs = document.getElementById('sh-prog-logs');
+      if (sh.logs && sh.logs.length) {
+        sLogs.style.display = 'block';
+        sLogs.textContent = sh.logs.join('\n');
+        sLogs.scrollTop = sLogs.scrollHeight;
+      } else {
+        sLogs.style.display = 'none';
+      }
+      const btnCancel = document.getElementById('btn-sh-cancel');
+      const btnBatch = document.getElementById('btn-sh-batch');
+      const btnSingle = document.getElementById('btn-sh-single');
+      if (btnCancel) btnCancel.style.display = sh.activo ? 'inline-block' : 'none';
+      if (btnBatch) btnBatch.disabled = sh.activo;
+      if (btnSingle) btnSingle.disabled = sh.activo;
+
+      if (sh.activo && sh.plan && sh.plan.length === 7 && (STATE.shortsPlan || []).length === 7) {
+        STATE.shortsPlan = sh.plan;
+        renderPlanSemanalShorts();
+      }
+    }
+    if (STATE.shortsActivoPrevio && !sh.activo) {
+      STATE.shortsActivoPrevio = false;
+      await cargarGaleriaShorts();
+      const pr = await api('/api/proyecto');
+      actualizarPillsHeader(pr);
+    } else if (sh.activo) {
+      STATE.shortsActivoPrevio = true;
+    }
+  } catch (_) {}
+
+  // 3) Progreso del Estudio de Canciones y Videoclips Infantiles
+  try {
+    const sg = await api('/api/canciones/estado');
+    const sgFill = document.getElementById('song-prog-fill');
+    if (sgFill) {
+      sgFill.style.width = `${sg.percent || 0}%`;
+      document.getElementById('song-prog-pct').textContent = `${sg.percent || 0}%`;
+      document.getElementById('song-prog-hdr').textContent = sg.message || 'Estudio Musical Infantil listo';
+      const sgLogs = document.getElementById('song-prog-logs');
+      if (sg.logs && sg.logs.length) {
+        sgLogs.style.display = 'block';
+        sgLogs.textContent = sg.logs.join('\n');
+        sgLogs.scrollTop = sgLogs.scrollHeight;
+      } else {
+        sgLogs.style.display = 'none';
+      }
+      ['btn-song-compose-prod', 'btn-song-auto', 'btn-song-only-lyrics', 'btn-song-inspirar'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = Boolean(sg.running);
+      });
+      document.querySelectorAll('.btn-song-prod-cat').forEach(b => { b.disabled = Boolean(sg.running); });
+      const btnSgCancel = document.getElementById('btn-song-cancel');
+      if (btnSgCancel) btnSgCancel.style.display = sg.running ? 'inline-block' : 'none';
+    }
+    if (STATE.songsActivoPrevio && !sg.running) {
+      STATE.songsActivoPrevio = false;
+      await cargarCatalogoCanciones();
+      const pr = await api('/api/proyecto');
+      actualizarPillsHeader(pr);
+    } else if (sg.running) {
+      STATE.songsActivoPrevio = true;
+    }
+  } catch (_) {}
+}
+
+async function accionEp(n, acc) {
+  try {
+    STATE.activoPrevio = true;
+    await api(`/api/ep/${n}/${acc}`, 'POST', {});
+    const pr = await api('/api/proyecto');
+    STATE.episodios = pr.episodios;
+    actualizarPillsHeader(pr);
+    await seleccionarEp(n);
+  } catch (e) {
+    alert(e.message);
+  } finally {
+    STATE.activoPrevio = false;
+  }
+}
+
+async function guardarGuionManual(n) {
+  try {
+    const raw = document.getElementById('json-guion-editor').value;
+    await api(`/api/ep/${n}/guion`, 'POST', { guion: raw });
+    await seleccionarEp(n);
+  } catch (e) {
+    alert('Error en el JSON: ' + e.message);
+  }
+}
+
+function usarIdea(tit, tema, fmt) {
+  document.getElementById('new-titulo').value = tit;
+  document.getElementById('new-tema').value = tema;
+  document.getElementById('new-formato').value = fmt;
+}
+
+async function crearNuevoVideo(accion) {
+  try {
+    const body = {
+      titulo: document.getElementById('new-titulo').value,
+      tema_ensenanza: document.getElementById('new-tema').value,
+      formato: document.getElementById('new-formato').value,
+      estilo_visual: document.getElementById('new-estilo').value,
+      edad_objetivo: document.getElementById('new-edad').value,
+      modo: document.getElementById('new-modo').value,
+      accion,
+    };
+    const res = await api('/api/crear_libre', 'POST', body);
+    const pr = await api('/api/proyecto');
+    STATE.episodios = pr.episodios;
+    STATE.filtro = 'todos';
+    cambiarVista('estudio');
+    await seleccionarEp(res.episodio.num);
+    if (accion === 'producir') STATE.activoPrevio = true;
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+/* ==================== FÁBRICA DE SHORTS INFANTILES 9:16 ==================== */
+let _shortsInicializado = false;
+async function inicializarVistaShorts() {
+  if (!_shortsInicializado) {
+    _shortsInicializado = true;
+    await Promise.all([
+      cargarPlanSemanalShorts(),
+      cargarIdeasShorts('todos'),
+      cargarGaleriaShorts(),
+    ]);
+  } else {
+    cargarGaleriaShorts();
+  }
+}
+
+async function cargarPlanSemanalShorts() {
+  const d = await api('/api/shorts/plan_semanal');
+  STATE.shortsPlan = d.plan || [];
+  renderPlanSemanalShorts();
+}
+
+const SHORT_FMT_LABELS = {
+  adivinanza: '🕵️ Adivinanza',
+  reto_numeros: '🔢 Reto Números',
+  mini_cuento: '📖 Mini-Cuento',
+  sabias_que: '💡 ¿Sabías Qué?',
+  mini_cancion: '🎵 Mini-Canción',
+  juego_movimiento: '🕺 Movimiento',
+  emociones: '🎈 Emociones',
+  chiste_risas: '😂 Risa Infantil',
+};
+
+function renderPlanSemanalShorts() {
+  const grid = document.getElementById('weekly-plan-grid');
+  if (!grid) return;
+  grid.innerHTML = STATE.shortsPlan.map(it => {
+    const st = it.estado || 'pendiente';
+    const stBadge = st === 'listo'
+      ? '<span class="ep-badge st-listo">✅ LISTO</span>'
+      : (st === 'produciendo'
+          ? '<span class="ep-badge st-guion">⚙️ CREANDO…</span>'
+          : (st === 'error'
+              ? '<span class="ep-badge st-error">⚠️ ERROR</span>'
+              : '<span class="ep-badge st-plan">⏳ EN PLAN</span>'));
+    const fmtTag = SHORT_FMT_LABELS[it.formato] ? ` · ${SHORT_FMT_LABELS[it.formato]}` : '';
+    return `
+      <div class="day-card ${esc(st)}">
+        <div>
+          <div class="day-top">
+            <span class="day-name">${esc(it.dia)}</span>
+            ${stBadge}
+          </div>
+          <div class="day-cat" style="margin:6px 0 4px;">${esc(it.categoria)}${esc(fmtTag)}</div>
+          <div class="day-title">${esc(it.titulo)}</div>
+          ${it.gancho ? `<div class="day-hook" style="margin-top:7px;">«${esc(it.gancho)}»</div>` : ''}
+        </div>
+        <div class="day-actions">
+          <button class="btn btn-sm" onclick="cambiarIdeaDia(${it.day_index})" title="Sortear otra idea para este día">🔄 Otra idea</button>
+          <button class="btn btn-sm btn-purple" onclick="producirPlanSemanal(${it.day_index})">🎬 Producir este</button>
+          ${it.slug ? `<button class="btn btn-sm btn-mint" onclick="abrirCarpetaShorts('${esc(it.slug)}')">📂 Abrir</button>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function cambiarIdeaDia(dayIndex) {
+  try {
+    const excluir = STATE.shortsPlan.map(x => x.titulo);
+    const d = await api('/api/shorts/plan_semanal/alternativa', 'POST', {
+      day_index: dayIndex,
+      excluir_titulos: excluir,
+    });
+    STATE.shortsPlan = STATE.shortsPlan.map(x => x.day_index === dayIndex ? d.item : x);
+    renderPlanSemanalShorts();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function producirPlanSemanal(targetDayIndex=null) {
+  try {
+    if (!STATE.shortsPlan.length) await cargarPlanSemanalShorts();
+    await api('/api/shorts/producir_lote', 'POST', {
+      plan: STATE.shortsPlan,
+      estilo_visual: document.getElementById('sh-estilo').value,
+      personaje_voz: document.getElementById('sh-voz').value,
+      modo: document.getElementById('sh-modo').value,
+      target_day_index: targetDayIndex,
+    });
+    STATE.shortsActivoPrevio = true;
+    pollProgresoGlobal();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function filtrarIdeasShorts(pilar, chipEl) {
+  STATE.shortsPilarFiltro = pilar;
+  document.querySelectorAll('#sh-pilar-chips .idea-chip').forEach(c => c.classList.remove('active'));
+  if (chipEl) chipEl.classList.add('active');
+  await cargarIdeasShorts(pilar);
+}
+
+async function cargarIdeasShorts(pilar='todos') {
+  const d = await api(`/api/shorts/ideas?pilar=${encodeURIComponent(pilar)}`);
+  STATE.shortsIdeas = d.ideas || [];
+  renderIdeasShorts();
+}
+
+function renderIdeasShorts() {
+  const grid = document.getElementById('short-ideas-grid');
+  if (!grid) return;
+  const actualTit = (document.getElementById('short-titulo')?.value || '').trim();
+  grid.innerHTML = STATE.shortsIdeas.map((it, idx) => {
+    const sel = actualTit && actualTit === it.titulo ? 'selected' : '';
+    const fmtLbl = SHORT_FMT_LABELS[it.formato] ? ` · ${SHORT_FMT_LABELS[it.formato]}` : '';
+    return `
+      <div class="idea-card ${sel}" onclick="seleccionarIdeaShort(${idx})">
+        <div class="idea-card-cat">
+          <span>${esc(it.categoria)}${esc(fmtLbl)}</span>
+          ${it.es_ia ? '<span class="ep-badge st-guion">✨ IA</span>' : ''}
+        </div>
+        <div class="idea-card-title">${esc(it.titulo)}</div>
+        <div class="idea-card-hook">🗣️ ${esc(it.gancho || '')}</div>
+      </div>`;
+  }).join('');
+}
+
+function seleccionarIdeaShort(idx) {
+  const it = STATE.shortsIdeas[idx];
+  if (!it) return;
+  document.getElementById('short-titulo').value = it.titulo;
+  if (it.pilar) document.getElementById('short-pilar').value = it.pilar;
+  const fmtEl = document.getElementById('short-formato');
+  if (fmtEl) {
+    fmtEl.value = (it.formato && SHORT_FMT_LABELS[it.formato]) ? it.formato : 'auto';
+    fmtEl.dataset.autoSet = '1';
+  }
+  renderIdeasShorts();
+}
+
+function onShortTituloInput() {
+  const fmtEl = document.getElementById('short-formato');
+  if (fmtEl && fmtEl.dataset.autoSet === '1') {
+    fmtEl.value = 'auto';
+  }
+  renderIdeasShorts();
+}
+
+function sorprenderShort() {
+  if (!STATE.shortsIdeas.length) return;
+  const idx = Math.floor(Math.random() * STATE.shortsIdeas.length);
+  seleccionarIdeaShort(idx);
+}
+
+async function generarIdeasShortsIA() {
+  const btn = document.getElementById('btn-ideas-ia');
+  try {
+    btn.disabled = true;
+    btn.textContent = '✨ Creando 8 ideas con Gemini…';
+    const d = await api('/api/shorts/ideas_ia', 'POST', {});
+    STATE.shortsIdeas = [...(d.ideas || []), ...STATE.shortsIdeas].slice(0, 12);
+    renderIdeasShorts();
+    if (STATE.shortsIdeas.length) seleccionarIdeaShort(0);
+  } catch (e) {
+    alert(e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔥 +8 Nuevas Ideas con IA';
+  }
+}
+
+async function producirShortIndividual() {
+  try {
+    const titulo = document.getElementById('short-titulo').value.trim();
+    if (!titulo) {
+      alert('Haz clic en una tarjeta de idea arriba o escribe el tema de tu Short infantil.');
+      return;
+    }
+    await api('/api/shorts/producir_individual', 'POST', {
+      titulo,
+      pilar: document.getElementById('short-pilar').value,
+      formato: document.getElementById('short-formato')?.value || 'auto',
+      estilo_visual: document.getElementById('sh-estilo').value,
+      personaje_voz: document.getElementById('sh-voz').value,
+      modo: document.getElementById('sh-modo').value,
+    });
+    STATE.shortsActivoPrevio = true;
+    pollProgresoGlobal();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function cancelarColaShorts() {
+  await api('/api/shorts/cancelar', 'POST', {});
+}
+
+async function resetColaShorts() {
+  await api('/api/shorts/reset', 'POST', {});
+  document.getElementById('sh-prog-logs').style.display = 'none';
+  document.getElementById('sh-prog-fill').style.width = '0%';
+  document.getElementById('sh-prog-pct').textContent = '0%';
+  document.getElementById('sh-prog-hdr').textContent = '✨ Fábrica de Shorts lista · Cola 1 a 1 inactiva';
+}
+
+async function cargarGaleriaShorts() {
+  const d = await api('/api/shorts/galeria');
+  STATE.shortsGaleria = d.shorts || [];
+  const badge = document.getElementById('shorts-count-badge');
+  if (badge) badge.textContent = `${STATE.shortsGaleria.length} listos`;
+  const grid = document.getElementById('shorts-galeria-grid');
+  if (!grid) return;
+  if (!STATE.shortsGaleria.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:18px;background:#f8fbff;border-radius:14px;border:1.5px dashed var(--line);color:var(--muted);text-align:center;">
+      Aún no has producido ningún Short infantil independiente. ¡Elige una idea arriba o pulsa <b>Producir este</b> en cualquier día del Plan Semanal!
+    </div>`;
+    return;
+  }
+  grid.innerHTML = STATE.shortsGaleria.map((s, idx) => {
+    const posters = (s.thumbs_ab || []).map(u => `<a href="${u}" target="_blank" title="Ver póster vertical 1080x1920"><img src="${u}" alt="Póster Short"></a>`).join('');
+    return `
+      <div class="short-ready-card">
+        <video controls preload="metadata" poster="${s.thumb_url || ''}" src="${s.video_url}"></video>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--purple);">${esc(s.categoria)} · ~${Math.round(s.duracion || 45)}s</div>
+          <div style="font-size:14.5px;font-weight:900;color:var(--navy);margin-top:2px;">${esc(s.titulo)}</div>
+        </div>
+        ${posters ? `<div class="mini-posters-row">${posters}</div>` : ''}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-sun" onclick="copiarFichaShort(${idx})">📋 Copiar Ficha COPPA</button>
+          <button class="btn btn-sm btn-coral" onclick="abrirCarpetaShorts('${esc(s.slug)}')">📂 Carpeta</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function copiarFichaShort(idx) {
+  const s = STATE.shortsGaleria[idx];
+  if (!s || !s.ficha_txt) {
+    alert('Ficha no disponible.');
+    return;
+  }
+  navigator.clipboard.writeText(s.ficha_txt);
+  alert('📋 ¡Ficha YouTube Shorts COPPA copiada al portapapeles!');
+}
+
+async function abrirCarpetaShorts(slug='') {
+  await api('/api/shorts/abrir_carpeta', 'POST', { slug });
+}
+
+/* ==================== ESTUDIO DE CANCIONES Y VIDEOCLIPS INFANTILES ==================== */
+let _cancionesInicializado = false;
+async function inicializarVistaCanciones() {
+  await cargarCatalogoCanciones();
+  _cancionesInicializado = true;
+}
+
+async function cargarCatalogoCanciones() {
+  const d = await api('/api/canciones/catalogo');
+  STATE.songsCatalog = d.catalog || [];
+  STATE.songsProduced = d.produced_songs || [];
+  STATE.songsEstilos = d.estilos_musicales || {};
+
+  const bCat = document.getElementById('songs-cat-badge');
+  const bPen = document.getElementById('songs-pending-badge');
+  const bProd = document.getElementById('songs-prod-badge');
+  if (bCat) bCat.textContent = `${d.total_catalog || 0} canciones`;
+  if (bPen) bPen.textContent = `${d.total_pending || 0} pendientes`;
+  if (bProd) bProd.textContent = `${d.total_produced || 0} producidas`;
+
+  const elPend = document.getElementById('count-chip-pending');
+  const elProd = document.getElementById('count-chip-produced');
+  const elTot = document.getElementById('count-chip-total');
+  if (elPend) elPend.textContent = d.total_pending || 0;
+  if (elProd) elProd.textContent = d.total_produced || 0;
+  if (elTot) elTot.textContent = d.total_catalog || 0;
+
+  renderCatalogoCanciones();
+  renderGaleriaCanciones();
+}
+
+function filtrarEstadoCanciones(estado, chipEl) {
+  STATE.songsFiltroEstado = estado;
+  document.querySelectorAll('#chip-filter-pendientes, #chip-filter-producidas, #chip-filter-todas').forEach(c => {
+    c.classList.remove('active');
+    c.style.background = '';
+    c.style.color = '';
+    c.style.border = '';
+  });
+  if (chipEl) {
+    chipEl.classList.add('active');
+    if (estado === 'pendientes') {
+      chipEl.style.background = '#fff3bf';
+      chipEl.style.color = '#8c5800';
+      chipEl.style.border = '1.5px solid #ffd43b';
+    } else if (estado === 'producidas') {
+      chipEl.style.background = '#d3f9d8';
+      chipEl.style.color = '#2b8a3e';
+      chipEl.style.border = '1.5px solid #69db7c';
+    }
+  }
+  renderCatalogoCanciones();
+}
+
+function filtrarCatalogoCanciones(estilo, chipEl) {
+  STATE.songsFiltroEstilo = estilo;
+  document.querySelectorAll('#song-cat-filter-chips .idea-chip').forEach(c => c.classList.remove('active'));
+  if (chipEl) chipEl.classList.add('active');
+  renderCatalogoCanciones();
+}
+
+function renderCatalogoCanciones() {
+  const grid = document.getElementById('songbook-catalog-grid');
+  if (!grid) return;
+  const filtroEstado = STATE.songsFiltroEstado || 'pendientes';
+  const list = STATE.songsCatalog.filter(s => {
+    if (filtroEstado === 'pendientes' && s.produced) return false;
+    if (filtroEstado === 'producidas' && !s.produced) return false;
+    if (STATE.songsFiltroEstilo && STATE.songsFiltroEstilo !== 'todos' && s.estilo_musical !== STATE.songsFiltroEstilo) return false;
+    return true;
+  });
+  if (!list.length) {
+    const msg = filtroEstado === 'pendientes'
+      ? '🎉 ¡No hay canciones pendientes en este filtro! Todas las de esta categoría ya han sido producidas.'
+      : 'No hay canciones para este filtro.';
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:16px;color:var(--muted);text-align:center;">${msg}</div>`;
+    return;
+  }
+  const iconsLider = { lilo: '🦊 Lilo', mimi: '🐰 Mimí', toto: '🐻 Toto', pipa: '🦆 Pipa', bubu: '🦉 Bubú' };
+  grid.innerHTML = list.map((s) => {
+    const idxGlobal = STATE.songsCatalog.findIndex(x => x.title === s.title);
+    const badge = s.produced
+      ? '<span class="ep-badge st-listo">✅ VIDEOCLIP LISTO</span>'
+      : '<span class="ep-badge st-plan">⏳ PENDIENTE</span>';
+    const ev = s.evaluacion || {};
+    const scoreBadge = ev.score
+      ? `<span style="background:#fff3bf;color:#8c5800;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">🏆 ${ev.score}/100 Diversión</span>`
+      : '';
+    const onoTxt = (ev.onomatopeyas && ev.onomatopeyas.length)
+      ? ` · 🔊 ${esc(ev.onomatopeyas.slice(0, 3).join(', '))}`
+      : '';
+    return `
+      <div class="song-card ${s.produced ? 'produced' : ''}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;font-weight:900;color:#d9480f;">${esc(s.estilo_nombre || s.estilo_musical)}</span>
+            <div style="display:flex;gap:5px;align-items:center;">${scoreBadge}${badge}</div>
+          </div>
+          <div style="font-size:16px;font-weight:900;color:var(--navy);margin-bottom:4px;">🎵 ${esc(s.title)}</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.4;">${esc(s.theme)}</div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--sky);margin-top:7px;">
+            🥁 ${esc(s.bpm || 122)} BPM · 🎹 ${esc(s.key || 'C Major')} · 🎤 ${esc(iconsLider[s.personaje_lider] || '🦊 Lilo')}${onoTxt}
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;">
+          <button class="btn btn-sm" onclick="abrirModalLetraCatalogo(${idxGlobal})">📜 Ver / Mejorar Letra</button>
+          <button class="btn btn-sm btn-song-prod-cat ${s.produced ? 'btn-mint' : 'btn-coral'}" onclick="producirCancionCatalogo(${idxGlobal})">
+            ${s.produced ? '🔄 Re-Producir Videoclip' : '🚀 Producir Videoclip'}
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderGaleriaCanciones() {
+  const grid = document.getElementById('songs-produced-grid');
+  if (!grid) return;
+  if (!STATE.songsProduced.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:20px;background:#fffaf2;border-radius:15px;border:1.5px dashed #ffc078;color:var(--muted);text-align:center;">
+      Aún no has producido ningún videoclip musical infantil. Pulsa <b>🚀 Producir Videoclip</b> en cualquier canción del catálogo arriba o usa el <b>Compositor IA</b> para estrenar tu primera canción.
+    </div>`;
+    return;
+  }
+  grid.innerHTML = STATE.songsProduced.map((m, idx) => {
+    const coversHtml = [
+      m.thumb_16_9 ? `<a href="${m.thumb_16_9}" target="_blank" title="Miniatura YouTube 16:9 (1280×720)"><img src="${m.thumb_16_9}" style="aspect-ratio:16/9;" alt="Portada 16:9"></a>` : '',
+      m.thumb_9_16 ? `<a href="${m.thumb_9_16}" target="_blank" title="Portada Short 9:16 (1080×1920)"><img src="${m.thumb_9_16}" style="aspect-ratio:9/16;" alt="Portada 9:16"></a>` : '',
+      m.cover_cd ? `<a href="${m.cover_cd}" target="_blank" title="Carátula Álbum CD 1:1 (1080×1080)"><img src="${m.cover_cd}" style="aspect-ratio:1/1;" alt="Portada CD 1:1"></a>` : '',
+    ].join('');
+
+    return `
+      <div class="mv-ready-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <div style="font-size:11.5px;font-weight:900;color:#d9480f;">
+              ${esc(m.estilo_nombre)} · ${esc(m.bpm)} BPM · ${esc(m.key)} · ~${Math.round(m.duration || 45)}s
+            </div>
+            <div style="font-size:18px;font-weight:900;color:var(--navy);">🎵 ${esc(m.title)}</div>
+            <div style="font-size:12px;color:var(--muted);">${esc(m.motor_audio)}</div>
+          </div>
+          <button class="btn btn-sm btn-coral" onclick="abrirCarpetaCanciones('${esc(m.slug)}')">📂 Carpeta</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.55fr 0.9fr;gap:10px;align-items:start;">
+          <div>
+            <div style="font-size:11.5px;font-weight:800;margin-bottom:4px;color:var(--navy);">🎬 Videoclip Oficial 16:9 (Karaoke + Onda Dorada)</div>
+            ${m.video_16_9 ? `<video controls preload="metadata" poster="${m.thumb_16_9 || ''}" src="${m.video_16_9}" style="width:100%;aspect-ratio:16/9;border-radius:12px;background:#0d1f36;"></video>` : ''}
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:800;margin-bottom:4px;color:var(--purple);">📱 Short Musical 9:16 (Coro 30s)</div>
+            ${m.video_9_16 ? `<video controls preload="metadata" poster="${m.thumb_9_16 || ''}" src="${m.video_9_16}" style="width:100%;aspect-ratio:9/16;max-height:220px;border-radius:12px;background:#0d1f36;object-fit:contain;"></video>` : ''}
+          </div>
+        </div>
+
+        ${m.audio_url ? `
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:3px;">🎧 Master de Audio de Estudio (-14 LUFS):</div>
+            <audio controls preload="metadata" src="${m.audio_url}" style="width:100%;height:36px;"></audio>
+          </div>` : ''}
+
+        ${coversHtml ? `
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px;">🖼️ 3 Portadas Oficiales (16:9 YouTube · 9:16 Shorts · 1:1 Álbum CD):</div>
+            <div class="mv-covers-row">${coversHtml}</div>
+          </div>` : ''}
+
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="verLetraProducida(${idx})">📜 Ver Letra Cantada</button>
+          <button class="btn btn-sm btn-sun" onclick="copiarFichaCancion(${idx})">📋 Copiar Ficha YouTube Kids (COPPA)</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function cargarChispaCancion(tit, idea, estilo, modoDiv='aceleron_plim_plim') {
+  document.getElementById('song-idea-title').value = tit;
+  document.getElementById('song-idea-text').value = idea;
+  if (estilo) document.getElementById('song-estilo-musical').value = estilo;
+  const selDiv = document.getElementById('song-modo-diversion');
+  if (selDiv && modoDiv) selDiv.value = modoDiv;
+}
+
+async function inspirarIdeaCancionIA() {
+  const btn = document.getElementById('btn-song-inspirar');
+  try {
+    btn.disabled = true;
+    btn.textContent = '✨ Inventando idea divertida con Gemini…';
+    const estilo = document.getElementById('song-estilo-musical').value;
+    const modoDiv = document.getElementById('song-modo-diversion')?.value || 'aceleron_plim_plim';
+    const d = await api('/api/canciones/inspirar', 'POST', { estilo_musical: estilo, modo_diversion: modoDiv });
+    if (d.title) document.getElementById('song-idea-title').value = d.title;
+    if (d.idea) document.getElementById('song-idea-text').value = d.idea;
+  } catch (e) {
+    alert(e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🎲 Inventar Idea Divertida con IA';
+  }
+}
+
+async function componerSoloVerLetra() {
+  const btn = document.getElementById('btn-song-only-lyrics');
+  try {
+    btn.disabled = true;
+    btn.textContent = '🎼 Componiendo Show Musical de 29 versos con IA…';
+    const body = {
+      title: document.getElementById('song-idea-title').value.trim(),
+      idea: document.getElementById('song-idea-text').value.trim(),
+      estilo_musical: document.getElementById('song-estilo-musical').value,
+      estilo_visual: document.getElementById('song-estilo-visual').value,
+      personaje_lider: document.getElementById('song-personaje').value,
+      modo_diversion: document.getElementById('song-modo-diversion')?.value || 'aceleron_plim_plim',
+      auto_save: true,
+    };
+    const d = await api('/api/canciones/componer', 'POST', body);
+    await cargarCatalogoCanciones();
+    abrirModalConDatos({
+      title: d.title,
+      theme: d.theme,
+      lyrics: d.lyrics,
+      estilo_musical: d.estilo_musical,
+      estilo_visual: d.estilo_visual,
+      personaje_lider: d.personaje_lider,
+      evaluacion: d.evaluacion,
+    });
+  } catch (e) {
+    alert(e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ Solo Componer y Ver / Mejorar Letra Primero';
+  }
+}
+
+async function componerYProducirCancion() {
+  try {
+    const title = document.getElementById('song-idea-title').value.trim();
+    const idea = document.getElementById('song-idea-text').value.trim();
+    if (!title && !idea) {
+      alert('Escribe una idea o título, o pulsa "🎲 100% Auto y Producir".');
+      return;
+    }
+    await lanzarProduccionMusical({
+      title,
+      idea,
+      estilo_musical: document.getElementById('song-estilo-musical').value,
+      estilo_visual: document.getElementById('song-estilo-visual').value,
+      personaje_lider: document.getElementById('song-personaje').value,
+      modo_audio: document.getElementById('song-modo-audio').value,
+    });
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function producirCancionAuto100() {
+  try {
+    await lanzarProduccionMusical({
+      title: '',
+      idea: '',
+      estilo_musical: document.getElementById('song-estilo-musical').value,
+      estilo_visual: document.getElementById('song-estilo-visual').value,
+      personaje_lider: document.getElementById('song-personaje').value,
+      modo_audio: document.getElementById('song-modo-audio').value,
+    });
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function producirCancionCatalogo(idx) {
+  const s = STATE.songsCatalog[idx];
+  if (!s) return;
+  try {
+    await lanzarProduccionMusical({
+      title: s.title,
+      idea: s.theme,
+      estilo_musical: s.estilo_musical || document.getElementById('song-estilo-musical').value,
+      estilo_visual: s.estilo_visual || document.getElementById('song-estilo-visual').value,
+      personaje_lider: s.personaje_lider || document.getElementById('song-personaje').value,
+      modo_audio: document.getElementById('song-modo-audio').value,
+    });
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function lanzarProduccionMusical(payload) {
+  payload = Object.assign({}, payload);
+  if (!payload.modo_diversion) payload.modo_diversion = document.getElementById('song-modo-diversion')?.value || 'aceleron_plim_plim';
+  if (payload.regenerar === undefined) payload.regenerar = Boolean(document.getElementById('chk-song-regenerar')?.checked);
+  await api('/api/canciones/producir', 'POST', payload);
+  STATE.songsActivoPrevio = true;
+  document.getElementById('song-prog-box')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  pollProgresoGlobal();
+}
+
+async function cancelarProduccionCancion() {
+  try {
+    await api('/api/canciones/cancelar', 'POST', {});
+    pollProgresoGlobal();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+function abrirModalLetraCatalogo(idx) {
+  const s = STATE.songsCatalog[idx];
+  if (!s) return;
+  abrirModalConDatos(s);
+}
+
+function verLetraProducida(idx) {
+  const m = STATE.songsProduced[idx];
+  if (!m) return;
+  abrirModalConDatos({
+    title: m.title,
+    theme: m.theme,
+    lyrics: m.lyrics,
+    estilo_musical: m.estilo_musical || 'fiesta_plim_plim',
+    estilo_visual: m.estilo_visual || '3d_pixar',
+    personaje_lider: m.personaje_lider || 'lilo',
+  });
+}
+
+function renderEvalBarModal(ev) {
+  const bar = document.getElementById('modal-song-eval-bar');
+  if (!bar) return;
+  if (!ev || !ev.badges) {
+    bar.style.display = 'none';
+    return;
+  }
+  bar.style.display = 'flex';
+  bar.innerHTML = ev.badges.map(b => `<span style="background:#fff;padding:3px 9px;border-radius:999px;border:1px solid #fcc419;">${esc(b)}</span>`).join('');
+}
+
+async function abrirModalConDatos(s) {
+  document.getElementById('modal-song-header').textContent = `📜 ${s.title || 'Canción Infantil'}`;
+  document.getElementById('modal-song-title').value = s.title || '';
+  document.getElementById('modal-song-theme').value = s.theme || '';
+  document.getElementById('modal-song-estilo').value = s.estilo_musical || 'fiesta_plim_plim';
+  document.getElementById('modal-song-visual').value = s.estilo_visual || '3d_pixar';
+  document.getElementById('modal-song-lider').value = s.personaje_lider || 'lilo';
+  document.getElementById('modal-song-lyrics').value = s.lyrics || '';
+  document.getElementById('modal-letra-cancion').classList.add('open');
+  if (s.evaluacion) {
+    renderEvalBarModal(s.evaluacion);
+  } else if (s.lyrics) {
+    try {
+      const r = await api('/api/canciones/evaluar', 'POST', { lyrics: s.lyrics, title: s.title });
+      renderEvalBarModal(r.evaluacion);
+    } catch (_) {}
+  } else {
+    renderEvalBarModal(null);
+  }
+}
+
+async function mejorarLetraModalIA() {
+  const btn = document.getElementById('btn-modal-mejorar-ia');
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = '✨ Potenciando diversión y rimas con IA…'; }
+    const d = await api('/api/canciones/mejorar_letra', 'POST', {
+      title: document.getElementById('modal-song-title').value.trim(),
+      theme: document.getElementById('modal-song-theme').value.trim(),
+      lyrics: document.getElementById('modal-song-lyrics').value.trim(),
+      estilo_musical: document.getElementById('modal-song-estilo').value,
+      personaje_lider: document.getElementById('modal-song-lider').value,
+      modo_diversion: document.getElementById('modal-song-diversion')?.value || 'aceleron_plim_plim',
+    });
+    if (d.title) document.getElementById('modal-song-title').value = d.title;
+    if (d.theme) document.getElementById('modal-song-theme').value = d.theme;
+    if (d.lyrics) document.getElementById('modal-song-lyrics').value = d.lyrics;
+    if (d.evaluacion) renderEvalBarModal(d.evaluacion);
+  } catch (e) {
+    alert(e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✨ Hacer 10x Más Divertida con IA'; }
+  }
+}
+
+function cerrarModalLetra() {
+  document.getElementById('modal-letra-cancion').classList.remove('open');
+}
+
+function copiarLetraModal() {
+  const txt = document.getElementById('modal-song-lyrics').value;
+  navigator.clipboard.writeText(txt);
+  alert('📋 ¡Letra copiada al portapapeles!');
+}
+
+async function guardarLetraModal(producirDespues=false) {
+  try {
+    const payload = {
+      title: document.getElementById('modal-song-title').value.trim(),
+      theme: document.getElementById('modal-song-theme').value.trim(),
+      estilo_musical: document.getElementById('modal-song-estilo').value,
+      estilo_visual: document.getElementById('modal-song-visual').value,
+      personaje_lider: document.getElementById('modal-song-lider').value,
+      lyrics: document.getElementById('modal-song-lyrics').value.trim(),
+    };
+    await api('/api/canciones/guardar', 'POST', payload);
+    await cargarCatalogoCanciones();
+    cerrarModalLetra();
+    if (producirDespues) {
+      await lanzarProduccionMusical({
+        title: payload.title,
+        idea: payload.theme,
+        estilo_musical: payload.estilo_musical,
+        estilo_visual: payload.estilo_visual,
+        personaje_lider: payload.personaje_lider,
+        modo_audio: document.getElementById('song-modo-audio').value,
+      });
+    } else {
+      alert('✅ Canción guardada en el Cancionero Infantil.');
+    }
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+function copiarFichaCancion(idx) {
+  const m = STATE.songsProduced[idx];
+  if (!m || !m.ficha_youtube) {
+    alert('Ficha no disponible.');
+    return;
+  }
+  navigator.clipboard.writeText(m.ficha_youtube);
+  alert('📋 ¡Ficha YouTube Kids y Redes copiada al portapapeles!');
+}
+
+async function abrirCarpetaCanciones(slug='') {
+  await api('/api/canciones/abrir_carpeta', 'POST', { slug });
+}
+
+/* ==================== PERSONAJES ELEVENLABS Y ESTUDIO SONORO ==================== */
+function renderPersonajes() {
+  const icons = { narrador: '🌟', lilo: '🦊', mimi: '🐰', toto: '🐻', pipa: '🦆', bubu: '🦉' };
+  document.getElementById('char-grid').innerHTML = STATE.personajes.map(c => {
+    const elCfg = c.elevenlabs || {};
+    const curId = elCfg.voice_id || '';
+    const curName = elCfg.voice_name || curId;
+    const inCatalog = STATE.catalogoVocesEL.some(v => v.id === curId);
+
+    const optionsHtml = STATE.catalogoVocesEL.map(v =>
+      `<option value="${esc(v.id)}" ${v.id === curId ? 'selected' : ''}>${esc(v.nombre)}</option>`
+    ).join('') + `<option value="__custom__" ${(!inCatalog && curId) ? 'selected' : ''}>✍️ Pegar otro Voice ID de ElevenLabs…</option>`;
+
+    return `
+      <div class="char-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+          <div style="font-size:18px;font-weight:900;">${icons[c.id] || '🎈'} ${esc(c.nombre)}</div>
+          <span class="tag el" style="font-size:11px;">🎙️ ElevenLabs</span>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:var(--sky);margin-bottom:6px;">
+          ${esc(c.especie)} · Respaldo: Gemini ${esc(c.gemini_voice || 'Aoede')} / ${esc(c.voz?.edge || '')}
+        </div>
+        <p style="font-size:12.8px;color:var(--muted);margin-bottom:10px;">${esc(c.personalidad)}</p>
+
+        <div class="el-voice-box">
+          <div style="font-size:11.5px;font-weight:900;color:#8c5800;margin-bottom:5px;">
+            🎤 Voz ElevenLabs activa: <b>${esc(curName)}</b> (<code>${esc(curId.slice(0, 10))}…</code>)
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="sel-voz-${c.id}" style="flex:1;font-size:12.5px;padding:7px 9px;" onchange="toggleCustomVoz('${c.id}')">
+              ${optionsHtml}
+            </select>
+            <button class="btn btn-sm btn-primary" onclick="guardarVozPersonaje('${c.id}')">💾 Asignar</button>
+          </div>
+          <input type="text" id="custom-voz-${c.id}" value="${(!inCatalog && curId) ? esc(curId) : ''}"
+                 placeholder="Pega aquí el Voice ID de ElevenLabs (ej: jBpfuIE2acCO8z3wKNLl)"
+                 style="width:100%;margin-top:6px;font-size:12px;padding:7px 9px;display:${(!inCatalog && curId) ? 'block' : 'none'};">
+        </div>
+
+        <input type="text" id="frase-${c.id}" placeholder="Frase opcional para probar su voz infantil…" style="width:100%;margin-bottom:8px;font-size:12.5px;">
+        <button class="btn btn-sun" id="btn-demo-${c.id}" onclick="probarVoz('${c.id}')">🔊 Escuchar Voz ElevenLabs</button>
+      </div>`;
+  }).join('');
+}
+
+function toggleCustomVoz(cid) {
+  const sel = document.getElementById('sel-voz-' + cid);
+  const inp = document.getElementById('custom-voz-' + cid);
+  if (sel && inp) {
+    inp.style.display = sel.value === '__custom__' ? 'block' : 'none';
+  }
+}
+
+async function guardarVozPersonaje(cid) {
+  try {
+    const sel = document.getElementById('sel-voz-' + cid);
+    let voiceId = sel.value;
+    let voiceName = '';
+    if (voiceId === '__custom__') {
+      voiceId = document.getElementById('custom-voz-' + cid).value.trim();
+      if (!voiceId) {
+        alert('Escribe o pega un Voice ID válido de ElevenLabs.');
+        return;
+      }
+      voiceName = 'Voz Personalizada (' + voiceId.slice(0, 8) + ')';
+    } else {
+      const found = STATE.catalogoVocesEL.find(v => v.id === voiceId);
+      voiceName = found ? found.nombre.replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+\s*/, '') : voiceId;
+    }
+    const d = await api(`/api/personajes/cambiar_voz/${cid}`, 'POST', { voice_id: voiceId, voice_name: voiceName });
+    STATE.personajes = d.personajes;
+    renderPersonajes();
+    await probarVoz(cid);
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function probarVoz(cid) {
+  const btn = document.getElementById('btn-demo-' + cid);
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = '🎙️ Generando voz…'; }
+    const txt = document.getElementById('frase-' + cid).value;
+    const d = await api(`/api/personajes/probar_voz/${cid}`, 'POST', { texto: txt });
+    const infoBox = document.getElementById('demo-motor-info');
+    if (infoBox) {
+      infoBox.style.display = 'block';
+      infoBox.textContent = `✅ ${d.personaje} sintetizado en vivo con: ${d.motor} · «${d.frase}»`;
+    }
+    reproducirDemo(d.url);
+  } catch (e) {
+    alert(e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔊 Escuchar Voz ElevenLabs'; }
+  }
+}
+
+function reproducirDemo(url) {
+  const pl = document.getElementById('demo-audio-player');
+  pl.style.display = 'block';
+  pl.src = url;
+  pl.play();
+}
+
+async function cargarAudioEstudio() {
+  const d = await api('/api/audio_estudio');
+  document.getElementById('sfx-oneshots').innerHTML = d.oneshots.map(x =>
+    `<button class="sfx-btn" onclick="reproducirDemo('${x.url}')">${SFX_EMOJI[x.id] || '✨'} ${esc(x.id)} (${x.dur}s)</button>`
+  ).join('');
+  document.getElementById('sfx-ambientes').innerHTML = d.ambientes.map(x =>
+    `<button class="sfx-btn" onclick="reproducirDemo('${x.url}')">${SFX_EMOJI[x.id] || '🌤️'} ${esc(x.id)}</button>`
+  ).join('');
+  if (d.tema_base) {
+    document.getElementById('sfx-musica-base').innerHTML = `<audio controls src="${d.tema_base}" style="width:100%;max-width:520px;"></audio>`;
+  }
+}
+
+async function mejorarAudioIA() {
+  try {
+    alert('Generando efectos Cartoon en la nube con Stable Audio 3 / TangoFlux (puede tardar ~1 min)…');
+    await api('/api/audio_estudio/mejorar_ia', 'POST', {});
+    await cargarAudioEstudio();
+    alert('¡Librería de efectos Cartoon actualizada!');
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+/* ==================== POOLS DE TOKENS (ELEVENLABS + HF) & CONFIG ==================== */
+async function cargarSalud() {
+  try {
+    const s = await api('/api/salud');
+    const pill = (ok, txt) => `<span style="padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;background:${ok ? 'var(--mint-soft)' : '#fff3e0'};color:${ok ? '#0b8253' : '#d9480f'};">${ok ? '✅' : '⚠️'} ${esc(txt)}</span>`;
+    document.getElementById('salud-grid').innerHTML = [
+      pill(s.ffmpeg, 'FFmpeg + FFprobe 4 Buses HD'),
+      pill(s.elevenlabs_activos > 0, `ElevenLabs (${s.elevenlabs_activos}/${s.elevenlabs_total} · ${s.elevenlabs_modelo})`),
+      pill(s.gemini_keys > 0, `Gemini IA (${s.gemini_keys} claves · ${s.gemini_modelo} + 2.5 TTS)`),
+      pill(s.whisper_karaoke, 'Faster-Whisper Karaoke Zona Segura'),
+      pill(s.hf_activos > 0, `ZeroGPU (${s.hf_activos}/${s.hf_total} tokens HF)`),
+      pill(s.sfx_oneshots >= 11, `Librería Cartoon SFX v2 (${s.sfx_oneshots}/11 únicos)`),
+    ].join('');
+  } catch (_) {}
+}
+
+async function cargarPoolEL() {
+  const d = await api('/api/elevenlabs_pool');
+  document.getElementById('el-resumen').textContent =
+    `✅ ElevenLabs: ${d.disponibles}/${d.total} tokens activos · Claves Gemini 2.5 respaldo sincronizadas: ${d.gemini_keys} · Modelo actual: ${d.modelo}`;
+  document.getElementById('el-modelo-sel').value = d.modelo || 'eleven_flash_v2_5';
+  document.getElementById('el-lista').innerHTML = (d.tokens || []).map(t => `
+    <span style="padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:${t.disponible ? 'var(--mint-soft)' : '#fff3e0'};color:${t.disponible ? '#0b8253' : '#d9480f'};">
+      🎙️ Token #${t.idx} ${esc(t.mask)} ${t.disponible ? '✓ Activo' : `(en pausa ${t.espera_min}m)`} · ${t.ok || 0} líneas (${t.chars || 0} chars)
+    </span>`).join('');
+}
+
+async function cambiarModeloEL() {
+  const modelo = document.getElementById('el-modelo-sel').value;
+  await api('/api/elevenlabs_pool/modelo', 'POST', { modelo });
+  await cargarPoolEL();
+}
+
+async function agregarTokensEL() {
+  const txt = document.getElementById('el-nuevos').value;
+  const r = await api('/api/elevenlabs_pool/agregar', 'POST', { texto: txt });
+  document.getElementById('el-nuevos').value = '';
+  alert(`Tokens añadidos · ElevenLabs: ${r.agregados_elevenlabs} · Gemini: ${r.agregados_gemini}`);
+  cargarPoolEL();
+  const pr = await api('/api/proyecto');
+  actualizarPillsHeader(pr);
+}
+
+async function cargarPoolHF() {
+  const d = await api('/api/hf_pool');
+  document.getElementById('hf-resumen').textContent = `✅ ${d.disponibles} disponibles de ${d.total} tokens totales (Activo: #${d.activo_idx})`;
+  document.getElementById('hf-lista').innerHTML = d.tokens.map(t => `
+    <span style="padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;background:${t.disponible ? 'var(--mint-soft)' : '#fff3e0'};color:${t.disponible ? '#0b8253' : '#d9480f'};">
+      #${t.idx} ${esc(t.mask)} ${t.disponible ? '✓' : `(${t.espera_min}m)`}
+    </span>`).join('');
+}
+
+async function agregarTokensHF() {
+  const txt = document.getElementById('hf-nuevos').value;
+  const r = await api('/api/hf_pool/agregar', 'POST', { texto: txt });
+  document.getElementById('hf-nuevos').value = '';
+  alert(`Tokens añadidos: ${r.agregados} (Total: ${r.total})`);
+  cargarPoolHF();
+}
+
+async function cargarConfig() {
+  const d = await api('/api/config');
+  const c = d.config;
+  document.getElementById('cfg-gemini').value = c.gemini_api_key || '';
+  document.getElementById('cfg-vol').value = c.volumen_musica ?? 0.36;
+  document.getElementById('cfg-subs').checked = c.subtitulos_quemados !== false;
+  document.getElementById('cfg-badges').checked = c.badges_educativos !== false;
+}
+
+async function guardarConfig() {
+  await api('/api/config', 'POST', {
+    gemini_api_key: document.getElementById('cfg-gemini').value.trim(),
+    volumen_musica: parseFloat(document.getElementById('cfg-vol').value) || 0.36,
+    subtitulos_quemados: document.getElementById('cfg-subs').checked,
+    badges_educativos: document.getElementById('cfg-badges').checked,
+  });
+  alert('✅ Ajustes guardados');
+}
+
+async function abrirCarpetaEp(n) {
+  await api(`/api/ep/${n}/abrir_listo`, 'POST', {});
+}
+
+async function abrirCarpetaSalida() {
+  await api('/api/abrir_carpeta_salida', 'POST', {});
+}
+
+function copiarTextoKit(idx) {
+  const txt = document.getElementById('kit-txt-' + idx).textContent;
+  navigator.clipboard.writeText(txt);
+  alert('📋 ¡Copiado al portapapeles!');
+}
+
+// ==================== ESTUDIO CUÁNTICO 2.0 ====================
+let Q_LANZAMIENTOS = [];
+let Q_TIMER = null;
+
+async function cargarQuantumStudio() {
+  try {
+    const r = await api('/api/quantum/lanzamientos');
+    Q_LANZAMIENTOS = r.lanzamientos || [];
+    if (r.config_qa) {
+      document.getElementById('q-vision-qa').checked = !!r.config_qa.activar_vision_qa;
+      document.getElementById('q-kontext').checked = !!r.config_qa.activar_consistencia_kontext;
+      document.getElementById('q-lipsync').checked = !!r.config_qa.activar_lipsync_3d;
+      document.getElementById('q-endscreen').checked = !!r.config_qa.activar_end_screen;
+    }
+    const imanSel = document.getElementById('q-iman-sel');
+    if (imanSel && (r.catalogo_iman || []).length) {
+      imanSel.innerHTML = r.catalogo_iman.map(x => `<option value="${x.id}">${x.categoria} — ${x.title}</option>`).join('');
+    }
+    const yt = r.youtube || {};
+    document.getElementById('q-yt-status').innerHTML = yt.ready
+      ? `✅ <b>YouTube Data API v3 lista</b> (${yt.token_exists ? 'Cuenta conectada' : 'Pendiente primer login OAuth'})`
+      : `⚠️ <b>Falta youtube_client_secrets.json</b><br><span style="color:#64748b;">${yt.instrucciones || ''}</span>`;
+
+    const sel = document.getElementById('q-release-sel');
+    const prev = sel.value;
+    sel.innerHTML = Q_LANZAMIENTOS.length
+      ? Q_LANZAMIENTOS.map(l => `<option value="${l.slug}">${l.title} (${l.bpm} BPM · ${l.duration}s${l.protegido ? ' 🔒' : ''})</option>`).join('')
+      : '<option value="">Sin lanzamientos todavía</option>';
+    if (prev && Q_LANZAMIENTOS.some(x => x.slug === prev)) sel.value = prev;
+
+    const compDiv = document.getElementById('q-comp-list');
+    compDiv.innerHTML = Q_LANZAMIENTOS.filter(x => x.has_video).map(l =>
+      `<label style="display:block;padding:4px 2px;cursor:pointer;"><input type="checkbox" class="q-comp-chk" value="${l.slug}" checked> ${l.title} (${l.duration}s)</label>`
+    ).join('') || '<small>No hay videos 16:9 listos para recopilar.</small>';
+
+    renderDetalleQuantum();
+    await cargarColaQuantum();
+    if (!Q_TIMER) Q_TIMER = setInterval(() => {
+      const el = document.getElementById('view-quantum');
+      if (el && el.classList.contains('active')) cargarColaQuantum();
+    }, 4000);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function renderDetalleQuantum() {
+  const slug = document.getElementById('q-release-sel').value;
+  const item = Q_LANZAMIENTOS.find(x => x.slug === slug);
+  const box = document.getElementById('q-release-detail');
+  if (!item) { box.innerHTML = 'Selecciona un lanzamiento.'; return; }
+  const bust = '?t=' + Date.now();
+  const scenesHtml = (item.scenes || []).map(sc => `
+    <div style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;background:#fff;">
+      <img src="${sc.url}${bust}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
+      <div style="padding:5px;display:flex;justify-content:space-between;align-items:center;gap:4px;">
+        <span style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${sc.name}">${sc.name.replace('.jpg','')}</span>
+        ${item.protegido ? '🔒' : `<button class="btn btn-secondary" style="padding:2px 6px;font-size:11px;" onclick="regenerarEscenaQuantum('${item.slug}','${sc.name}')">🔄</button>`}
+      </div>
+    </div>`).join('');
+
+  box.innerHTML = `
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start;margin-bottom:14px;">
+      <div>
+        ${item.thumb_url ? `<img id="q-thumb-prev" src="${item.thumb_url}${bust}" style="width:100%;border-radius:10px;border:2px solid #facc15;">` : '<div style="padding:20px;background:#f1f5f9;border-radius:10px;">Sin miniatura</div>'}
+      </div>
+      <div style="display:grid;gap:8px;">
+        <input type="text" id="q-custom-title" value="${(item.title || '').replace(/"/g, '&quot;')}" placeholder="Título en la miniatura" style="padding:8px;border-radius:8px;border:1px solid #cbd5e1;font-weight:700;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${item.protegido ? '<span style="color:#b45309;font-weight:800;">🔒 Lanzamiento 011 Estándar de Oro Protegido</span>' : `
+            <button class="btn btn-primary" onclick="regenerarMiniaturaQuantum('${item.slug}', false)">🎨 Actualizar Texto Miniatura</button>
+            <button class="btn btn-secondary" onclick="regenerarMiniaturaQuantum('${item.slug}', true)">✨ Regenerar Arte IA + QA</button>
+          `}
+          <button class="btn btn-secondary" onclick="auditarMiniaturaQuantum('${item.slug}')">👁️ Auditar Vision QA</button>
+          <button class="btn btn-secondary" onclick="crearKaraokeQuantum('${item.slug}')">🎹 Crear Karaoke</button>
+          ${item.protegido ? '' : `<button class="btn btn-secondary" onclick="encolarReensambleQuantum('${item.slug}')">🎞️ Re-ensamblar Video (0 IA)</button>`}
+        </div>
+        <div id="q-action-msg" style="font-size:12px;color:#0f766e;font-weight:700;"></div>
+      </div>
+    </div>
+    <h4 style="margin:8px 0;">🎞️ Storyboard (${item.scenes_count} escenas) — Regenera 1 escena sin rehacer el video:</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;max-height:360px;overflow:auto;">
+      ${scenesHtml || '<small>Sin escenas individuales registradas.</small>'}
+    </div>`;
+}
+
+async function guardarAjustesQuantum() {
+  await api('/api/config', 'POST', {
+    activar_vision_qa: document.getElementById('q-vision-qa').checked,
+    activar_consistencia_kontext: document.getElementById('q-kontext').checked,
+    activar_lipsync_3d: document.getElementById('q-lipsync').checked,
+    activar_end_screen: document.getElementById('q-endscreen').checked,
+  });
+}
+
+async function crearHitImanQuantum() {
+  const id = document.getElementById('q-iman-sel').value;
+  const msg = document.getElementById('q-iman-msg');
+  msg.textContent = '⏳ Componiendo letra viral SEO con Gemini y enviando a la Cola Nocturna…';
+  try {
+    const r = await api('/api/quantum/crear_iman', 'POST', { id });
+    msg.textContent = `✅ ¡Encolado Hit SEO "${r.title}" (#${r.job.id}) en la Cola Persistente!`;
+    await cargarColaQuantum();
+  } catch (e) { msg.textContent = '❌ ' + e.message; }
+}
+
+async function encolarReensambleQuantum(slug) {
+  await api('/api/quantum/cola', 'POST', { job_type: 'reassemble', title: `Re-ensamblar Video · ${slug}`, payload: { slug } });
+  await cargarColaQuantum();
+  alert('🎞️ Re-ensamblaje encolado (usa tu audio y escenas corregidas, 0 créditos IA).');
+}
+
+async function regenerarMiniaturaQuantum(slug, arteIa) {
+  const msg = document.getElementById('q-action-msg');
+  msg.textContent = arteIa ? '⏳ Generando nueva portada IA + Guardián Gemini Vision QA…' : '⏳ Rediseñando tipografía 3D Candy…';
+  try {
+    const custom_title = document.getElementById('q-custom-title').value;
+    const r = await api('/api/quantum/regenerar_miniatura', 'POST', { slug, custom_title, regenerar_arte_ia: arteIa });
+    msg.textContent = '✅ Miniatura oficial actualizada' + (r.qa ? ` (Vision QA: ${r.qa.score}/10)` : '');
+    renderDetalleQuantum();
+  } catch (e) { msg.textContent = '❌ ' + e.message; }
+}
+
+async function auditarMiniaturaQuantum(slug) {
+  const msg = document.getElementById('q-action-msg');
+  msg.textContent = '👁️ Auditando miniatura con Gemini Vision…';
+  try {
+    const r = await api('/api/quantum/auditar_imagen', 'POST', { slug, img: '3_MINIATURA_YOUTUBE_ALTO_CTR.jpg' });
+    const qa = r.qa || {};
+    msg.textContent = `${qa.ok ? '✅' : '⚠️'} Nota Gemini Vision: ${qa.score}/10 — ${qa.reason || 'OK'}`;
+  } catch (e) { msg.textContent = '❌ ' + e.message; }
+}
+
+async function regenerarEscenaQuantum(slug, scene_filename) {
+  if (!confirm(`¿Regenerar solo la escena ${scene_filename} con Guardián Visual + Wan 2.2?`)) return;
+  const msg = document.getElementById('q-action-msg');
+  msg.textContent = `⏳ Regenerando ${scene_filename}…`;
+  try {
+    const r = await api('/api/quantum/regenerar_escena', 'POST', { slug, scene_filename, reanimar_video: true });
+    msg.textContent = `✅ Escena regenerada (${r.keyframe_motor} / ${r.anim_motor})`;
+    renderDetalleQuantum();
+  } catch (e) { msg.textContent = '❌ ' + e.message; }
+}
+
+async function crearKaraokeQuantum(slug) {
+  const msg = document.getElementById('q-action-msg');
+  msg.textContent = '🎹 Generando pista Karaoke Instrumental…';
+  try {
+    const r = await api('/api/quantum/karaoke', 'POST', { slug });
+    msg.textContent = `✅ KARAOKE_INSTRUMENTAL.wav listo (${r.motor})`;
+  } catch (e) { msg.textContent = '❌ ' + e.message; }
+}
+
+async function encolarRecopilacionQuantum() {
+  const slugs = Array.from(document.querySelectorAll('.q-comp-chk:checked')).map(c => c.value);
+  const duracion_objetivo_min = parseInt(document.getElementById('q-comp-dur').value || '0', 10);
+  if (slugs.length < 1 || (slugs.length < 2 && duracion_objetivo_min <= 0)) {
+    alert('Selecciona al menos 2 canciones (o 1 canción con Maratón 30/60 min).');
+    return;
+  }
+  const titulo = document.getElementById('q-comp-title').value;
+  await api('/api/quantum/cola', 'POST', { job_type: 'compilation', title: titulo, payload: { slugs, titulo, duracion_objetivo_min } });
+  await cargarColaQuantum();
+}
+
+async function encolarDoblajeQuantum(idioma) {
+  const slug = document.getElementById('q-release-sel').value;
+  if (!slug) return;
+  await api('/api/quantum/cola', 'POST', { job_type: 'dub', title: `Doblaje ${idioma.toUpperCase()} · ${slug}`, payload: { slug, idioma } });
+  await cargarColaQuantum();
+}
+
+async function encolarYoutubeQuantum(es_short) {
+  const slug = document.getElementById('q-release-sel').value;
+  if (!slug) return;
+  await api('/api/quantum/cola', 'POST', {
+    job_type: 'youtube_upload',
+    title: `YouTube ${es_short ? 'Short' : '16:9'} · ${slug}`,
+    payload: { slug, privacy: 'private', es_short },
+  });
+  await cargarColaQuantum();
+}
+
+async function cargarColaQuantum() {
+  try {
+    const r = await api('/api/quantum/cola');
+    const jobs = r.jobs || [];
+    const box = document.getElementById('q-jobs-list');
+    if (!jobs.length) { box.innerHTML = '<small style="color:#64748b;">Cola vacía. Puedes encolar recopilaciones, doblajes o subidas.</small>'; return; }
+    box.innerHTML = jobs.map(j => {
+      const badge = j.status === 'done' ? '✅' : j.status === 'running' ? '⚡' : j.status === 'failed' ? '❌' : j.status === 'cancelled' ? '⏹️' : '⏳';
+      return `<div style="border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin-bottom:6px;background:#fff;">
+        <div style="display:flex;justify-content:space-between;font-weight:700;">
+          <span>${badge} #${j.id} ${j.title}</span>
+          <span>${j.progress}%</span>
+        </div>
+        <div style="font-size:12px;color:#475569;margin-top:2px;">${j.detail || ''} ${j.error ? `<span style="color:#dc2626;">(${j.error})</span>` : ''}</div>
+      </div>`;
+    }).join('');
+  } catch (e) {}
+}
+
+async function limpiarColaQuantum() {
+  await api('/api/quantum/cola/limpiar', 'POST', {});
+  await cargarColaQuantum();
+}
+
+async function limpiarTemporalesQuantum() {
+  const r = await api('/api/quantum/limpiar_temporales', 'POST', {});
+  alert(`🧹 Limpieza completada: ${r.count} carpetas eliminadas (${r.freed_mb} MB liberados).`);
+}
+
+inicializar();
+</script>
+</body>
+</html>

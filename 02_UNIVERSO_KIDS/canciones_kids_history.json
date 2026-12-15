@@ -1,0 +1,42 @@
+[
+  {
+    "id": "song_018",
+    "titulo": "¡Roqui-bum, el Dino Bailarín!",
+    "tema": "Un dinosaurio verde con tenis brillantes baila y salta",
+    "lanzamiento": "KIDS_Lanzamiento_001_Roqui_bum_el_Dino_Bailarin",
+    "estado": "completado_oficial",
+    "fecha": "2026-11-04"
+  },
+  {
+    "id": "song_001",
+    "titulo": "El Baile del Sapito Saltarín",
+    "tema": "Coordinación motora y saltos de sapito",
+    "lanzamiento": "previo_creado",
+    "estado": "creado_anteriormente",
+    "fecha": "2026-11-02"
+  },
+  {
+    "id": "song_003",
+    "titulo": "La Orquesta Loca de la Granja",
+    "tema": "Animalitos de la granja tocan marimba",
+    "lanzamiento": "KIDS_Lanzamiento_002_La_Orquesta_Loca_de_la_Granja",
+    "estado": "descartado_por_usuario",
+    "fecha": "2026-11-04"
+  },
+  {
+    "id": "song_002_cochecito",
+    "titulo": "¡El Cochecito Saltarín! (Pip, Pip, Rrrrummm)",
+    "tema": "Cochecito de juguete y semáforo",
+    "lanzamiento": "KIDS_Lanzamiento_002_El_Cochecito_Saltarin",
+    "estado": "completado_oficial",
+    "fecha": "2026-11-04T19:13:32"
+  },
+  {
+    "id": "song_015",
+    "titulo": "¡Estatua! El Juego de Congelarse",
+    "tema": "Juego de bailar y congelarse con Lilo y Mimí",
+    "lanzamiento": "KIDS_Lanzamiento_005_Estatua_El_Juego_de_Congelarse",
+    "estado": "completado_oficial",
+    "fecha": "2026-11-06T01:35:00"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "estilo_por_defecto": "3d_pixar",
+  "estilos": {
+    "3d_pixar": {
+      "nombre": "🎬 3D Pixar / Disney Luminoso",
+      "descripcion": "Animación 3D tierna de calidad cine familiar, luz cálida de mañana soleada, texturas suaves y ojos grandes muy expresivos.",
+      "token_positivo": "Pixar Disney 3D feature animation style, cute adorable friendly rounded proportions, bright sunny warm daylight, soft global illumination, vibrant cheerful harmonious colors, clean storybook background, ultra expressive happy smiling face, family friendly preschool animation, 8k crisp render",
+      "negative": "dark, scary, horror, creepy, realistic human wrinkles, gore, blood, weapons, angry monster, harsh shadows, gloomy, desaturated, sad dreary, text, watermark, subtitle, logo, blurry, deformed, extra limbs"
+    },
+    "2d_bluey": {
+      "nombre": "🎨 2D Ilustración Cálida (Estilo Bluey / Plim Plim)",
+      "descripcion": "Dibujo animado 2D limpio y acogedor con colores pasteles y primarios equilibrados, ideal para preescolar.",
+      "token_positivo": "modern 2D preschool TV animation style inspired by Bluey and Plim Plim, clean charming vector lines, warm soft pastel and bright cheerful colors, simple sunny storybook background, expressive cute cartoon characters, happy atmosphere",
+      "negative": "3D photorealistic, dark, scary, horror, creepy, neon harsh contrast, cluttered messy background, weapons, blood, text, watermark, subtitle, ugly, deformed"
+    },
+    "2d_cartoon": {
+      "nombre": "🎨 2D Cartoon Musical Colorido",
+      "descripcion": "Animación 2D musical vibrante estilo Disney Junior y Super Simple Songs con contornos limpios y colores alegres.",
+      "token_positivo": "vibrant 2D musical children cartoon animation style inspired by Super Simple Songs and Disney Junior, clean smooth outlines, bright joyful primary and pastel colors, charming sunny meadow background, adorable expressive smiling characters",
+      "negative": "3D photorealistic, dark, scary, horror, creepy, gloomy, messy background, text, watermark, subtitle, deformed"
+    },
+    "claymation": {
+      "nombre": "🧸 Plastilina 3D Artesanal (Claymation)",
+      "descripcion": "Encantador estilo stop-motion en plastilina suave iluminada en estudio infantil colorido.",
+      "token_positivo": "cute colorful handmade 3D claymation stop-motion animation style, Aardman kids cartoon aesthetic, soft smooth plasticine texture, bright cheerful miniature set lighting, adorable rounded eyes, joyful expression",
+      "negative": "dark, scary, creepy, horror, sharp teeth, melting, dirty, gloomy, gore, weapons, text, watermark, subtitle"
+    },
+    "plastilina_clay": {
+      "nombre": "🧸 Plastilina 3D Stop-Motion Musical",
+      "descripcion": "Estilo stop-motion táctil y colorido en plastilina suave para canciones preescolares.",
+      "token_positivo": "cute colorful handmade 3D claymation stop-motion musical animation style, soft smooth plasticine characters, bright sunny miniature garden lighting, adorable big eyes, cheerful dancing pose",
+      "negative": "dark, scary, creepy, horror, melting, dirty, gloomy, text, watermark, subtitle, deformed"
+    },
+    "acuarela_cuento": {
+      "nombre": "🌸 Cuento Ilustrado Acuarela Mágica",
+      "descripcion": "Ilustración luminosa de libro infantil en acuarela suave y lápiz de color cálido.",
+      "token_positivo": "enchanting children storybook watercolor and soft colored pencil animation style, warm golden magical light, gentle pastel palette, adorable expressive cute characters, cozy fairytale illustration",
+      "negative": "dark, scary, horror, creepy, harsh neon, gloomy, photorealistic, text, watermark, subtitle, deformed"
+    }
+  }
+}

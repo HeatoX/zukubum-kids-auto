@@ -1,0 +1,138 @@
+{
+  "serie": {
+    "titulo": "LILO Y LA PANDILLA ARCOÍRIS",
+    "subtitulo": "Cuentos, Canciones y Aventuras para Crecer Felices",
+    "edad_objetivo": "2 a 7 años (Preescolar e Infantil)",
+    "mundo": "El Valle Arcoíris: una pradera soleada con casitas en árboles frutales, un arroyo cristalino, colinas suaves de flores y el Taller Mágico del Abuelo Bubú."
+  },
+  "catalogo_voces_elevenlabs": [
+    { "id": "ymzRMT3KhmGqv6KLkAFb", "nombre": "🌟 Narradora Cálida Oficial (Español Nativo)" },
+    { "id": "jBpfuIE2acCO8z3wKNLl", "nombre": "🦊 Gigi · Voz Infantil Animación Alegre" },
+    { "id": "zrHiDhphv9ZnVXBqCLjz", "nombre": "🐰 Mimi · Voz Infantil Dulce y Tierna" },
+    { "id": "cgSgspJ2msm6clMCkdW9", "nombre": "🦆 Jessica · Pequeña Juguetona y Chispeante" },
+    { "id": "bIHbv24MWmeRgasZH58o", "nombre": "🐻 Will · Amiguito Tierno y Bonachón" },
+    { "id": "N2HSRirbsHTZ8DE2WqjB", "nombre": "🦉 Abuelo / Narrador Cálido Oficial (Español Nativo)" },
+    { "id": "XrExE9yKIg1WjnnlVkGX", "nombre": "📖 Matilda · Cuentacuentos Dulce" },
+    { "id": "TX3LPaxmHKxFdv7VOQHJ", "nombre": "🎈 Liam · Niño Aventurero y Energético" },
+    { "id": "pFZP5JQG7iQjIQuC4Bku", "nombre": "🌸 Lily · Voz Cálida de Cuento" },
+    { "id": "FGY2WhTYpPnrIDTdsKH5", "nombre": "✨ Laura · Entusiasta y Luminosa" },
+    { "id": "IKne3meq5aSn9XLyUdCD", "nombre": "🎪 Charlie · Dinámico y Divertido" },
+    { "id": "pqHfZKP75CvOlQylNhV4", "nombre": "🎩 Bill · Abuelito Sabio Clásico" }
+  ],
+  "personajes": [
+    {
+      "id": "narrador",
+      "nombre": "La Voz Amiga (Cuentacuentos)",
+      "especie": "Narradora interactiva estilo Pocoyó / Disney",
+      "rol": "Guía cariñosa que conversa con los niños en casa y celebra cada logro",
+      "personalidad": "Cálida, sonriente, cercana, hace preguntas fáciles para que el niño participe desde casa",
+      "elevenlabs": {
+        "voice_id": "ymzRMT3KhmGqv6KLkAFb",
+        "voice_name": "Narradora Cálida Oficial",
+        "stability": 0.44,
+        "similarity_boost": 0.83,
+        "style": 0.25,
+        "speed": 0.98
+      },
+      "gemini_voice": "Aoede",
+      "voz": { "edge": "es-MX-DaliaNeural", "rate": "+4%", "pitch": "+8Hz" },
+      "timbre": "narrador_amigo",
+      "prompt": ""
+    },
+    {
+      "id": "lilo",
+      "nombre": "Lilo el Zorrito",
+      "especie": "Zorrito cachorro",
+      "rol": "Protagonista curioso y aventurero",
+      "personalidad": "Entusiasta, imaginativo, de gran corazón; a veces es impaciente pero siempre aprende con alegría",
+      "elevenlabs": {
+        "voice_id": "ymzRMT3KhmGqv6KLkAFb",
+        "voice_name": "Lilo · Voz Infantil Alegre (Español Nativo)",
+        "stability": 0.34,
+        "similarity_boost": 0.82,
+        "style": 0.45,
+        "speed": 1.06
+      },
+      "gemini_voice": "Puck",
+      "voz": { "edge": "es-CO-SalomeNeural", "rate": "+6%", "pitch": "+18Hz" },
+      "timbre": "nino_alegre",
+      "prompt": "cute adorable little orange baby fox character, fluffy cream belly and tail tip, wearing a sky-blue bandana scarf around neck, big sparkling expressive friendly amber eyes, warm big smile"
+    },
+    {
+      "id": "mimi",
+      "nombre": "Mimí la Conejita",
+      "especie": "Conejita blanca",
+      "rol": "Mejor amiga inventora y creativa",
+      "personalidad": "Dulce, observadora, le encantan los colores, pintar y ayudar a sus amigos a encontrar soluciones",
+      "elevenlabs": {
+        "voice_id": "zrHiDhphv9ZnVXBqCLjz",
+        "voice_name": "Mimí · Voz Infantil Dulce (Español Nativo)",
+        "stability": 0.38,
+        "similarity_boost": 0.83,
+        "style": 0.38,
+        "speed": 1.03
+      },
+      "gemini_voice": "Leda",
+      "voz": { "edge": "es-AR-ElenaNeural", "rate": "+4%", "pitch": "+20Hz" },
+      "timbre": "nina_dulce",
+      "prompt": "cute adorable little fluffy white bunny rabbit character with soft pink inner ears, wearing sunny yellow overalls with a small star pocket, big expressive joyful eyes, sweet smile"
+    },
+    {
+      "id": "toto",
+      "nombre": "Toto el Osito",
+      "especie": "Osito color miel",
+      "rol": "El amigo músico y tierno",
+      "personalidad": "Cariñoso, risueño, lleva su pequeño ukelele de madera, le encantan las frutas y dar abrazos",
+      "elevenlabs": {
+        "voice_id": "bIHbv24MWmeRgasZH58o",
+        "voice_name": "Toto · Amiguito Tierno (Español Nativo)",
+        "stability": 0.44,
+        "similarity_boost": 0.80,
+        "style": 0.30,
+        "speed": 0.98
+      },
+      "gemini_voice": "Fenrir",
+      "voz": { "edge": "es-MX-JorgeNeural", "rate": "+2%", "pitch": "+15Hz" },
+      "timbre": "osito_tierno",
+      "prompt": "cute adorable chubby little honey-brown teddy bear cub character wearing a mint-green knit beanie hat and carrying a tiny wooden ukulele, round rosy cheeks, warm friendly smile"
+    },
+    {
+      "id": "pipa",
+      "nombre": "Pipa la Patita",
+      "especie": "Patita amarilla",
+      "rol": "La más pequeña, divertida y bailarina",
+      "personalidad": "Súper expresiva, graciosa, ama contar números, saltar y decir ¡Cuac cuac!",
+      "elevenlabs": {
+        "voice_id": "cgSgspJ2msm6clMCkdW9",
+        "voice_name": "Pipa · Pequeña Juguetona (Español Nativo)",
+        "stability": 0.32,
+        "similarity_boost": 0.82,
+        "style": 0.52,
+        "speed": 1.08
+      },
+      "gemini_voice": "Kore",
+      "voz": { "edge": "es-ES-XimenaNeural", "rate": "+7%", "pitch": "+22Hz" },
+      "timbre": "peque_divertida",
+      "prompt": "cute adorable tiny bright-yellow duckling character wearing a pastel lavender beret hat, big round sparkling eyes, cute orange beak, cheerful bouncy pose"
+    },
+    {
+      "id": "bubu",
+      "nombre": "Abuelo Bubú",
+      "especie": "Búho sabio",
+      "rol": "Mentor cariñoso del Valle Arcoíris",
+      "personalidad": "Paciente, sabio, explica las emociones y hábitos con canciones y ejemplos mágicos",
+      "elevenlabs": {
+        "voice_id": "N2HSRirbsHTZ8DE2WqjB",
+        "voice_name": "Abuelo Cálido Oficial",
+        "stability": 0.54,
+        "similarity_boost": 0.84,
+        "style": 0.16,
+        "speed": 0.94
+      },
+      "gemini_voice": "Orus",
+      "voz": { "edge": "es-ES-AlvaroNeural", "rate": "-6%", "pitch": "+2Hz" },
+      "timbre": "abuelo_sabio",
+      "prompt": "friendly gentle grandfather owl character with soft indigo-blue and cream feathers, round golden glasses, cozy knitted turquoise vest, kind warm eyes"
+    }
+  ]
+}

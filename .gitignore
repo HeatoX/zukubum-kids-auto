@@ -1,0 +1,26 @@
+# Secretos y credenciales (NUNCA subir a GitHub)
+.env
+**/.env
+**/hf_tokens.json
+**/elevenlabs_tokens.json
+client_secrets.json
+client_secret_*.json
+02_UNIVERSO_KIDS/youtube_token.json
+*.pickle
+
+# Carpetas pesadas y salidas locales
+06_SALIDA_KIDS/
+05_PANEL_BOT/salida/
+05_PANEL_BOT/_archive_legacy/
+videos para subir/
+04_ASSETS_KIDS/demos_voces/
+__pycache__/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.webm

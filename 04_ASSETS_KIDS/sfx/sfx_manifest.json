@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "fuentes": {
+    "risa": "local_v2",
+    "aplausos": "local_v2",
+    "patito": "local_v2",
+    "perrito": "local_v2",
+    "gatito": "local_v2",
+    "tambor": "local_v2"
+  }
+}

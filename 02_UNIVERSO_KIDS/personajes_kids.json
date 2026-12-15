@@ -1,0 +1,69 @@
+{
+  "serie": {
+    "titulo": "ZUKUBUM KIDS",
+    "subtitulo": "¡Canta, baila y aprende jugando!",
+    "edad_objetivo": "2 a 7 años (Preescolar e Infantil)",
+    "mundo": "La Isla Melodía: una isla tropical mágica con palmeras de colores, cascadas musicales, un puente arcoíris y la Plaza del Ritmo donde todos cantan y bailan."
+  },
+  "personajes": [
+    {
+      "id": "narrador",
+      "nombre": "Sol la Cuentacuentos",
+      "especie": "Narradora interactiva estilo Pocoyó / Disney",
+      "rol": "Guía cálida y alegre que invita a los niños en casa a cantar y moverse",
+      "gemini_voice": "Aoede",
+      "voz": { "edge": "es-MX-DaliaNeural", "rate": "+2%", "pitch": "+0Hz" },
+      "prompt": ""
+    },
+    {
+      "id": "zuku",
+      "nombre": "Zuku el Dinobebé",
+      "especie": "Dinosaurio bebé amigable",
+      "rol": "Protagonista alegre, bailarín y curioso",
+      "personalidad": "Súper entusiasta, adora saltar, tocar maracas y enseñar nuevas canciones a sus amigos",
+      "gemini_voice": "Puck",
+      "voz": { "edge": "es-CO-SalomeNeural", "rate": "+4%", "pitch": "+0Hz" },
+      "prompt": "Pixar 3D animation cute adorable baby emerald-green dinosaur character with soft round sunny-yellow belly, tiny rounded turquoise back spikes, big sparkling joyful eyes, wide happy smile, wearing a cheerful red-and-yellow bow tie and holding colorful musical maracas"
+    },
+    {
+      "id": "bumba",
+      "nombre": "Bumba la Elefantita",
+      "especie": "Elefantita bebé celeste",
+      "rol": "Mejor amiga bailarina y súper tierna",
+      "personalidad": "Cariñosa, graciosa, marca el ritmo con sus patitas y hace sonar su trompita como trompeta",
+      "gemini_voice": "Leda",
+      "voz": { "edge": "es-AR-ElenaNeural", "rate": "+2%", "pitch": "+0Hz" },
+      "prompt": "Pixar 3D animation cute adorable chubby baby sky-blue elephant character with big floppy pastel-pink inner ears, wearing a sunny-yellow star headband, joyful sparkling eyes, playful dancing pose"
+    },
+    {
+      "id": "kiki",
+      "nombre": "Kiki el Monito",
+      "especie": "Monito músico energético",
+      "rol": "Baterista y experto en juegos de ritmo",
+      "personalidad": "Divertido, travieso, siempre inventa pasos de baile y onomatopeyas graciosas",
+      "gemini_voice": "Fenrir",
+      "voz": { "edge": "es-MX-JorgeNeural", "rate": "+3%", "pitch": "+0Hz" },
+      "prompt": "Pixar 3D animation cute adorable cheerful caramel-brown baby monkey character wearing bright red sneakers and a turquoise vest, holding tiny wooden drumsticks, big friendly grin, energetic pose"
+    },
+    {
+      "id": "lula",
+      "nombre": "Lula la Koala",
+      "especie": "Koala bebé creativa",
+      "rol": "Artista de colores, frutas y canciones dulces",
+      "personalidad": "Dulce, observadora, ama pintar arcoíris, contar números y cantar canciones de cuna",
+      "gemini_voice": "Kore",
+      "voz": { "edge": "es-ES-XimenaNeural", "rate": "+2%", "pitch": "+0Hz" },
+      "prompt": "Pixar 3D animation cute adorable fluffy lavender-gray baby koala character with big soft round ears, wearing a sunny orange polka-dot dress, big expressive joyful eyes, sweet warm smile"
+    },
+    {
+      "id": "tortu",
+      "nombre": "Profe Tortu",
+      "especie": "Tortuga sabia y musical",
+      "rol": "Mentor cariñoso de hábitos, días de la semana y valores",
+      "personalidad": "Paciente, alegre, siempre trae una canción educativa en su mochila mágica",
+      "gemini_voice": "Orus",
+      "voz": { "edge": "es-ES-AlvaroNeural", "rate": "-2%", "pitch": "+0Hz" },
+      "prompt": "Pixar 3D animation friendly wise cartoon turtle character with a colorful pastel geometric shell, round golden glasses, cozy blue scarf, warm grandfatherly smile"
+    }
+  ]
+}

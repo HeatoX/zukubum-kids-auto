@@ -1,0 +1,29 @@
+{
+  "formatos": {
+    "cuento_valores": {
+      "nombre": "💛 Cuento de Valores y Emociones (Estilo Bluey / Pixar)",
+      "objetivo": "Enseñar empatía, compartir, paciencia, amistad y gestión de emociones a través de una aventura divertida.",
+      "musica_prompt": "cheerful warm children animated series soundtrack, playful marimba, pizzicato strings, acoustic guitar, soft flute, 106 BPM, sunny, heartwarming, Disney Pixar Bluey vibe, high fidelity stereo"
+    },
+    "habitos_rutinas": {
+      "nombre": "🪥 Hábitos Diarios Felices (Estilo Plim Plim / CoComelon)",
+      "objetivo": "Convertir rutinas diarias (lavarse las manos, cepillarse los dientes, ordenar juguetes, comer sano) en un juego alegre.",
+      "musica_prompt": "upbeat happy preschool children background music, bright ukulele, xylophone, light handclaps, acoustic bass, 110 BPM, joyful, bouncy, clean major key melody"
+    },
+    "aprende_jugando": {
+      "nombre": "🔢 Aprende Jugando: Colores, Números y Animales (Estilo Pocoyó / Super Simple)",
+      "objetivo": "Estimular vocabulario, conteo, colores, formas, onomatopeyas y participación interactiva con preguntas a cámara.",
+      "musica_prompt": "playful curious toddler learning music, xylophone, celesta, plucked strings, wooden percussion, 104 BPM, gentle, bright, interactive nursery tune"
+    },
+    "aventura_musical": {
+      "nombre": "🎵 Episodio Musical con Canción Infantil (Estilo Granja de Zenón / Luli Pampín)",
+      "objetivo": "Enseñar bailando y cantando con rimas súper pegadizas, estribillo fácil de repetir y ritmo alegre.",
+      "musica_prompt": "catchy joyful Latin children sing-along song, cheerful acoustic guitar, ukulele, marimba, bouncy percussion, happy kids choir vibe, 114 BPM, festive, sunny, major key"
+    }
+  },
+  "palabras_prohibidas_infantil": [
+    "matar", "muerte", "muerto", "asesinar", "sangre", "veneno", "odio", "estúpido",
+    "tonto", "idiota", "infierno", "demonio", "monstruo aterrador", "armas", "cuchillo",
+    "pistola", "rifle", "weapon", "murder", "blood", "corpse"
+  ]
+}

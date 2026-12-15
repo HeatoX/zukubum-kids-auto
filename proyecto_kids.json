@@ -1,0 +1,227 @@
+{
+  "serie": "LILO Y LA PANDILLA ARCOÍRIS",
+  "episodios": {
+    "1": {
+      "num": 1,
+      "titulo": "El Tren Rojo de Compartir",
+      "trama": "Lilo encuentra un tren rojo brillante y no quiere prestarlo, hasta que descubre que jugar juntos con Mimí y Toto es el doble de divertido. Enseña: COMPARTIR.",
+      "formato": "cuento_valores",
+      "bloque": "Bloque 1 · Emociones y Palabras Mágicas",
+      "personalizado": false,
+      "estado": "validado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años",
+      "ultima_nota": "100% apto para niños · 16 escenas",
+      "actualizado": "2026-11-02T21:17:27"
+    },
+    "2": {
+      "num": 2,
+      "titulo": "Las Palabras Mágicas de Pipa",
+      "trama": "Pipa quiere alcanzar las manzanas altas del árbol y aprende el poder mágico de decir «Por favor» y «Muchas gracias». Enseña: CORTESÍA.",
+      "formato": "habitos_rutinas",
+      "bloque": "Bloque 1 · Emociones y Palabras Mágicas",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "3": {
+      "num": 3,
+      "titulo": "¡Uno, Dos, Tres, Saltemos Otra Vez!",
+      "trama": "La pandilla cruza las piedras de colores del arroyo contando del 1 al 5 con ayuda de los niños en casa. Enseña: NÚMEROS 1 AL 5.",
+      "formato": "aprende_jugando",
+      "bloque": "Bloque 1 · Emociones y Palabras Mágicas",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "4": {
+      "num": 4,
+      "titulo": "La Canción de Lavarse las Manitas",
+      "trama": "Después de plantar flores con barro, Toto toca su ukelele y todos cantan el baile de las burbujas limpias antes de merendar. Enseña: HIGIENE.",
+      "formato": "aventura_musical",
+      "bloque": "Bloque 1 · Emociones y Palabras Mágicas",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "5": {
+      "num": 5,
+      "titulo": "Cuando Lilo Siente Rabia",
+      "trama": "La torre de bloques de Lilo se cae y el Abuelo Bubú le enseña el truco del «Globo Mágico»: respirar profundo contando hasta tres. Enseña: CALMAR LA FRUSTRACIÓN.",
+      "formato": "cuento_valores",
+      "bloque": "Bloque 1 · Emociones y Palabras Mágicas",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "6": {
+      "num": 6,
+      "titulo": "El Arcoíris Escondido de Mimí",
+      "trama": "Mimí pierde sus pinturas y busca en el valle objetos Rojos, Amarillos, Azules y Verdes junto a los niños. Enseña: LOS COLORES.",
+      "formato": "aprende_jugando",
+      "bloque": "Bloque 2 · Colores, Hábitos y Descubrimientos",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "7": {
+      "num": 7,
+      "titulo": "¡A Cepillar los Dientes, Tic-Tac!",
+      "trama": "Noche de pijamada en el árbol: la pandilla aprende a cepillarse arriba, abajo y en circulitos con ritmo musical. Enseña: CEPILLADO DENTAL.",
+      "formato": "habitos_rutinas",
+      "bloque": "Bloque 2 · Colores, Hábitos y Descubrimientos",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "8": {
+      "num": 8,
+      "titulo": "¿Quién Hace Ese Sonido en la Granja?",
+      "trama": "Visitan el prado vecino y adivinan por su sonido a la vaquita, el pollito, la oveja y el perrito. Enseña: ANIMALES Y ONOMATOPEYAS.",
+      "formato": "aprende_jugando",
+      "bloque": "Bloque 2 · Colores, Hábitos y Descubrimientos",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "9": {
+      "num": 9,
+      "titulo": "La Pequeña Luz que No Daba Miedo",
+      "trama": "Pipa teme una sombra en su ventana y juntos descubren con una linterna que solo era una mariposa dormida. Enseña: SUPERAR EL MIEDO A LA OSCURIDAD.",
+      "formato": "cuento_valores",
+      "bloque": "Bloque 2 · Colores, Hábitos y Descubrimientos",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "10": {
+      "num": 10,
+      "titulo": "El Baile de Guardar los Juguetes",
+      "trama": "La sala está llena de bloques y pelotas; con una canción alegre convierten ordenar en una carrera en equipo. Enseña: ORDENAR JUGUETES.",
+      "formato": "aventura_musical",
+      "bloque": "Bloque 2 · Colores, Hábitos y Descubrimientos",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "11": {
+      "num": 11,
+      "titulo": "Las Frutas de Colores de Toto",
+      "trama": "Toto prepara una merienda arcoíris probando plátano, fresa, manzana y naranja para tener mucha energía. Enseña: ALIMENTACIÓN SALUDABLE.",
+      "formato": "habitos_rutinas",
+      "bloque": "Bloque 3 · Amistad, Naturaleza y Primeras Palabras",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "12": {
+      "num": 12,
+      "titulo": "Decir la Verdad Nos Hace Valientes",
+      "trama": "Lilo rompe sin querer una maceta de flores y descubre que decir la verdad y repararla juntos trae tranquilidad y abrazos. Enseña: SINCERIDAD.",
+      "formato": "cuento_valores",
+      "bloque": "Bloque 3 · Amistad, Naturaleza y Primeras Palabras",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "13": {
+      "num": 13,
+      "titulo": "Formas Mágicas: Círculo, Cuadrado y Estrella",
+      "trama": "Construyen una casita de pájaros encajando figuras geométricas brillantes con ayuda de los niños. Enseña: FORMAS GEOMÉTRICAS.",
+      "formato": "aprende_jugando",
+      "bloque": "Bloque 3 · Amistad, Naturaleza y Primeras Palabras",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "14": {
+      "num": 14,
+      "titulo": "¡Hello, Amigos! Colores en Inglés",
+      "trama": "Una ardillita viajera visita el valle y aprenden jugando a decir Red, Blue, Yellow y Green. Enseña: INGLÉS TEMPRANO.",
+      "formato": "aprende_jugando",
+      "bloque": "Bloque 3 · Amistad, Naturaleza y Primeras Palabras",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "15": {
+      "num": 15,
+      "titulo": "Todos Somos Especiales",
+      "trama": "Pipa cree que sus patitas son raras para correr, pero salva el barco de papel nadando como campeona en el arroyo. Enseña: AUTOESTIMA Y DIVERSIDAD.",
+      "formato": "cuento_valores",
+      "bloque": "Bloque 3 · Amistad, Naturaleza y Primeras Palabras",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "16": {
+      "num": 16,
+      "titulo": "La Semillita de la Paciencia",
+      "trama": "Mimí riega una semilla y quiere que florezca ya; aprende a esperar cuidándola día tras día con cariño. Enseña: PACIENCIA.",
+      "formato": "cuento_valores",
+      "bloque": "Bloque 4 · Grandes Aventuras en Equipo",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "17": {
+      "num": 17,
+      "titulo": "La Orquesta Feliz del Bosque",
+      "trama": "Cada amigo toca un instrumento distinto (ukelele, tambor, xilófono, flauta) y descubren cómo suena la armonía en equipo. Enseña: MÚSICA Y COOPERACIÓN.",
+      "formato": "aventura_musical",
+      "bloque": "Bloque 4 · Grandes Aventuras en Equipo",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "18": {
+      "num": 18,
+      "titulo": "Contando Estrellas del 1 al 10",
+      "trama": "Desde el telescopio del Abuelo Bubú cuentan diez estrellitas saltarinas antes de ir a dormir. Enseña: NÚMEROS 1 AL 10.",
+      "formato": "aprende_jugando",
+      "bloque": "Bloque 4 · Grandes Aventuras en Equipo",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "19": {
+      "num": 19,
+      "titulo": "Pedir Perdón Cura el Corazón",
+      "trama": "Toto y Lilo discuten por quién guía el carrito, pero aprenden a escucharse, pedir perdón y darse un abrazo. Enseña: EMPATÍA Y PERDÓN.",
+      "formato": "cuento_valores",
+      "bloque": "Bloque 4 · Grandes Aventuras en Equipo",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    },
+    "20": {
+      "num": 20,
+      "titulo": "Dulces Sueños, Valle Arcoíris",
+      "trama": "Canción suave de cuna y rutina de buenas noches agradeciendo las cosas bonitas del día. Enseña: RUTINA DE SUEÑO Y GRATITUD.",
+      "formato": "aventura_musical",
+      "bloque": "Bloque 4 · Grandes Aventuras en Equipo",
+      "personalizado": false,
+      "estado": "planificado",
+      "estilo_visual": "3d_pixar",
+      "edad_objetivo": "2 a 6 años"
+    }
+  }
+}

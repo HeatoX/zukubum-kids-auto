@@ -1,0 +1,107 @@
+[
+  {
+    "titulo": "3, 2, 1… ¡Despega el Cohete de Colores de Lilo!",
+    "pilar": "numeros_contar",
+    "categoria": "🔢 Contar Jugando",
+    "slug": "2026-11-03_short_kids_3-2-1-despega-el-cohete-de-colores-de-",
+    "duracion": 41.8,
+    "fecha": "2026-11-03T10:58:56"
+  },
+  {
+    "titulo": "¡Toca la Pantalla y Cuenta con Lilo!",
+    "pilar": "numeros_contar",
+    "categoria": "🌟 Contar Jugando",
+    "slug": "2026-11-03_short_didactico_toca_y_despega",
+    "duracion": 18.7,
+    "fecha": "2026-11-03T12:05:41"
+  },
+  {
+    "titulo": "¡Toca la Pantalla y Cuenta con Lilo!",
+    "pilar": "numeros_contar",
+    "categoria": "🌈 Short Educativo",
+    "slug": "2026-11-03_short_didactico_toca_y_despega",
+    "duracion": 19.2,
+    "fecha": "2026-11-03T14:57:06"
+  },
+  {
+    "titulo": "¿Quién Salta Así con Orejas Largas y Suaves?",
+    "pilar": "juegos_movimiento",
+    "categoria": "🌈 Reto Infantil",
+    "formato": "juego_movimiento",
+    "slug": "2026-11-03_short_kids_quien-salta-asi-con-orejas-largas-y-su",
+    "duracion": 36.0,
+    "fecha": "2026-11-03T20:20:10"
+  },
+  {
+    "titulo": "Adivina qué animal de orejas largas soy",
+    "pilar": "animales_sonidos",
+    "categoria": "🌈 Adivinanza Infantil",
+    "formato": "adivinanza",
+    "slug": "test_adivinanza_perfecta",
+    "duracion": 32.8,
+    "fecha": "2026-11-03T20:40:08"
+  },
+  {
+    "titulo": "¿Qué animal de orejas largas soy?",
+    "pilar": "animales_sonidos",
+    "categoria": "🌈 Adivinanza Infantil",
+    "formato": "adivinanza",
+    "slug": "test_adivinanza_voz_alta",
+    "duracion": 39.8,
+    "fecha": "2026-11-03T20:58:28"
+  },
+  {
+    "titulo": "¡Contemos 5 Ranitas Saltarinas en el Charco!",
+    "pilar": "numeros_contar",
+    "categoria": "🔢 Contar Jugando",
+    "formato": "reto_numeros",
+    "slug": "2026-11-11_short_kids_contemos-5-ranitas-saltarinas-en-el-ch",
+    "duracion": 49.9,
+    "fecha": "2026-11-11T21:32:48"
+  },
+  {
+    "titulo": "Círculo, Cuadrado y Triángulo: ¡La Casita de Bloques!",
+    "pilar": "colores_formas",
+    "categoria": "🎨 Colores y Frutas",
+    "formato": "adivinanza",
+    "slug": "2026-11-11_short_kids_circulo-cuadrado-y-triangulo-la-casita",
+    "duracion": 49.5,
+    "fecha": "2026-11-11T21:43:46"
+  },
+  {
+    "titulo": "¿Quién Hace CUAC CUAC Detrás del Arbusto Florido?",
+    "pilar": "animales_sonidos",
+    "categoria": "🐾 Animales y Sonidos",
+    "formato": "adivinanza",
+    "slug": "2026-11-11_short_kids_quien-hace-cuac-cuac-detras-del-arbust",
+    "duracion": 51.3,
+    "fecha": "2026-11-11T21:55:50"
+  },
+  {
+    "titulo": "Cuando Comparto mi Juguete, ¡Jugamos el Doble de Feliz!",
+    "pilar": "valores_corazon",
+    "categoria": "💛 Valores y Amistad",
+    "formato": "mini_cuento",
+    "slug": "2026-11-11_short_kids_cuando-comparto-mi-juguete-jugamos-el-",
+    "duracion": 39.5,
+    "fecha": "2026-11-11T22:06:45"
+  },
+  {
+    "titulo": "El Abrazo de Tortuga para Volver a Sentir Calma",
+    "pilar": "calma_emociones",
+    "categoria": "🎈 Calma y Emociones",
+    "formato": "emociones",
+    "slug": "2026-11-11_short_kids_el-abrazo-de-tortuga-para-volver-a-sen",
+    "duracion": 40.8,
+    "fecha": "2026-11-11T22:24:16"
+  },
+  {
+    "titulo": "Cabeza, Hombros, Pancita y Pies con Lilo y Mimí",
+    "pilar": "mini_canciones",
+    "categoria": "🎵 Mini-Canción y Rima",
+    "formato": "mini_cancion",
+    "slug": "2026-11-11_short_kids_cabeza-hombros-pancita-y-pies-con-lilo",
+    "duracion": 40.5,
+    "fecha": "2026-11-11T22:34:42"
+  }
+]
