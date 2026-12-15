@@ -351,7 +351,7 @@ VARIACIONES_ARREGLO_KIDS = [
 
 CHISPAS_MUSICALES_KIDS = [
 
-    ("fiesta_plim_plim", "¡Un, Dos, Tres, Fiesta con Plim y Lilo!", "Lilo el zorrito con sombrero de colores y silbato mágico arma una fiesta súper rápida de palmas, saltos y vueltas diciendo ¡eh, eh, yupi!"),
+    ("fiesta_plim_plim", "¡Un, Dos, Tres, Fiesta con Plim y Zuku!", "Zuku el Dinobebé con sombrero de colores y silbato mágico arma una fiesta súper rápida de palmas, saltos y vueltas diciendo ¡eh, eh, yupi!"),
 
     ("fiesta_plim_plim", "Chu-Chu-Uá del Trencito Bailarín", "Toda la pandilla forma un trencito veloz con pasos locos de manos arriba, pulgares afuera, dar una vueltita y saltar diciendo ¡chu-chu-uá!"),
 
@@ -359,31 +359,31 @@ CHISPAS_MUSICALES_KIDS = [
 
     ("baile_energia", "El Baile del Sapito Saltarín", "Un sapito verde con botas rojas en la laguna soleada que enseña a saltar, dar una vueltita, aplaudir y quedarse congelado como estatua"),
 
-    ("ronda_luli", "Cepilla, Cepilla con Mimí", "Mimí la conejita se hace una barba cómica de espuma brillante y enseña a cepillarse los dientes arriba y abajo diciendo ¡chiqui, chiqui!"),
+    ("ronda_luli", "Cepilla, Cepilla con Bumba", "Bumba la Elefantita se hace una barba cómica de espuma brillante y enseña a cepillarse los dientes arriba y abajo diciendo ¡chiqui, chiqui!"),
 
-    ("granja_zenon", "La Orquesta Loca de la Granja", "Los animalitos del Valle Arcoíris arman una fiesta donde la vaca toca el ukelele, el pollito la marimba y el pato el tambor"),
+    ("granja_zenon", "La Orquesta Loca de la Granja", "Los animalitos del Isla Melodía arman una fiesta donde la vaca toca el ukelele, el pollito la marimba y el pato el tambor"),
 
-    ("vitamina_kids", "El Trencito Chu-Chú de Compartir", "Lilo el zorrito invita a todos sus amigos a formar una fila de trencito diciendo ¡chu-chuuu! para compartir los juguetes con alegría"),
+    ("vitamina_kids", "El Trencito Chu-Chú de Compartir", "Zuku el Dinobebé invita a todos sus amigos a formar una fila de trencito diciendo ¡chu-chuuu! para compartir los juguetes con alegría"),
 
     ("fiesta_plim_plim", "Uno, Dos y Tres, ¡Brinca Otra Vez!", "Contar del uno al diez saltando rapidito sobre charquitos arcoíris con botas amarillas y congelándose en el diez"),
 
-    ("vitamina_kids", "Las Llaves Mágicas: Por Favor y Gracias", "El abuelo Bubú enseña dos palabras mágicas que hacen ¡tilín, tilín! y abren cofres de estrellas, abrazos y sonrisas"),
+    ("vitamina_kids", "Las Llaves Mágicas: Por Favor y Gracias", "El abuelo Tortu enseña dos palabras mágicas que hacen ¡tilín, tilín! y abren cofres de estrellas, abrazos y sonrisas"),
 
     ("baile_energia", "El Desfile Loco de las Vocales", "Las cinco vocales A, E, I, O, U salen de la mochila para bailar una coreografía cómica con brazos de avión y trompa de elefante"),
 
     ("rock_escolar", "El Ska-Rock del Dino Bailarín", "Un dinosaurio T-Rex bebé con gafas de estrella que toca la trompetita y el ukelele a toda velocidad haciendo saltar a toda la selva diciendo ¡roar, roar!"),
 
-    ("vitamina_kids", "La Fiesta Ñam-Ñam de las Frutas", "Pipa con gorro de chef prepara un baile de frutas arcoíris con manzana roja, plátano amarillo y fresa dulce que dan superpoder para saltar"),
+    ("vitamina_kids", "La Fiesta Ñam-Ñam de las Frutas", "Lula con gorro de chef prepara un baile de frutas arcoíris con manzana roja, plátano amarillo y fresa dulce que dan superpoder para saltar"),
 
     ("fiesta_plim_plim", "¡Turbo Equipo a Guardar y Ordenar!", "Convertir la hora de recoger los juguetes en una carrera musical súper rápida y alegre donde los bloques saltan a su caja azul"),
 
-    ("vitamina_kids", "Huelo una Florcita y Soplo la Velita", "Toto el osito enseña su juego alegre para sentirse genial oliendo una florcita mágica y soplando burbujas doradas"),
+    ("vitamina_kids", "Huelo una Florcita y Soplo la Velita", "Kiki el Monito enseña su juego alegre para sentirse genial oliendo una florcita mágica y soplando burbujas doradas"),
 
-    ("granja_zenon", "El Chapuzón Cuac-Cuac de Pipa", "Pipa la patita con flotador y gafas de sol salta al arroyito, sacude las plumitas diciendo ¡cuac, cuac! y explota burbujas de colores"),
+    ("granja_zenon", "El Chapuzón Cuac-Cuac de Lula", "Lula la Koala con flotador y gafas de sol salta al arroyito, sacude las plumitas diciendo ¡cuac, cuac! y explota burbujas de colores"),
 
     ("rock_escolar", "El Fiesta-Plash de las Manitas", "Lavarse las manos haciendo guantes gigantes de espuma y aplaudiendo burbujas saltarinas al ritmo rápido del tambor"),
 
-    ("ronda_luli", "Pinta, Pinta el Mundo de Colores", "Mimí abre su mochila de crayones mágicos para pintar bailando un sol amarillo, un mar azul y un sapito verde"),
+    ("ronda_luli", "Pinta, Pinta el Mundo de Colores", "Bumba abre su mochila de crayones mágicos para pintar bailando un sol amarillo, un mar azul y un sapito verde"),
 
     ("baile_energia", "¡Baila, Gira y Estatua de Verdad!", "El juego musical definitivo de caminar como cangrejito, saltar como conejito y quedarse quietos en una pose graciosa"),
 
@@ -569,7 +569,7 @@ Dos palmadas fuertes y a sonreír
 
         "id": "song_002",
 
-        "title": "Cepilla, Cepilla con Mimí",
+        "title": "Cepilla, Cepilla con Bumba",
 
         "theme": "Rutina divertida para cepillarse los dientes arriba y abajo con espuma brillante y sonreír frente al espejo",
 
@@ -585,7 +585,7 @@ Dos palmadas fuertes y a sonreír
 
         "lyrics": """[Verse 1]
 
-Mimí la conejita frente al espejo está
+Bumba la Elefantita frente al espejo está
 
 Con su cepillo azul que pronto brillará
 
@@ -603,7 +603,7 @@ Que los dientecitos quieren su chapuzón
 
 [Chorus]
 
-¡Chiqui, chiqui, cepilla hoy con Mimí!
+¡Chiqui, chiqui, cepilla hoy con Bumba!
 
 De arriba hacia abajo brillando por aquí
 
@@ -625,7 +625,7 @@ Con mucha espuma tus dientes van a brillar
 
 [Chorus]
 
-¡Chiqui, chiqui, cepilla hoy con Mimí!
+¡Chiqui, chiqui, cepilla hoy con Bumba!
 
 De arriba hacia abajo brillando por aquí
 
@@ -645,7 +645,7 @@ Con dientes limpitos la risa es más bella
 
 [Chorus]
 
-¡Chiqui, chiqui, cepilla hoy con Mimí!
+¡Chiqui, chiqui, cepilla hoy con Bumba!
 
 De arriba hacia abajo brillando por aquí
 
@@ -667,7 +667,7 @@ Con mucha espuma tus dientes van a brillar
 
 [Chorus]
 
-¡Chiqui, chiqui, cepilla hoy con Mimí!
+¡Chiqui, chiqui, cepilla hoy con Bumba!
 
 De arriba hacia abajo brillando por aquí
 
@@ -811,9 +811,9 @@ Dos palmadas fuertes y a sonreír
 
 Por la pradera verde brilla el sol temprano
 
-Lilo trae un trencito saludando con la mano
+Zuku trae un trencito saludando con la mano
 
-Mimí pone vagones de rojo y de color
+Bumba pone vagones de rojo y de color
 
 
 
@@ -1033,7 +1033,7 @@ Siete, ocho y nueve vamos a sonreír
 
         "lyrics": """[Verse 1]
 
-El abuelo Bubú sale muy temprano
+El abuelo Tortu sale muy temprano
 
 Con dos llaves de oro saludando con la mano
 
@@ -1371,7 +1371,7 @@ Dos palmadas fuertes y a sonreír
 
 En la mesa grande brilla el sol temprano
 
-Pipa con su gorro saluda con la mano
+Lula con su gorro saluda con la mano
 
 Roja es la manzana y amarillo el melón
 
@@ -1485,7 +1485,7 @@ Terminó la tarde de tanto jugar
 
 Bloques y pelotas vamos a juntar
 
-Lilo trae el cesto de color azul
+Zuku trae el cesto de color azul
 
 
 
@@ -1577,7 +1577,7 @@ Dos palmadas fuertes y a sonreír
 
         "id": "song_011",
 
-        "title": "Respiro Como el Osito Toto",
+        "title": "Respiro Como el Osito Kiki",
 
         "theme": "Canción de educación emocional para calmar el enojo oliendo una florcita y soplando una velita",
 
@@ -1595,7 +1595,7 @@ Dos palmadas fuertes y a sonreír
 
 Cuando los bloquecitos se vuelven a caer
 
-Toto pone suave las manos en su ser
+Kiki pone suave las manos en su ser
 
 Me enseña un secreto dulce como miel
 
@@ -1689,7 +1689,7 @@ Dos palmadas suaves y a sonreír
 
         "id": "song_012",
 
-        "title": "El Patito Pipa Va al Agua",
+        "title": "El Patito Lula Va al Agua",
 
         "theme": "Canción alegre de laguna y chapoteo con burbujas, baile de plumitas y chapoteo en el agua",
 
@@ -1819,7 +1819,7 @@ Dos palmadas fuertes y a sonreír
 
 Después de jugar con tierra en el jardín
 
-Lilo abre el agüita cantando por aquí
+Zuku abre el agüita cantando por aquí
 
 Con jabón de coco hace un guante de algodón
 
@@ -2157,7 +2157,7 @@ En el cielo tibio sale una canción
 
 Baja despacito la nube de algodón
 
-Lilo se acomoda sobre su cojín
+Zuku se acomoda sobre su cojín
 
 
 
@@ -2173,7 +2173,7 @@ Que la luna dulce empieza a brillar
 
 ¡Duerme, pequeñito, estrellita de algodón!
 
-Que el abuelo Bubú te canta con amor
+Que el abuelo Tortu te canta con amor
 
 Dos suspiros suaves y a sonreír
 
@@ -2183,9 +2183,9 @@ Dos suspiros suaves y a sonreír
 
 [Verse 2]
 
-Mimí abraza tierna su osito marrón
+Bumba abraza tierna su osito marrón
 
-Toto sueña alegre con una canción
+Kiki sueña alegre con una canción
 
 Todo el bosque quieto se pone a soñar
 
@@ -2195,7 +2195,7 @@ Todo el bosque quieto se pone a soñar
 
 ¡Duerme, pequeñito, estrellita de algodón!
 
-Que el abuelo Bubú te canta con amor
+Que el abuelo Tortu te canta con amor
 
 Dos suspiros suaves y a sonreír
 
@@ -2215,7 +2215,7 @@ Entre dulces sueños la noche es más bella
 
 ¡Duerme, pequeñito, estrellita de algodón!
 
-Que el abuelo Bubú te canta con amor
+Que el abuelo Tortu te canta con amor
 
 Dos suspiros suaves y a sonreír
 
@@ -2225,9 +2225,9 @@ Dos suspiros suaves y a sonreír
 
 [Verse 3]
 
-Mimí abraza tierna su osito marrón
+Bumba abraza tierna su osito marrón
 
-Toto sueña alegre con una canción
+Kiki sueña alegre con una canción
 
 Todo el bosque quieto se pone a soñar
 
@@ -2237,7 +2237,7 @@ Todo el bosque quieto se pone a soñar
 
 ¡Duerme, pequeñito, estrellita de algodón!
 
-Que el abuelo Bubú te canta con amor
+Que el abuelo Tortu te canta con amor
 
 Dos suspiros suaves y a sonreír
 
@@ -3248,14 +3248,14 @@ def estructurar_letra_2_minutos_actos(lyrics_text: str, title: str = "") -> tupl
             v3 = cand_v3
         else:
             v3 = [
-                "Mimí, Toto y Pipa ya vienen a cantar",
-                "Con Lilo y sus amigos la fiesta va a brillar",
+                "Bumba, Kiki y Lula ya vienen a cantar",
+                "Con Zuku y sus amigos la fiesta va a brillar",
                 "¡Todos en la ronda felices al compás!",
             ]
     else:
         v3 = [
-            "Mimí, Toto y Pipa ya vienen a cantar",
-            "Con Lilo y sus amigos la fiesta va a brillar",
+            "Bumba, Kiki y Lula ya vienen a cantar",
+            "Con Zuku y sus amigos la fiesta va a brillar",
             "¡Todos en la ronda felices al compás!",
         ]
 
@@ -3355,9 +3355,9 @@ REGLA #1 — CORO TEMÁTICO DE ALTO IMPACTO (CERO CLICHÉS):
 REGLA #2 — PROGRESIÓN NARRATIVA EN 3 VERSOS DISTINTOS (PROHIBIDO REPETIR VERSOS):
 - [Verse 1] (3 líneas, 7-9 sílabas, con rima): presenta al protagonista, su detalle visual divertido y su primera acción.
 - [Pre-Chorus] (2 líneas): pregunta interactiva directa al niño + respuesta gritada en coro («¿Cómo hace…? ¡…!» / «¿Están listos para empezar? ¡Sííí!»).
-- [Verse 2] (3 líneas, 7-9 sílabas, con rima): suma una acción nueva o un amigo (Lilo el zorrito) + un giro cómico 100% propio del tema. PROHIBIDO usar 'estatua' si el tema no es de estatuas.
+- [Verse 2] (3 líneas, 7-9 sílabas, con rima): suma una acción nueva o un amigo (Zuku el Dinobebé) + un giro cómico 100% propio del tema. PROHIBIDO usar 'estatua' si el tema no es de estatuas.
 - [Bridge] (2 líneas): juego de contraste dinámico (ej. «¡Muy despacito, sin hacer ruido… / ¡Y ahora muy fuerte, todos unidos!» o pregunta-respuesta con el sonido del protagonista). PROHIBIDO repetir siempre «¡Más rápido, más rápido!».
-- [Verse 3] (3 líneas, 7-9 sílabas, 100% DISTINTO de Verse 1 y Verse 2): gran clímax festivo donde se suman Mimí la conejita, Toto el osito y Pipa la patita junto al protagonista celebrando el aprendizaje o baile final.
+- [Verse 3] (3 líneas, 7-9 sílabas, 100% DISTINTO de Verse 1 y Verse 2): gran clímax festivo donde se suman Bumba la Elefantita, Kiki el Monito y Lula la Koala junto al protagonista celebrando el aprendizaje o baile final.
 
 REGLA #3 — DICCIONARIO 100% PREESCOLAR Y CANTABLE:
 - Palabras cortas, alegres, visuales y fáciles de pronunciar por niños de 2 a 6 años.
@@ -3496,7 +3496,7 @@ def _llamar_gemini_compositor(prompt_txt, temperature=0.88):
 
 
 
-def _componer_semilla_tematica_inteligente(title: str, idea: str, personaje_nombre: str = "Lilo") -> str:
+def _componer_semilla_tematica_inteligente(title: str, idea: str, personaje_nombre: str = "Zuku") -> str:
 
     """
 
@@ -3572,7 +3572,7 @@ def _componer_semilla_tematica_inteligente(title: str, idea: str, personaje_nomb
 
     # Protagonista personalizado a partir del título o idea
 
-    protag = personaje_nombre.split()[0] if personaje_nombre else "Lilo"
+    protag = personaje_nombre.split()[0] if personaje_nombre else "Zuku"
 
     ono = "¡Yupi, yupi"
 
@@ -3876,7 +3876,7 @@ def componer_cancion_ia(
 
     pers_map = D.personajes()
 
-    p_obj = pers_map.get(personaje_lider) or pers_map.get("lilo") or {"nombre": "Lilo el Zorrito"}
+    p_obj = pers_map.get(personaje_lider) or pers_map.get("lilo") or {"nombre": "Zuku el Dinobebé"}
 
 
 
@@ -3992,7 +3992,7 @@ def componer_cancion_ia(
 
 
 
-    best_title = re.sub(r"\.+$", "", best_title or "La Fiesta del Valle Arcoíris").strip()
+    best_title = re.sub(r"\.+$", "", best_title or "La Fiesta del Isla Melodía").strip()
 
     saved_entry = None
 
@@ -4072,7 +4072,7 @@ def mejorar_letra_ia(
 
     pers_map = D.personajes()
 
-    p_obj = pers_map.get(personaje_lider) or pers_map.get("lilo") or {"nombre": "Lilo el Zorrito"}
+    p_obj = pers_map.get(personaje_lider) or pers_map.get("lilo") or {"nombre": "Zuku el Dinobebé"}
 
 
 

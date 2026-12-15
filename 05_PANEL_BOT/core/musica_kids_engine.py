@@ -1840,7 +1840,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     clean_title = re.sub(r"[\\{}]", "", MK._limpiar_ascii_latino(title)).upper()
     intro_dur = min(3.8, max(2.5, total_dur * 0.07))
     ev.append(f"Dialogue: 1,0:00:00.20,{_fmt_ass_time(intro_dur)},KidsTitleCard,,0,0,0,,{{\\fad(250,280)}}* {clean_title} *")
-    ev.append(f"Dialogue: 1,0:00:00.35,{_fmt_ass_time(intro_dur)},KidsTitleSub,,0,0,0,,{{\\fad(250,280)}}Lilo y la Pandilla Arcoiris")
+    ev.append(f"Dialogue: 1,0:00:00.35,{_fmt_ass_time(intro_dur)},KidsTitleSub,,0,0,0,,{{\\fad(250,280)}}Zuku y la Pandilla Arcoiris")
 
     max_ass_t = max(0.5, total_dur - 0.12)
     meta_prefixes = (
@@ -1993,7 +1993,7 @@ SUJETOS_VISUALES_KIDS_EN = [
     (("estrellita", "dormir", "buenas noches", "algodon", "cuna"),
      "a glowing fluffy golden-white cotton star character with cute smiling eyes floating gently from a dreamy pastel twilight sky"),
     (("vocales", "mochila", "a, e, i"),
-     "five adorable 3D Pixar style living alphabet letter characters (glossy red 3D letter 'A' with big smiling eyes and tiny white gloves, bright yellow letter 'E', sky-blue letter 'I', round green letter 'O', smiling purple letter 'U') with rosy cheeks and little shoes, dancing with Lilo the cute baby fox in sky-blue bandana in a sunny colorful kindergarten classroom, cinematic 3D lighting, Disney preschool feature animation quality, no egg characters, no distorted faces"),
+     "five adorable 3D Pixar style living alphabet letter characters (glossy red 3D letter 'A' with big smiling eyes and tiny white gloves, bright yellow letter 'E', sky-blue letter 'I', round green letter 'O', smiling purple letter 'U') with rosy cheeks and little shoes, dancing with Zuku the cute baby fox in sky-blue bandana in a sunny colorful kindergarten classroom, cinematic 3D lighting, Disney preschool feature animation quality, no egg characters, no distorted faces"),
     (("fruta", "banana", "fresa", "manzana", "uva"),
      "colorful cheerful 3D Pixar rainbow fruits (bright yellow banana, shiny red strawberry, purple grapes, crisp green apple) on a sunny picnic table"),
     (("contar", "uno, dos", "numeros", "charquito"),
@@ -2151,9 +2151,9 @@ CRITICAL RULES FOR LYRIC-TO-VISUAL COHERENCE:
 1. NARRATIVE LYRIC ACCURACY: Each scene MUST directly depict the exact characters, animals, objects, and actions mentioned in that specific verse of the lyrics.
    - When lyrics mention a specific animal (e.g. sapito/frog, patito/duck, conejito/bunny, vaca/cow, dinosaurio/dino), THAT SCENE MUST PROMINENTLY FEATURE THAT ANIMAL performing the action (hopping, quacking, bouncing, eating, dancing).
    - When lyrics mention a game mechanic or action ('estatua/congelados' -> frozen comical statue poses with magical frost; 'dos palmadas/clap' -> clapping paws/hands; 'mueve la colita' -> cute wagging tails; 'vueltita' -> spinning around), the visual MUST show that exact action!
-   - The main band characters (Lilo and friends) can participate, dance alongside, or interact with these guest animals and thematic elements!
+   - The main band characters (Zuku and friends) can participate, dance alongside, or interact with these guest animals and thematic elements!
 2. Write the FULL visual description of the active character/subject inside each scene prompt and cover_prompt (FLUX generates each image independently and has no memory across prompts!).
-3. MAXIMUM 1 OR 2 CHARACTERS FOR COVER PROMPT: The `cover_prompt_en` MUST feature strictly ONE or at most TWO characters (e.g. the main protagonist like the monkey with sunglasses playing trumpet, next to Lilo smiling). NEVER include 3 or more characters in the cover prompt to prevent visual artifacts and conjoined anatomy.
+3. MAXIMUM 1 OR 2 CHARACTERS FOR COVER PROMPT: The `cover_prompt_en` MUST feature strictly ONE or at most TWO characters (e.g. the main protagonist like the monkey with sunglasses playing trumpet, next to Zuku smiling). NEVER include 3 or more characters in the cover prompt to prevent visual artifacts and conjoined anatomy.
 4. High-Retention Shot Variety & 5-Second Hook:
    - Scene 1 MUST be a 5-Second Hook (Extreme Close-Up): The character directly faces camera with big sparkling expressive eyes, waving warmly with a huge welcoming smile directly to the preschool child viewer.
    - Alternate camera scales throughout: Wide establishing shot -> dynamic medium dance shot -> close-up action (clapping paws, spinning wheels) -> dynamic theme action (playful spin, climbing motion, or rhythmic gesture fitting the song's theme) -> speed acceleration burst with rainbow sparkles -> grand celebration with balloons and confetti -> warm goodbye wave breaking 4th wall. Note: Do NOT use frozen statue poses unless the song lyrics explicitly ask for statues.
@@ -2655,7 +2655,7 @@ def _asegurar_branding_kids(img_base_path: Path = None):
             ig_txt,
             "🌈 LILO Y LA PANDILLA ARCOÍRIS — TEXTOS PARA INSTAGRAM / TIKTOK / COMUNIDAD YOUTUBE\n\n"
             "✨ ¡Nuevo estreno musical en nuestro canal de YouTube! 🎶🦊🐰🐻🐤🦉\n"
-            "Canta, salta y aprende en familia con Lilo, Mimí, Toto, Pipa y el Abuelo Bubú.\n"
+            "Canta, salta y aprende en familia con Zuku, Bumba, Kiki, Lula y el Profe Tortu.\n"
             "#LiloYLaPandillaArcoiris #CancionesInfantiles #MusicaParaNiños #YoutubeKids #CuentosInfantiles\n",
         )
     return logo_p, banner_p
@@ -3791,14 +3791,14 @@ def _escribir_textos_y_metadata_16(
     )
 
     # 2. 6_COPIAR_Y_PEGAR_TITULO_Y_DESCRIPCION.txt (SEO Alto Volumen: "Canciones Infantiles" tiene 15x más búsquedas que singular)
-    yt_main_title = f"{track_title} 🎵 Canciones Infantiles para Niños | Lilo y la Pandilla"
+    yt_main_title = f"{track_title} 🎵 Canciones Infantiles para Niños | Zuku y la Pandilla"
     if len(yt_main_title) > 95:
-        yt_main_title = f"{track_title} 🎵 Canciones Infantiles | Lilo y la Pandilla"
+        yt_main_title = f"{track_title} 🎵 Canciones Infantiles | Zuku y la Pandilla"
     copiar_txt = f"""TÍTULO: {yt_main_title}
 
 DESCRIPCIÓN:
-🎵 {track_title} — Canciones infantiles en español para cantar, bailar y aprender jugando (2 a 6 años) con Lilo y la Pandilla Arcoíris. 🌈🎶
-Ideal para niños pequeños y preescolares: ritmo alegre de 140 BPM, animación 3D luminosa y letra karaoke fácil de seguir junto a Lilo el Zorrito, Mimí la Conejita, Toto el Osito y Pipa la Patita.
+🎵 {track_title} — Canciones infantiles en español para cantar, bailar y aprender jugando (2 a 6 años) con Zuku y la Pandilla Arcoíris. 🌈🎶
+Ideal para niños pequeños y preescolares: ritmo alegre de 140 BPM, animación 3D luminosa y letra karaoke fácil de seguir junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala.
 
 Enseñanza y temática: {track_theme}.
 Estilo musical: {est_cfg['nombre']} ({bpm} BPM · {key_name}).
@@ -3844,10 +3844,10 @@ ARCHIVO DE VIDEO: video_youtube_16_9.mp4
 MINIATURA 16:9:   3_MINIATURA_YOUTUBE_ALTO_CTR.jpg
 
 TÍTULO:
-{track_title} 🎵 Canciones Infantiles para Cantar y Bailar | Lilo y la Pandilla Arcoíris
+{track_title} 🎵 Canciones Infantiles para Cantar y Bailar | Zuku y la Pandilla Arcoíris
 
 DESCRIPCIÓN:
-Videoclip oficial 3D de «{track_title}» de Lilo y la Pandilla Arcoíris.
+Videoclip oficial 3D de «{track_title}» de Zuku y la Pandilla Arcoíris.
 Temática educativa: {track_theme}.
 Estilo: {est_cfg['nombre']} ({bpm} BPM · {key_name}).
 
@@ -3874,7 +3874,7 @@ ARCHIVO SHORT:       video_shorts_9_16.mp4
 MINIATURA SHORTS (9:16): 3_MINIATURA_SHORTS_ALTO_CTR.jpg (o MINIATURA_SHORTS_9_16.jpg)
 
 COPY / CAPTION:
-«{track_title}» — ¡A cantar, aplaudir y saltar al ritmo con Lilo y Mimí! 🎶🌈✨
+«{track_title}» — ¡A cantar, aplaudir y saltar al ritmo con Zuku y Bumba! 🎶🌈✨
 
 HASHTAGS:
 #LiloYLaPandillaArcoiris #{tag_clean} #CancionesInfantiles #MusicaParaNiños #Shorts #YoutubeKids
@@ -3901,7 +3901,7 @@ HASHTAGS:
         "lyrics": clean_lyrics,
         "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "release_info": {
-            "artist": "Lilo y la Pandilla Arcoíris",
+            "artist": "Zuku y la Pandilla Arcoíris",
             "track_title": track_title,
             "track_number": rel_num,
             "theme": track_theme,
@@ -3913,13 +3913,13 @@ HASHTAGS:
             "ai_disclosure": {
                 "is_ai_generated": True,
                 "composition_tools": motor_audio,
-                "vocals": "Lilo & Pandilla Arcoíris Female Studio Voice",
+                "vocals": "Zuku & Pandilla Arcoíris Female Studio Voice",
                 "commercial_rights": "100% Owned by Creator",
             },
             "duration_seconds": round(total_dur, 3),
         },
         "youtube_metadata": {
-            "title": f"{track_title} 🎵 Canciones Infantiles para Cantar y Bailar | Lilo y la Pandilla Arcoíris",
+            "title": f"{track_title} 🎵 Canciones Infantiles para Cantar y Bailar | Zuku y la Pandilla Arcoíris",
             "description": copiar_txt,
             "tags": chosen_tags_list,
             "made_for_kids": True,

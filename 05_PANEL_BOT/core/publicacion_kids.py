@@ -391,12 +391,12 @@ def empaquetar_kit_youtube_kids(n, pack_dir, mp4_origen, regenerar_shorts=False)
     shorts = generar_shorts_kids(n, d_sho, regenerar=regenerar_shorts)
     dur_total = _duracion(mp4_origen)
 
-    titulo_yt = f"{tit} | Cuento Infantil Educativo en Español para Niños ({edad}) · Lilo y su Pandilla"[:100]
+    titulo_yt = f"{tit} | Cuento Infantil Educativo en Español para Niños ({edad}) · Zuku y su Pandilla"[:100]
     titulo_alt = f"Aprende Jugando: {tit} | Dibujos Animados Educativos para Niños y Preescolar"[:100]
 
     descripcion = f"""🌈 «{tit}» — Cuento infantil educativo y dibujos animados en español para niños de {edad}.
 📚 ¿QUÉ APRENDEN LOS NIÑOS EN ESTE EPISODIO?: {valor}.
-Junto a Lilo el Zorrito, Mimí la Conejita, Toto el Osito, Pipa la Patita y el sabio Abuelo Bubú, los más pequeños aprenden valores positivos, hábitos saludables, vocabulario, colores y números en un entorno 100% tranquilo, luminoso y seguro para el desarrollo infantil.
+Junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito, Lula la Koala y el sabio Profe Tortu, los más pequeños aprenden valores positivos, hábitos saludables, vocabulario, colores y números en un entorno 100% tranquilo, luminoso y seguro para el desarrollo infantil.
 
 👨‍👩‍👧 INFORMACIÓN PEDAGÓGICA PARA PADRES Y EDUCADORES (Principios de Alta Calidad YouTube Kids):
 • Edad recomendada: Preescolar e Infantil ({edad}).
@@ -405,12 +405,12 @@ Junto a Lilo el Zorrito, Mimí la Conejita, Toto el Osito, Pipa la Patita y el s
 • Duración del episodio: {int(dur_total // 60)}:{int(dur_total % 60):02d}
 
 ⏱️ MOMENTOS DEL EPISODIO:
-00:00 Bienvenida al Valle Arcoíris
-00:20 El descubrimiento de Lilo
-00:55 Aprendemos juntos con el Abuelo Bubú
+00:00 Bienvenida al Isla Melodía
+00:20 El descubrimiento de Zuku
+00:55 Aprendemos juntos con el Profe Tortu
 01:25 ¡Jugamos y celebramos en equipo!
 
-🎬 Producción original infantil «Lilo y la Pandilla Arcoíris» (Episodio #{n:02d}), creada con guion pedagógico original, voces actuadas en español, música infantil original y animación asistida por IA.
+🎬 Producción original infantil «Zuku y la Pandilla Arcoíris» (Episodio #{n:02d}), creada con guion pedagógico original, voces actuadas en español, música infantil original y animación asistida por IA.
 
 #CuentosInfantiles #VideosParaNiños #DibujosAnimados #EducacionInfantil #Preescolar"""
 

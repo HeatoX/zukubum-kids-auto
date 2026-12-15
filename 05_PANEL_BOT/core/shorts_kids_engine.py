@@ -171,7 +171,7 @@ FORMATOS_SHORTS = {
     "mini_cuento": {
         "nombre": "MINI-CUENTO ANIMADO (historia con inicio, problema, solución y moraleja)",
         "reglas": "Cuento corto con 2 o 3 personajes de la pandilla dialogando, un problema real (se perdió algo, una pelea, un miedo) y un giro tierno. Puede tener narradora.",
-        "estructura": " - Corte 1: situación intrigante (\"¡Oh no! ¡El globo de Pipa se escapó!\")\n - Corte 2-3: el problema crece, los personajes reaccionan\n - Corte 4: ¡idea brillante! (mecanica \"toca_pantalla\": el niño ayuda a activar la solución)\n - Corte 5-6: la solución con acción y emoción\n - Corte 7: moraleja corta + \"celebracion\" (valor_grande con la palabra clave, ej. \"¡AMISTAD!\")",
+        "estructura": " - Corte 1: situación intrigante (\"¡Oh no! ¡El globo de Lula se escapó!\")\n - Corte 2-3: el problema crece, los personajes reaccionan\n - Corte 4: ¡idea brillante! (mecanica \"toca_pantalla\": el niño ayuda a activar la solución)\n - Corte 5-6: la solución con acción y emoción\n - Corte 7: moraleja corta + \"celebracion\" (valor_grande con la palabra clave, ej. \"¡AMISTAD!\")",
     },
     "reto_numeros": {
         "nombre": "RETO MATEMÁTICO RÁPIDO",
@@ -200,8 +200,8 @@ FORMATOS_SHORTS = {
     },
     "juego_movimiento": {
         "nombre": "JUEGO DE MOVIMIENTO (Simón dice / Estatua / Imita al animal)",
-        "reglas": "Juego 100% físico donde el niño se levanta y se mueve. OBLIGATORIO abrir con: \"¡Lilo dice: levántate y muévete conmigo!\". NUNCA meter preguntas de adivinanzas ni opciones múltiples de texto. Es solo acción física corporal.",
-        "estructura": " - Corte 1: \"¡Lilo dice: levántate y muévete conmigo!\"\n - Corte 2: \"¡Lilo dice: salta como canguro!\"\n - Corte 3: \"¡Lilo dice: vuela como águila!\"\n - Corte 4: \"¡Lilo dice: pisa como elefante!\"\n - Corte 5: \"¡Lilo dice: nada como pez!\"\n - Corte 6: \"¡Lilo dice... ESTATUA! ¡Nadie se mueva!\" (\"celebracion\" con \"¡ESTATUA!\")\n - Corte 7: \"choca_cinco\"",
+        "reglas": "Juego 100% físico donde el niño se levanta y se mueve. OBLIGATORIO abrir con: \"¡Zuku dice: levántate y muévete conmigo!\". NUNCA meter preguntas de adivinanzas ni opciones múltiples de texto. Es solo acción física corporal.",
+        "estructura": " - Corte 1: \"¡Zuku dice: levántate y muévete conmigo!\"\n - Corte 2: \"¡Zuku dice: salta como canguro!\"\n - Corte 3: \"¡Zuku dice: vuela como águila!\"\n - Corte 4: \"¡Zuku dice: pisa como elefante!\"\n - Corte 5: \"¡Zuku dice: nada como pez!\"\n - Corte 6: \"¡Zuku dice... ESTATUA! ¡Nadie se mueva!\" (\"celebracion\" con \"¡ESTATUA!\")\n - Corte 7: \"choca_cinco\"",
     },
     "emociones": {
         "nombre": "HISTORIA DE EMOCIONES",
@@ -377,7 +377,7 @@ Responde ÚNICAMENTE con JSON válido con este esquema:
         txt = re.sub(r"([!?]\s+)([a-záéíóúñ])", lambda m: m.group(1) + m.group(2).upper(), txt)
         sh["texto"] = txt
 
-        # 1. Si es Quiz con opciones, Lilo DEBE decirlas en voz alta para niños 3-8 que aún no leen
+        # 1. Si es Quiz con opciones, Zuku DEBE decirlas en voz alta para niños 3-8 que aún no leen
         if sh.get("mecanica_ui") == "quiz_opciones" and sh.get("opciones") and len(sh["opciones"]) >= 2:
             ops = [
                 re.sub(r"^(?:[A-Ca-c1-3][\)\.\-:]\s*)", "", re.sub(r"[^\w\s+=-]", "", str(o)).strip())
@@ -1086,7 +1086,7 @@ def _render_overlay_quiz(fi, n_frames, fps, pregunta="", opciones=None, correcta
     except Exception:
         correcta = 0
 
-    # Sincronización exacta con el habla de Lilo:
+    # Sincronización exacta con el habla de Zuku:
     timing = dict(timing or {})
     t_cd_start = float(timing.get("t_cd_start", max(0.5, dur - 4.6)))
     t_tres     = float(timing.get("t_tres", max(t_cd_start + 1.2, dur - 3.4)))
@@ -1106,7 +1106,7 @@ def _render_overlay_quiz(fi, n_frames, fps, pregunta="", opciones=None, correcta
         bb = d.textbbox((0, 0), ln, font=f_q)
         d.text(((W - (bb[2] - bb[0])) // 2, y + k * 70), ln, font=f_q, fill=(70, 20, 120, 255))
 
-    # Aro de cuenta regresiva: APARECE ÚNICAMENTE cuando Lilo dice "Tienes 3 segundos para responder"
+    # Aro de cuenta regresiva: APARECE ÚNICAMENTE cuando Zuku dice "Tienes 3 segundos para responder"
     if t >= t_cd_start:
         cxr, cyr, rr = W - 150, y + alto_caja + 110, 78
         scale_c = min(1.0, (t - t_cd_start) / 0.22)
@@ -1737,14 +1737,14 @@ def exportar_kit_youtube_short_kids(output_dir, short_data, dur_final):
     tit = short_data.get("titulo", "Aventura Infantil")
     opts = short_data.get("titulos_youtube") or []
     t_a = (opts[0] if len(opts) > 0 else f"{tit} | Aprende Jugando para Niños #Shorts")[:100]
-    t_b = (opts[1] if len(opts) > 1 else f"¡Juega con Lilo! {tit} · Video Educativo Infantil #Shorts")[:100]
+    t_b = (opts[1] if len(opts) > 1 else f"¡Juega con Zuku! {tit} · Video Educativo Infantil #Shorts")[:100]
     t_c = (opts[2] if len(opts) > 2 else f"{tit} · Cuentos y Valores para Preescolar #Shorts")[:100]
     valor = short_data.get("valor_principal") or "Estimulación temprana, valores positivos y aprendizaje activo en familia."
 
     desc = (
         f"🌈 {tit} — Short educativo e interactivo en español para niños y niñas de 3 a 8 años.\n"
         f"📚 Enseñanza para ver en familia: {valor}\n\n"
-        f"🦊 En Lilo y la Pandilla Arcoíris creamos cuentos cortos, canciones, colores, números y hábitos positivos "
+        f"🦊 En Zuku y la Pandilla Arcoíris creamos cuentos cortos, canciones, colores, números y hábitos positivos "
         f"100% seguros, luminosos y diseñados bajo los principios de calidad de YouTube Kids.\n\n"
         f"#Shorts #YouTubeKids #VideosParaNiños #EducacionInfantil #Preescolar #AprendeJugando #CuentosInfantiles"
     )
