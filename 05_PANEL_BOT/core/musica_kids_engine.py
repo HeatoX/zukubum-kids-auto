@@ -422,12 +422,12 @@ def _tags_femeninos_heartmula(estilo_musical: str, reforzar_soprano: bool = Fals
         else "toddler action dance nursery rhyme,cancion infantil tradicional alegre para ninos preescolar,energetic preschool dance-along,132 bpm,female vocals,cheerful energetic young female kindergarten teacher singer,enthusiastic children choir,immediate vocal singing on beat 1,zero long intro,zero adult pop,zero synth,spanish"
     )
     por_estilo = {
-        "fiesta_plim_plim": "preschool dance action nursery rhyme,party dance,bouncy kick drum,handclaps,brass trumpet fanfare,wooden marimba,xylophone,acoustic ukulele,bouncy bass,slide whistle,immediate singing from beat 1",
-        "ronda_luli": "toddler action nursery rhyme,joyful,bouncy beat,drums,handclaps,wooden xylophone,glockenspiel,accordion,acoustic ukulele,tambourine,immediate singing from beat 1",
-        "granja_zenon": "fast festive farm animal nursery rhyme,accordion,brass fanfare,xylophone,bouncy bass,acoustic guitar,ukulele,cowbell,tambourine,handclaps,immediate singing from beat 1",
-        "vitamina_kids": "upbeat sunny preschool nursery rhyme,drums,marimba,glockenspiel,acoustic ukulele,bouncy bass,bongo,tambourine,handclaps,immediate singing from beat 1",
-        "baile_energia": "ultra energetic fast toddler action dance song,134 bpm,drums,loud kids handclaps,brass stabs,wooden xylophone,acoustic ukulele,slide whistle,immediate singing from beat 1",
-        "rock_escolar": "fast joyful circus nursery rhyme,134 bpm,drums,brass fanfare,xylophone,acoustic ukulele,walking bass,tambourine,handclaps,immediate singing from beat 1",
+        "fiesta_plim_plim": "preschool dance action nursery rhyme,party dance,warm acoustic ukulele,wooden marimba,soft acoustic guitar,bouncy bass,handclaps,clean joyful bright female studio vocals,smooth musical intro",
+        "ronda_luli": "toddler action nursery rhyme,joyful,bouncy beat,drums,handclaps,wooden xylophone,glockenspiel,accordion,acoustic ukulele,tambourine,clean joyful bright female studio vocals",
+        "granja_zenon": "fast festive farm animal nursery rhyme,warm accordion,wooden xylophone,bouncy bass,acoustic guitar,ukulele,tambourine,handclaps,clean bright female studio vocals",
+        "vitamina_kids": "upbeat sunny preschool nursery rhyme,drums,marimba,glockenspiel,acoustic ukulele,bouncy bass,bongo,tambourine,handclaps,clean bright female studio vocals",
+        "baile_energia": "ultra energetic fast toddler action dance song,132 bpm,clean drums,handclaps,wooden xylophone,acoustic ukulele,bouncy bass,clean joyful bright female studio vocals",
+        "rock_escolar": "fast joyful kids pop nursery rhyme,132 bpm,clean drums,marimba,acoustic ukulele,bouncy bass,handclaps,clean joyful bright female studio vocals",
     }
     extra = por_estilo.get(estilo_musical, por_estilo["fiesta_plim_plim"])
     dry_vocal = "intimate dry lead vocal,zero echo,zero reverb,crisp close-mic female vocals,no delay,immediate singing from beat 1"
@@ -3558,7 +3558,7 @@ def _renderizar_videoclip_y_short(
         f"showwaves=s=420x46:mode=cline:draw=full:rate=24:colors={wave_hex}@0.88[swave];"
         f"[0:v][swave]overlay=48:H-76:format=rgb:shortest=1,format=yuv420p[vw];"
         f"[vw]ass=subs16.ass,fade=t=in:st=0:d=0.30:color=0xfff9eb,fade=t=out:st={fade_out_st:.2f}:d={fade_out_dur:.2f}:color=black,setsar=1[vfinal];"
-        f"[aud_main]afade=t=out:st={fade_out_st:.2f}:d={fade_out_dur:.2f}:curve=qsin[afinal]"
+        f"[aud_main]afade=t=in:st=0:d=0.60:curve=qsin,afade=t=out:st={fade_out_st:.2f}:d={fade_out_dur:.2f}:curve=qsin[afinal]"
     )
     MK._run([
         "ffmpeg", "-y", "-loglevel", "error",
