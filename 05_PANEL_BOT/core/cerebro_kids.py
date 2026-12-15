@@ -221,11 +221,15 @@ def _llm_gratis(prompt):
 
 
 def llm(prompt):
+    import os
     from . import elevenlabs_pool as EL
     cfg = D.config()
-    modelo_cfg = (cfg.get("gemini_model") or "gemini-2.5-flash").strip()
-    modelos = list(dict.fromkeys([modelo_cfg, *GEMINI_MODELS_CHAIN]))
-    keys = EL.obtener_gemini_keys()
+    modelo_cfg = (cfg.get("gemini_model") or "gemini-flash-latest").strip()
+    modelos = list(dict.fromkeys(["gemini-flash-latest", modelo_cfg, *GEMINI_MODELS_CHAIN]))
+    keys = list(EL.obtener_gemini_keys() or [])
+    env_k = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    if env_k and env_k not in keys:
+        keys.insert(0, env_k)
     for mod in modelos:
         for gkey in keys:
             try:

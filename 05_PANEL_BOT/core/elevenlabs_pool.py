@@ -152,14 +152,22 @@ def estado_pool():
 
 
 def obtener_gemini_keys():
+    import os
     with _LOCK:
         data = cargar_pool()
         keys = list(data.get("gemini_keys", []))
+        for env_name in ("GEMINI_API_KEY", "GEMINI_BACKUP_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2"):
+            ek = (os.environ.get(env_name) or "").strip()
+            if ek and ek not in keys:
+                keys.insert(0, ek)
         if not keys:
             return []
         idx = int(data.get("gemini_index", 0)) % len(keys)
         data["gemini_index"] = (idx + 1) % len(keys)
-        D.wjson(EL_POOL_FILE, data)
+        try:
+            D.wjson(EL_POOL_FILE, data)
+        except Exception:
+            pass
         return [keys[(idx + i) % len(keys)] for i in range(len(keys))]
 
 
