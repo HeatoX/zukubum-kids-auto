@@ -1,6 +1,7 @@
 {
   "used_titles": [
-    "ZukuBum te felicita por tu Cumpleaños"
+    "ZukuBum te felicita por tu Cumpleaños",
+    "El Twist de los Colores del Arcoíris"
   ],
   "history": [
     {
@@ -8,6 +9,63 @@
       "mode": "short",
       "titulo": "ZukuBum te felicita por tu Cumpleaños",
       "youtube": "https://youtu.be/tWHa-HGBNA8"
+    },
+    {
+      "date": "2026-12-16T15:42:49",
+      "mode": "short",
+      "titulo": "El Twist de los Colores del Arcoíris",
+      "youtube": "https://youtu.be/raAb_63mIsk"
     }
-  ]
+  ],
+  "analytics_insights": {
+    "updated_at": "2026-12-16T15:30:54",
+    "total_analyzed": 3,
+    "total_views": 4,
+    "pillar_weights": {
+      "cumpleanos": 2.27,
+      "baile_cuerpo": 1.24,
+      "rutinas_habitos": 0.78,
+      "alimentacion_colores": 0.78,
+      "educativo_dias": 0.78,
+      "animales_sonidos": 0.78,
+      "numeros_contar": 0.78,
+      "rutina_noche": 0.78,
+      "colores_baile": 0.78
+    },
+    "top_videos": [
+      {
+        "id": "tWHa-HGBNA8",
+        "title": "ZukuBum te felicita por tu Cumpleaños",
+        "pillar": "cumpleanos",
+        "views": 2,
+        "likes": 0,
+        "views_per_day": 2.35,
+        "kids_score": 2.89,
+        "duration_s": 32
+      },
+      {
+        "id": "gHQnrst7nG4",
+        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "baile_cuerpo",
+        "views": 1,
+        "likes": 0,
+        "views_per_day": 1.23,
+        "kids_score": 1.58,
+        "duration_s": 132
+      },
+      {
+        "id": "Po83xNKgoCc",
+        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "baile_cuerpo",
+        "views": 1,
+        "likes": 0,
+        "views_per_day": 1.22,
+        "kids_score": 1.57,
+        "duration_s": 51
+      }
+    ],
+    "compilation_candidates": [
+      "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV"
+    ]
+  }
 }
