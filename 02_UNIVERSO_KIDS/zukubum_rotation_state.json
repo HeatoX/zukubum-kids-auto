@@ -2,7 +2,8 @@
   "used_titles": [
     "ZukuBum te felicita por tu Cumpleaños",
     "El Twist de los Colores del Arcoíris",
-    "La Canción de las Frutas de Colores"
+    "La Canción de las Frutas de Colores",
+    "A Dormir con las Estrellitas del Valle"
   ],
   "history": [
     {
@@ -22,6 +23,12 @@
       "mode": "short",
       "titulo": "La Canción de las Frutas de Colores",
       "youtube": "https://youtu.be/j822MkxA1xw"
+    },
+    {
+      "date": "2026-12-18T15:43:00",
+      "mode": "short",
+      "titulo": "A Dormir con las Estrellitas del Valle",
+      "youtube": "https://youtu.be/AXZ1MmilHME"
     }
   ],
   "analytics_insights": {
