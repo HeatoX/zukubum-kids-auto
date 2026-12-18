@@ -132,10 +132,69 @@ def _upload_to_youtube_kids(
     vid_id = resp.get("id")
     if vid_id and thumbnail_path and thumbnail_path.is_file():
         try:
-            yt.thumbnails().set(videoId=vid_id, media_body=MediaFileUpload(str(thumbnail_path))).execute()
+            yt.thumbnails().set(videoId=vid_id, media_body=MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg")).execute()
+            logger.info("🖼️ Miniatura Kids subida correctamente: %s", thumbnail_path.name)
         except Exception as exc:
-            logger.debug("Miniatura omitida: %s", exc)
+            logger.warning("⚠️ Error subiendo miniatura Kids: %s", exc)
     return vid_id
+
+
+def _ensure_kids_thumbnail(video_path: Path, existing_thumb: Optional[Path], title: str) -> Optional[Path]:
+    """Garantiza una miniatura vibrante 1280x720 (JPG < 2MB) para YouTube Kids."""
+    if existing_thumb and existing_thumb.is_file() and existing_thumb.stat().st_size > 10000:
+        return existing_thumb
+    for pat in ("*miniatura*.jpg", "*miniatura*.png", "*portada*.jpg", "*thumb*.jpg"):
+        found = list(video_path.parent.glob(pat))
+        if found:
+            return found[0]
+    # Extraer frame brillante del video + título colorido estilo Pixar Kids
+    try:
+        import subprocess
+        from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+        thumb_out = video_path.parent / "MINIATURA_KIDS_YT.jpg"
+        raw_frame = video_path.parent / "_thumb_frame.jpg"
+        subprocess.run(
+            ["ffmpeg", "-y", "-ss", "4", "-i", str(video_path), "-vframes", "1", "-q:v", "2", str(raw_frame)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20,
+        )
+        if not raw_frame.is_file():
+            return None
+        img = Image.open(raw_frame).convert("RGB")
+        # Ajustar a 1280x720 con fondo difuminado si es vertical 9:16
+        tw, th = 1280, 720
+        if img.height > img.width:
+            from PIL import ImageFilter
+            bg = img.resize((tw, th), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(18))
+            fg_h = th
+            fg_w = int(img.width * (th / img.height))
+            fg = img.resize((fg_w, fg_h), Image.Resampling.LANCZOS)
+            bg.paste(fg, ((tw - fg_w) // 2, 0))
+            img = bg
+        else:
+            img = img.resize((tw, th), Image.Resampling.LANCZOS)
+        img = ImageEnhance.Color(img).enhance(1.22)
+        img = ImageEnhance.Contrast(img).enhance(1.10)
+        draw = ImageDraw.Draw(img)
+        font = None
+        for fp in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"):
+            if Path(fp).is_file():
+                font = ImageFont.truetype(fp, 66)
+                break
+        font = font or ImageFont.load_default()
+        short_title = title.split("|")[0].strip()[:34].upper()
+        bbox = draw.textbbox((0, 0), short_title, font=font)
+        tx = max(30, (tw - (bbox[2] - bbox[0])) // 2)
+        ty = th - 115
+        for dx in (-4, 0, 4):
+            for dy in (-4, 0, 4):
+                draw.text((tx + dx, ty + dy), short_title, font=font, fill=(20, 20, 40))
+        draw.text((tx, ty), short_title, font=font, fill=(255, 230, 50))
+        img.save(thumb_out, format="JPEG", quality=92)
+        raw_frame.unlink(missing_ok=True)
+        return thumb_out if thumb_out.is_file() else None
+    except Exception as exc:
+        logger.warning("No se pudo autogenerar miniatura Kids: %s", exc)
+        return None
 
 
 def _notify_telegram(video_path: Path, title: str, yt_url: str) -> None:
@@ -144,7 +203,7 @@ def _notify_telegram(video_path: Path, title: str, yt_url: str) -> None:
     if not token or not chat_id:
         return
     import requests
-    caption = f"🦊🎵 *ZUKUBUM KIDS — LISTO*\n\n📌 {title}\n" + (f"🚀 YouTube: {yt_url}\n" if yt_url else "")
+    caption = f"🦕🎵 *ZUKUBUM KIDS — LISTO*\n\n📌 {title}\n" + (f"🚀 YouTube: {yt_url}\n" if yt_url else "")
     api = f"https://api.telegram.org/bot{token}"
     try:
         if video_path.is_file() and (video_path.stat().st_size / (1024 * 1024)) <= 49.0:
@@ -259,10 +318,12 @@ def main() -> None:
     if not out_video or not out_video.is_file():
         raise RuntimeError("No se generó ningún archivo MP4 de salida.")
 
+    out_thumb = _ensure_kids_thumbnail(out_video, out_thumb, title_yt)
+
     desc = (
-        f"¡Bienvenidos a {BRAND_CONFIG['channel_name']}! 🦊🎵 {BRAND_CONFIG['tagline']}\n\n"
+        f"¡Bienvenidos a {BRAND_CONFIG['channel_name']}! 🦕🎵 {BRAND_CONFIG['tagline']}\n\n"
         f"Hoy cantamos y aprendemos con: {pick['titulo']}.\n"
-        f"¡{pick['accion'].capitalize()} junto a Zuko el zorrito y toda su pandilla!\n\n"
+        f"¡{pick['accion'].capitalize()} junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala en Isla Melodía!\n\n"
         "🌟 Contenido 100% seguro y educativo para niños (Made for Kids).\n"
         "#ZukuBumKids #CancionesInfantiles #VideosParaNiños #AprenderJugando"
     )

@@ -18,7 +18,7 @@ permissions:
 jobs:
   produce-and-publish-kids:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -64,4 +64,4 @@ jobs:
           git config user.name "ZukuBumKids Bot"
           git config user.email "bot@zukubumkids.local"
           git add 02_UNIVERSO_KIDS/zukubum_rotation_state.json || true
-          git diff --staged --quiet || (git commit -m "chore: update zukubum rotation state" && git push)
+          git diff --staged --quiet || (git commit -m "chore: update zukubum rotation state" && git pull --rebase origin main && git push)
