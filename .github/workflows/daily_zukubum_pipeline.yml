@@ -64,4 +64,4 @@ jobs:
           git config user.name "ZukuBumKids Bot"
           git config user.email "bot@zukubumkids.local"
           git add 02_UNIVERSO_KIDS/zukubum_rotation_state.json || true
-          git diff --staged --quiet || (git commit -m "chore: update zukubum rotation state" && git pull --rebase origin main && git push)
+          git diff --staged --quiet || (git commit -m "chore: update zukubum rotation state" && git pull --rebase --autostash origin main && git push)
