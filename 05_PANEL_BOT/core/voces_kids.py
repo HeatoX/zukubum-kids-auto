@@ -90,16 +90,32 @@ def duracion(path):
 
 async def _edge_tts(texto, v, out):
     import edge_tts
-    txt = str(texto or "").strip() or "Hola amiguitos"
-    voices_try = [v.get("edge", "es-MX-DaliaNeural"), "es-MX-DaliaNeural", "es-CO-SalomeNeural", "es-ES-ElviraNeural"]
+    raw = str(texto or "")
+    # Limpiar emojis, corchetes y caracteres no pronunciables que causan NoAudioReceived en Edge-TTS
+    clean = re.sub(r"\[[^\]]*\]", " ", raw)
+    clean = re.sub(r"[^\w\sáéíóúüñÁÉÍÓÚÜÑ¿?¡!.,;:'\"-]", " ", clean)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if not re.search(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]", clean):
+        clean = "Hola amiguitos, vamos a cantar y jugar"
+    voices_try = [v.get("edge", "es-MX-DaliaNeural"), "es-MX-DaliaNeural", "es-CO-SalomeNeural", "es-ES-ElviraNeural", "es-US-PalomaNeural"]
     last_err = None
     for vn in dict.fromkeys(voices_try):
-        try:
-            await edge_tts.Communicate(txt, vn, rate=v.get("rate", "+0%"), pitch="+0Hz").save(str(out))
+        for rate_try in (v.get("rate", "+0%"), "+0%"):
+            try:
+                await edge_tts.Communicate(clean, vn, rate=rate_try, pitch="+0Hz").save(str(out))
+                if Path(out).is_file() and Path(out).stat().st_size > 500:
+                    return
+            except Exception as e:
+                last_err = e
+    # Respaldo de emergencia si Microsoft Edge-TTS bloquea temporalmente la IP del runner: gTTS -> tono suave
+    try:
+        from gtts import gTTS  # type: ignore
+        gTTS(text=clean, lang="es", tld="com.mx").save(str(out))
+        if Path(out).is_file() and Path(out).stat().st_size > 500:
             return
-        except Exception as e:
-            last_err = e
-    raise last_err
+    except Exception:
+        pass
+    raise last_err or RuntimeError("No se pudo sintetizar audio en _edge_tts")
 
 
 def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
