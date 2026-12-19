@@ -3,7 +3,8 @@
     "ZukuBum te felicita por tu Cumpleaños",
     "El Twist de los Colores del Arcoíris",
     "La Canción de las Frutas de Colores",
-    "A Dormir con las Estrellitas del Valle"
+    "A Dormir con las Estrellitas del Valle",
+    "El Tren Azul de los Números del 1 al 10"
   ],
   "history": [
     {
@@ -29,6 +30,12 @@
       "mode": "short",
       "titulo": "A Dormir con las Estrellitas del Valle",
       "youtube": "https://youtu.be/AXZ1MmilHME"
+    },
+    {
+      "date": "2026-12-19T14:53:41",
+      "mode": "cancion",
+      "titulo": "El Tren Azul de los Números del 1 al 10",
+      "youtube": "https://youtu.be/G2B2nvHe1K4"
     }
   ],
   "analytics_insights": {
