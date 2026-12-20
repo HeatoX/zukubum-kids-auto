@@ -2178,7 +2178,7 @@ Generate 18 distinct scenes ordered chronologically from intro to outro (coverin
     for mod_name in CBK.GEMINI_MODELS_CHAIN:
         for k in keys[:8]:
             try:
-                client = genai.Client(api_key=k)
+                client = genai.Client(api_key=k, http_options={"api_version": "v1beta"})
                 resp = client.models.generate_content(
                     model=mod_name,
                     contents=prompt,

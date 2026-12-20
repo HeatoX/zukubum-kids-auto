@@ -56,7 +56,7 @@ def _llamar_gemini_agente(system_prompt: str, user_prompt: str, temp: float = 0.
     for model_name in MODELS_PRIORITY:
         for k in keys[:5]:  # Probar hasta 5 llaves por modelo para máxima velocidad
             try:
-                client = genai.Client(api_key=k)
+                client = genai.Client(api_key=k, http_options={"api_version": "v1beta"})
                 full_prompt = f"{system_prompt}\n\n[INSTRUCCIÓN DEL ENJAMBRE]:\n{user_prompt}"
                 resp = client.models.generate_content(
                     model=model_name,
