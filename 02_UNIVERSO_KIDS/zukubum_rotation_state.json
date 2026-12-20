@@ -5,7 +5,8 @@
     "La Canción de las Frutas de Colores",
     "A Dormir con las Estrellitas del Valle",
     "El Tren Azul de los Números del 1 al 10",
-    "Vamos a la Escuela Cantando"
+    "Vamos a la Escuela Cantando",
+    "El Baile del Cuerpo: Manos Arriba y a Saltar"
   ],
   "history": [
     {
@@ -43,6 +44,12 @@
       "mode": "short",
       "titulo": "Vamos a la Escuela Cantando",
       "youtube": "https://youtu.be/sa9CXV8ahK4"
+    },
+    {
+      "date": "2026-12-20T15:48:23",
+      "mode": "short",
+      "titulo": "El Baile del Cuerpo: Manos Arriba y a Saltar",
+      "youtube": "https://youtu.be/7nshraVVd_0"
     }
   ],
   "analytics_insights": {
