@@ -682,7 +682,7 @@ def generar_subtitulos_karaoke_kids(voice_mp3, turnos, out_ass, out_srt):
     if cur:
         chunks.append(cur)
 
-    font_ass = "Arial Black" if Path(r"C:\Windows\Fonts\ariblk.ttf").exists() else "Trebuchet MS"
+    font_ass = "Arial Black" if Path(r"C:\Windows\Fonts\ariblk.ttf").exists() else "DejaVu Sans"
     ass_hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
