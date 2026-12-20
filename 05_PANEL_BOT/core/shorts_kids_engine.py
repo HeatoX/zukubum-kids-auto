@@ -331,7 +331,21 @@ Responde ÚNICAMENTE con JSON válido con este esquema:
     }}
   ]
 }}"""
-    data = json.loads(D.extraer_json(cerebro_kids.llm(prompt)))
+    _gb_block = ""
+    try:
+        _gb_p = Path(__file__).resolve().parents[2] / "02_UNIVERSO_KIDS" / "growth_brain.json"
+        if _gb_p.is_file():
+            _gb = json.loads(_gb_p.read_text(encoding="utf-8")).get("ai_recommendations") or {}
+            if _gb:
+                _gb_block = (
+                    "\nAPRENDIZAJE DIARIO DE AUDIENCIA REAL (APLICAR EN TÍTULOS Y GANCHOS COPPA):\n"
+                    f"- Fórmulas de título ganadoras: {_gb.get('winning_title_formulas', [])}\n"
+                    f"- Temas a potenciar: {_gb.get('topics_to_double_down', [])}\n"
+                    f"- Evitar: {_gb.get('angles_to_avoid', [])}\n"
+                )
+    except Exception:
+        pass
+    data = json.loads(D.extraer_json(cerebro_kids.llm(prompt + _gb_block)))
     shots = data.get("shots") or []
     if len(shots) < 5:
         raise RuntimeError("El guion didáctico del Short infantil devolvió muy pocos cortes.")
