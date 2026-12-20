@@ -50,11 +50,34 @@ def _save_state(state: Dict[str, Any]) -> None:
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _is_kids_duplicate(candidate: str, existing: List[str]) -> bool:
+    import re as _re
+    import unicodedata as _ud
+    stop = {"para", "ninos", "kids", "zukubum", "cancion", "baile", "aprender", "jugando", "con", "los", "las", "del", "una"}
+    def _toks(s: str) -> set[str]:
+        norm = _ud.normalize("NFKD", (s or "").lower()).encode("ascii", "ignore").decode("ascii")
+        return {w for w in _re.findall(r"[a-z0-9]{4,}", norm) if w not in stop}
+    c_low = (candidate or "").lower().strip()
+    c_t = _toks(candidate)
+    for ex in existing:
+        e_low = (ex or "").lower().strip()
+        if not e_low:
+            continue
+        if c_low == e_low or c_low in e_low or e_low in c_low:
+            return True
+        e_t = _toks(ex)
+        if c_t and e_t:
+            shared = c_t & e_t
+            if len(shared) >= 2 and (len(shared) / min(len(c_t), len(e_t))) >= 0.50:
+                return True
+    return False
+
+
 def _pick_next_topic(state: Dict[str, Any]) -> Dict[str, Any]:
     import random
     from core.zukubum_brand import EVERGREEN_PACK
-    used = {t.lower().strip() for t in state.get("used_titles", [])}
-    unused = [item for item in EVERGREEN_PACK if item["titulo"].lower().strip() not in used]
+    existing = list(state.get("used_titles", [])) + list(state.get("published_youtube_titles", []))
+    unused = [item for item in EVERGREEN_PACK if not _is_kids_duplicate(item["titulo"], existing)]
 
     # Auto-optimización COPPA: ponderar temas inéditos según los pilares que más vistas generan
     if unused:
@@ -68,7 +91,7 @@ def _pick_next_topic(state: Dict[str, Any]) -> Dict[str, Any]:
                 return chosen
         except Exception:
             pass
-        return unused[0]
+        return random.choice(unused)
 
     # Si ya se produjo el pack evergreen, usar cancionero_kids.json
     canc_file = ROOT / "02_UNIVERSO_KIDS" / "cancionero_kids.json"
@@ -76,13 +99,34 @@ def _pick_next_topic(state: Dict[str, Any]) -> Dict[str, Any]:
         try:
             data = json.loads(canc_file.read_text(encoding="utf-8"))
             items = data if isinstance(data, list) else data.get("canciones", [])
+            unused_canc = []
             for c in items:
                 t = str(c.get("titulo") or c.get("title") or "").strip()
-                if t and t.lower() not in used:
-                    return {"titulo": t, "pilar": c.get("pilar", "baile_cuerpo"), "bpm": c.get("bpm", 126), "accion": "aplaude, salta y gira"}
+                if t and not _is_kids_duplicate(t, existing):
+                    unused_canc.append({"titulo": t, "pilar": c.get("pilar", "baile_cuerpo"), "bpm": c.get("bpm", 126), "accion": c.get("accion", "aplaude, salta y gira")})
+            if unused_canc:
+                return random.choice(unused_canc)
         except Exception:
             pass
-    return EVERGREEN_PACK[0]
+
+    # Si se agotaron ambos bancos, crear 1 tema infantil 100% nuevo con Gemini (jamás repetir el mismo tema)
+    try:
+        api_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if api_key:
+            from google import genai
+            from google.genai import types
+            cli = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
+            avoid = ", ".join(existing[-25:])
+            resp = cli.models.generate_content(
+                model="gemini-flash-latest",
+                contents=f"Inventa 1 título alegre y educativo para una canción/video infantil de ZukuBum Kids (máx 55 chars, sin comillas) sobre animales, números, estaciones, transporte, hábitos o naturaleza. NO repitas ninguno de estos: {avoid}",
+            )
+            fresh = (getattr(resp, "text", "") or "").strip().splitlines()[0].strip("\"' -•*")
+            if len(fresh) >= 10 and not _is_kids_duplicate(fresh, existing):
+                return {"titulo": fresh, "pilar": "baile_cuerpo", "bpm": 126, "accion": "aplaude, salta y gira"}
+    except Exception:
+        pass
+    return random.choice(EVERGREEN_PACK)
 
 
 def _upload_to_youtube_kids(
