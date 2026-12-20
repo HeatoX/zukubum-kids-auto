@@ -2256,19 +2256,31 @@ def _construir_storyboard_visual_cancion(title: str, theme: str, lyrics_text: st
             raw_cov = f"{hero_en}, {raw_cov}"
         cover_prompt = f"{tok_pos}, {raw_cov}, ultra appealing YouTube Kids thumbnail composition, vibrant sunny lighting, no text"
 
+        _song_settings = [
+            "wide shot on a bright rainbow playground",
+            "medium shot inside a magical colorful treehouse",
+            "low-angle dynamic shot on a sunny tropical beach with musical palm trees",
+            "close-up joyful reaction in a blooming flower meadow with butterflies",
+            "colorful animated concert stage with balloons and confetti",
+            "playful classroom with giant colorful blocks and musical instruments",
+            "whimsical fruit orchard with smiling clouds and rainbow bridge",
+            "starry twilight carnival with warm glowing lanterns and fireflies",
+            "sunny park fountain with sparkling bubbles and dancing friends",
+        ]
         for idx, sc in enumerate(gem_sb["scenes"][:18]):
             pr = str(sc.get("prompt") or "").strip()
             if required_en_word and required_en_word not in pr.lower():
                 pr = f"{hero_en}, {pr}"
             elif not pr:
-                pr = f"{hero_gem} dancing joyfully in sunny colorful garden"
+                pr = f"{hero_gem} dancing joyfully"
             m_pr = str(sc.get("motion_prompt") or "cute 3D Pixar character dancing, jumping happily and smiling").strip()
             nm = re.sub(r"[^a-z0-9_]", "", str(sc.get("name") or f"escena_{idx+1}").lower())[:28] or f"escena_{idx+1}"
             sec = str(sc.get("section") or "verse").lower()
+            env_hint = _song_settings[idx % len(_song_settings)]
             scenes_out.append({
                 "name": nm,
                 "section": sec,
-                "prompt": f"{tok_pos}, {pr}, perfectly proportioned cute 3D Pixar character, single well-defined head, clean anatomy, no duplicate faces, no conjoined heads, no text, no watermark",
+                "prompt": f"{pr}, {env_hint}, {tok_pos[:180]}, 3D Pixar animation, clean anatomy, single well-defined head, no text, no watermark",
                 "motion_prompt": m_pr,
                 "negative": neg_prompt,
             })
@@ -2297,12 +2309,17 @@ def _construir_storyboard_visual_cancion(title: str, theme: str, lyrics_text: st
             ("puente_tarde_bella", "bridge", "Con nuestro sapito la tarde es mas bella"),
             ("outro_despedida_final", "outro", "Nos vemos muy pronto hasta pronto adios"),
         ]
-        for nm, sec, v_txt in sample_verses:
+        for idx_fb, (nm, sec, v_txt) in enumerate(sample_verses):
+            _fb_envs = [
+                "sunny rainbow playground wide shot", "magical colorful treehouse", "tropical beach with palm trees",
+                "blooming meadow with giant butterflies", "vibrant concert stage with balloons", "cozy colorful toy room",
+                "sparkling bubble fountain park", "cheerful carnival with warm lights", "musical train station in bright sunshine",
+            ]
             sc_en, mov_en = _traducir_verso_a_accion_en(v_txt, hero_en, v_lead, v_lilo)
             scenes_out.append({
                 "name": nm,
                 "section": sec,
-                "prompt": f"{tok_pos}, {sc_en}, perfectly proportioned single character, clean anatomy, no duplicate heads, vibrant sunny cheerful lighting, no text, no watermark",
+                "prompt": f"{sc_en}, {_fb_envs[idx_fb % len(_fb_envs)]}, {tok_pos[:180]}, 3D Pixar animation, clean anatomy, vibrant lighting, no text, no watermark",
                 "motion_prompt": mov_en,
                 "negative": neg_prompt,
             })
@@ -2446,9 +2463,9 @@ def _generar_escenas_videoclip(
             try:
                 AVQ.generar_keyframe_consistente(
                     sc["prompt"], f_jpg, w=1280, h=720, seed=seed,
-                    ref_image_path=hero_jpg if hero_jpg.exists() else None,
+                    ref_image_path=None,
                     expected_subject=title, is_thumbnail=False,
-                    usar_kontext=usar_kontext, usar_vision_qa=usar_vision_qa, max_qa_retries=1, log_cb=log_cb,
+                    usar_kontext=False, usar_vision_qa=usar_vision_qa, max_qa_retries=1, log_cb=log_cb,
                 )
             except Exception:
                 _ilustracion_musical_respaldo(f_jpg, idx, title, 1280, 720)

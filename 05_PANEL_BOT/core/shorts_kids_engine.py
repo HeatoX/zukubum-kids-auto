@@ -347,10 +347,8 @@ Responde ÚNICAMENTE con JSON válido con este esquema:
         p_extra = str(sh.get("prompt_916") or "bright sunny cheerful playground with blooming flowers and rainbow in sky").strip()
         for pal in prohibidas:
             p_extra = re.sub(rf"\b{re.escape(pal)}\b", "sunny cheerful", p_extra, flags=re.IGNORECASE)
-        # Guardamos escena limpia sin duplicar estilo/personaje (producir_short_kids_independiente inyecta tok_pos + chars_desc una sola vez)
-        sh["prompt_916"] = (
-            f"bright sunny cheerful preschool world, colorful blooming flowers, soft golden sunbeams, {p_extra}"
-        )
+        # Guardamos la escena específica pura (sin prefijo repetitivo de flores/sol que hace todos los cortes iguales)
+        sh["prompt_916"] = p_extra
         if not sh.get("mecanica_ui"):
             if sh.get("opciones"):
                 sh["mecanica_ui"] = "quiz_opciones"
@@ -758,7 +756,7 @@ def _generar_imagen_916(prompt_en, out_jpg, seed):
     except Exception:
         pass
 
-    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_en[:620])}?width=576&height=1088&seed={seed}&nologo=true&model=flux"
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_en[:580])}?width=576&height=1088&seed={seed}&nologo=true"
     tmp_r = out_jpg.with_suffix(".raw")
     for i in range(3):
         try:
@@ -1884,25 +1882,37 @@ def producir_short_kids_independiente(
         if not habla_char:
             tok_neg = f"{tok_neg}, open mouth talking, screaming"
 
+        _cam_angles = [
+            "wide establishing shot in a colorful 3D Pixar world",
+            "expressive close-up portrait with joyful reaction",
+            "dynamic low-angle action shot jumping and celebrating",
+            "vibrant medium shot with playful props and colorful background",
+            "cheerful side-angle storytelling scene with rich depth",
+            "magical sparkling celebration shot with confetti and stars",
+        ]
+        cam_tok = _cam_angles[idx % len(_cam_angles)]
+        # IMPORTANTE: la escena específica del corte va PRIMERO para que nunca se trunque ni se repita entre videos
         pr_full = ", ".join(x for x in [
-            tok_pos,
-            "vertical 9:16 mobile portrait framing, cute centered subject",
-            chars_desc,
-            sh.get("prompt_916", "bright sunny cheerful meadow with cute smiling cartoon animals"),
+            sh.get("prompt_916", "colorful playful 3D Pixar kids adventure scene"),
+            cam_tok,
+            chars_desc[:220],
             boca_tok,
+            tok_pos[:180],
+            "vertical 9:16 framing, vibrant Pixar 3D render, no text",
         ] if x)
 
+        topic_seed = int(hashlib.md5(f"{titulo_tema}|{idx}|{time.time_ns()}".encode("utf-8", errors="ignore")).hexdigest()[:8], 16) % 900000
         if sh.get("type") == "flashcard_kids":
-            bg_ref = imgs_916[-1] if imgs_916 else _generar_imagen_916(pr_full, shots_dir / f"bg_{idx+1:02d}.jpg", seed=5000 + idx * 37)
+            bg_ref = imgs_916[-1] if imgs_916 else _generar_imagen_916(pr_full, shots_dir / f"bg_{idx+1:02d}.jpg", seed=topic_seed + 5000 + idx * 37)
             render_flashcard_educativa_916(sh, clip_f, dur_sh, bg_jpg=bg_ref, color_idx=idx)
         else:
             img_f = shots_dir / f"img_916_{idx+1:02d}.jpg"
-            _generar_imagen_916(pr_full, img_f, seed=7000 + idx * 53)
+            _generar_imagen_916(pr_full, img_f, seed=topic_seed + 7000 + idx * 53)
             # Auditoría cero duplicados
             h_img = hashlib.md5(img_f.read_bytes()[:32768]).hexdigest()
             if h_img in seen_hashes:
                 img_f.unlink(missing_ok=True)
-                _generar_imagen_916(pr_full + f", unique camera angle {idx+1}", img_f, seed=9100 + idx * 97)
+                _generar_imagen_916(pr_full + f", completely different background setting {idx+1}", img_f, seed=topic_seed + 9100 + idx * 97)
             seen_hashes.add(hashlib.md5(img_f.read_bytes()[:32768]).hexdigest())
             imgs_916.append(img_f)
             params_sh = {k: sh.get(k) for k in ("valor_grande", "subtexto", "pregunta", "opciones", "correcta")}
