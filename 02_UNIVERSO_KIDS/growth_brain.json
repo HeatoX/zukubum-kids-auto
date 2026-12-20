@@ -1,0 +1,141 @@
+{
+  "updated_at": "2026-12-20T17:05:19",
+  "channel": "ZukuBum Kids",
+  "subscribers": 0,
+  "delta_subs": 0,
+  "total_views": 11,
+  "delta_views": 0,
+  "video_count": 10,
+  "top_videos": [
+    {
+      "id": "G2B2nvHe1K4",
+      "title": "\"El Tren Azul de los Números del 1 al 10\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-19",
+      "views": 2,
+      "likes": 1,
+      "vpd": 2.0,
+      "score": 7.6
+    },
+    {
+      "id": "aVkdMk8UL_0",
+      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-18",
+      "views": 1,
+      "likes": 1,
+      "vpd": 0.5,
+      "score": 4.9
+    },
+    {
+      "id": "7nshraVVd_0",
+      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-20",
+      "views": 1,
+      "likes": 0,
+      "vpd": 1.0,
+      "score": 1.8
+    },
+    {
+      "id": "sa9CXV8ahK4",
+      "title": "\"Vamos a la Escuela Cantando\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-19",
+      "views": 1,
+      "likes": 0,
+      "vpd": 1.0,
+      "score": 1.8
+    },
+    {
+      "id": "AXZ1MmilHME",
+      "title": "\"A Dormir con las Estrellitas del Valle\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-18",
+      "views": 1,
+      "likes": 0,
+      "vpd": 0.5,
+      "score": 0.9
+    }
+  ],
+  "weak_videos": [
+    {
+      "id": "j822MkxA1xw",
+      "title": "\"La Canción de las Frutas de Colores\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-17",
+      "views": 0,
+      "likes": 0,
+      "vpd": 0.0,
+      "score": 0.0
+    },
+    {
+      "id": "Po83xNKgoCc",
+      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-15",
+      "views": 1,
+      "likes": 0,
+      "vpd": 0.2,
+      "score": 0.4
+    },
+    {
+      "id": "raAb_63mIsk",
+      "title": "\"El Twist de los Colores del Arcoíris\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-16",
+      "views": 1,
+      "likes": 0,
+      "vpd": 0.2,
+      "score": 0.4
+    },
+    {
+      "id": "tWHa-HGBNA8",
+      "title": "ZukuBum te felicita por tu Cumpleaños",
+      "published": "2026-12-15",
+      "views": 2,
+      "likes": 0,
+      "vpd": 0.4,
+      "score": 0.7
+    },
+    {
+      "id": "gHQnrst7nG4",
+      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-15",
+      "views": 2,
+      "likes": 0,
+      "vpd": 0.4,
+      "score": 0.7
+    }
+  ],
+  "top_tags": [],
+  "analytics_v2": {
+    "available": false,
+    "countries": [],
+    "traffic_sources": [],
+    "avg_retention_pct": null,
+    "watch_hours_28d": null,
+    "subs_gained_28d": null
+  },
+  "ai_recommendations": {
+    "winning_title_formulas": [
+      "\"[Título Principal] + Canciones Infantiles Educativas | ZukuBum Kids\"",
+      "\"Aprende [Concepto] con Zuku, Bumba, Kiki y Lula | ZukuBum TV\"",
+      "\"[Acción Divertida] y Baile Infantil 3D | ZukuBum Kids\""
+    ],
+    "thumbnail_guidelines": [
+      "Usar personajes 3D expresivos con ojos grandes y colores vibrantes sobre fondos contrastantes.",
+      "Incluir elementos visuales numéricos o educativos grandes directamente en el centro de la miniatura.",
+      "Mantener un diseño limpio y enfocado en un solo personaje de ZukuBum para legibilidad en móviles."
+    ],
+    "recommended_hashtags": [
+      "#ZukuBumKids",
+      "#CancionesInfantiles",
+      "#MusicaParaNiños",
+      "#EducacionPreescolar",
+      "#DibujosAnimados3D"
+    ],
+    "topics_to_double_down": [
+      "Números y conteo divertido con el Tren Azul",
+      "Baile y psicomotricidad infantil con el Cuerpo",
+      "Rutinas de sueño y relajación con las estrellitas"
+    ],
+    "angles_to_avoid": [
+      "Duplicar excesivamente el mismo título sin variaciones de valor claro",
+      "Contenido sin un gancho educativo o interactivo inmediato en los primeros segundos"
+    ],
+    "daily_action_summary": "Optimización de metadatos infantiles COPPA aplicando fórmulas de alta retención visual."
+  }
+}
