@@ -216,24 +216,42 @@ def _ensure_kids_thumbnail(video_path: Path, existing_thumb: Optional[Path], tit
             img = bg
         else:
             img = img.resize((tw, th), Image.Resampling.LANCZOS)
-        img = ImageEnhance.Color(img).enhance(1.22)
-        img = ImageEnhance.Contrast(img).enhance(1.10)
+        img = ImageEnhance.Color(img).enhance(1.32)
+        img = ImageEnhance.Contrast(img).enhance(1.14)
+        img = ImageEnhance.Sharpness(img).enhance(1.18)
+        # Marco sutil vibrante + banda inferior suave para máximo contraste CTR estilo Plim Plim
+        ov = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        for y in range(int(th * 0.68), th):
+            a = int(155 * ((y - th * 0.68) / (th * 0.32)))
+            od.line([(0, y), (tw, y)], fill=(18, 24, 62, a))
+        img = Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB")
         draw = ImageDraw.Draw(img)
         font = None
+        f_badge = None
         for fp in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf"):
             if Path(fp).is_file():
-                font = ImageFont.truetype(fp, 66)
+                font = ImageFont.truetype(fp, 72)
+                f_badge = ImageFont.truetype(fp, 32)
                 break
         font = font or ImageFont.load_default()
-        short_title = title.split("|")[0].strip()[:34].upper()
+        f_badge = f_badge or ImageFont.load_default()
+        # Etiqueta superior brillante ZUKUBUM KIDS
+        badge_txt = "ZUKUBUM KIDS  •  ¡A CANTAR!"
+        bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
+        bw = bb[2] - bb[0]
+        bx = (tw - bw) // 2
+        draw.rounded_rectangle([bx - 26, 28, bx + bw + 26, 82], radius=26, fill=(255, 72, 128), outline=(255, 245, 130), width=4)
+        draw.text((bx, 37), badge_txt, font=f_badge, fill=(255, 255, 255))
+        short_title = title.split("|")[0].replace('"', "").strip()[:30].upper()
         bbox = draw.textbbox((0, 0), short_title, font=font)
         tx = max(30, (tw - (bbox[2] - bbox[0])) // 2)
-        ty = th - 115
-        for dx in (-4, 0, 4):
-            for dy in (-4, 0, 4):
-                draw.text((tx + dx, ty + dy), short_title, font=font, fill=(20, 20, 40))
-        draw.text((tx, ty), short_title, font=font, fill=(255, 230, 50))
-        img.save(thumb_out, format="JPEG", quality=92)
+        ty = th - 122
+        for dx in (-6, -3, 0, 3, 6):
+            for dy in (-6, -3, 0, 3, 6):
+                draw.text((tx + dx, ty + dy), short_title, font=font, fill=(18, 18, 48))
+        draw.text((tx, ty), short_title, font=font, fill=(255, 232, 42))
+        img.save(thumb_out, format="JPEG", quality=94)
         raw_frame.unlink(missing_ok=True)
         return thumb_out if thumb_out.is_file() else None
     except Exception as exc:
@@ -364,13 +382,27 @@ def main() -> None:
 
     out_thumb = _ensure_kids_thumbnail(out_video, out_thumb, title_yt)
 
+    ai_ht = ""
+    gb_p = ROOT / "02_UNIVERSO_KIDS" / "growth_brain.json"
+    if gb_p.is_file():
+        try:
+            rec_ht = (json.loads(gb_p.read_text(encoding="utf-8")).get("ai_recommendations") or {}).get("recommended_hashtags") or []
+            ai_ht = " " + " ".join(h if str(h).startswith("#") else f"#{h}" for h in rec_ht[:4])
+        except Exception:
+            pass
+
     desc = (
         f"¡Bienvenidos a {BRAND_CONFIG['channel_name']}! 🦕🎵 {BRAND_CONFIG['tagline']}\n\n"
-        f"Hoy cantamos y aprendemos con: {pick['titulo']}.\n"
+        f"Hoy cantamos, bailamos y aprendemos con: {pick['titulo']}.\n"
         f"¡{pick['accion'].capitalize()} junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala en Isla Melodía!\n\n"
-        "🌟 Contenido 100% seguro y educativo para niños (Made for Kids).\n"
-        "#ZukuBumKids #CancionesInfantiles #VideosParaNiños #AprenderJugando"
+        "🌟 Contenido 100% seguro, colorido y educativo para niños y bebés (Made for Kids).\n"
+        f"#ZukuBumKids #CancionesInfantiles #MusicaParaNiños #VideosParaNiños #AprenderJugando{ai_ht}"
     )
+
+    seo_tags = list(dict.fromkeys(
+        list(BRAND_CONFIG["default_tags"])
+        + ["canciones infantiles", "musica para niños", "videos educativos para niños", "rondas infantiles", "canciones para bailar niños", "dibujos animados 3d", "preescolar", "aprender jugando", "zukubum kids"]
+    ))
 
     yt_url = ""
     if args.upload_youtube:
@@ -378,7 +410,7 @@ def main() -> None:
             video_path=out_video,
             title=title_yt,
             description=desc,
-            tags=BRAND_CONFIG["default_tags"],
+            tags=seo_tags,
             thumbnail_path=out_thumb,
             privacy=args.privacy,
         )
