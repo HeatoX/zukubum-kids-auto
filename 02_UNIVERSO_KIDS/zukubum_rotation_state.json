@@ -6,7 +6,8 @@
     "A Dormir con las Estrellitas del Valle",
     "El Tren Azul de los Números del 1 al 10",
     "Vamos a la Escuela Cantando",
-    "El Baile del Cuerpo: Manos Arriba y a Saltar"
+    "El Baile del Cuerpo: Manos Arriba y a Saltar",
+    "Pío Pío y Guau Guau: Los Animales de la Granja"
   ],
   "history": [
     {
@@ -50,6 +51,12 @@
       "mode": "short",
       "titulo": "El Baile del Cuerpo: Manos Arriba y a Saltar",
       "youtube": "https://youtu.be/7nshraVVd_0"
+    },
+    {
+      "date": "2026-12-21T19:37:10",
+      "mode": "short",
+      "titulo": "Pío Pío y Guau Guau: Los Animales de la Granja",
+      "youtube": "https://youtu.be/-IXrBIsdK3o"
     }
   ],
   "analytics_insights": {
