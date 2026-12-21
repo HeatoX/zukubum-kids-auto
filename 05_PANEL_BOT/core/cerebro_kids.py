@@ -224,22 +224,30 @@ def llm(prompt):
     import os
     from . import elevenlabs_pool as EL
     cfg = D.config()
-    modelo_cfg = (cfg.get("gemini_model") or "gemini-flash-latest").strip()
-    modelos = list(dict.fromkeys(["gemini-flash-latest", modelo_cfg, *GEMINI_MODELS_CHAIN]))
-    keys = list(EL.obtener_gemini_keys() or [])
-    env_k = (os.environ.get("GEMINI_API_KEY") or "").strip()
-    if env_k and env_k not in keys:
-        keys.insert(0, env_k)
-    for mod in modelos:
-        for gkey in keys:
-            try:
-                return _llm_gemini(prompt, {**cfg, "gemini_model": mod, "gemini_api_key": gkey})
-            except Exception as e:
-                err_s = str(e)
-                if "404" in err_s or "503" in err_s:
-                    break
-                continue
-    return _llm_gratis(prompt)
+    modelos = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+    keys = []
+    for ek in ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3"):
+        v = (os.environ.get(ek) or "").strip()
+        if v and v not in keys:
+            keys.append(v)
+    for k in (EL.obtener_gemini_keys() or []):
+        ks = (k or "").strip()
+        if ks and ks not in keys:
+            keys.append(ks)
+    last_err = None
+    for round_idx in range(3):
+        for mod in modelos:
+            for gkey in keys:
+                try:
+                    return _llm_gemini(prompt, {**cfg, "gemini_model": mod, "gemini_api_key": gkey})
+                except Exception as e:
+                    last_err = e
+                    if "404" in str(e):
+                        break
+                    continue
+        if round_idx < 2:
+            time.sleep(15 * (round_idx + 1))
+    raise RuntimeError(f"Gemini Kids agotado tras 3 rondas: {last_err}")
 
 
 def generar_guion(n):
