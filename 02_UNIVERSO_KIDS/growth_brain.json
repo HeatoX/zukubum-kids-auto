@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T17:05:19",
+  "updated_at": "2026-12-21T01:02:29",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
@@ -13,8 +13,8 @@
       "published": "2026-12-19",
       "views": 2,
       "likes": 1,
-      "vpd": 2.0,
-      "score": 7.6
+      "vpd": 1.0,
+      "score": 5.8
     },
     {
       "id": "aVkdMk8UL_0",
@@ -22,8 +22,8 @@
       "published": "2026-12-18",
       "views": 1,
       "likes": 1,
-      "vpd": 0.5,
-      "score": 4.9
+      "vpd": 0.3,
+      "score": 4.5
     },
     {
       "id": "7nshraVVd_0",
@@ -40,8 +40,8 @@
       "published": "2026-12-19",
       "views": 1,
       "likes": 0,
-      "vpd": 1.0,
-      "score": 1.8
+      "vpd": 0.5,
+      "score": 0.9
     },
     {
       "id": "AXZ1MmilHME",
@@ -49,8 +49,8 @@
       "published": "2026-12-18",
       "views": 1,
       "likes": 0,
-      "vpd": 0.5,
-      "score": 0.9
+      "vpd": 0.3,
+      "score": 0.5
     }
   ],
   "weak_videos": [
@@ -87,8 +87,8 @@
       "published": "2026-12-15",
       "views": 2,
       "likes": 0,
-      "vpd": 0.4,
-      "score": 0.7
+      "vpd": 0.3,
+      "score": 0.5
     },
     {
       "id": "gHQnrst7nG4",
@@ -96,8 +96,8 @@
       "published": "2026-12-15",
       "views": 2,
       "likes": 0,
-      "vpd": 0.4,
-      "score": 0.7
+      "vpd": 0.3,
+      "score": 0.5
     }
   ],
   "top_tags": [],
@@ -111,31 +111,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"[Título Principal] + Canciones Infantiles Educativas | ZukuBum Kids\"",
-      "\"Aprende [Concepto] con Zuku, Bumba, Kiki y Lula | ZukuBum TV\"",
-      "\"[Acción Divertida] y Baile Infantil 3D | ZukuBum Kids\""
+      "\"[Título Pegadizo] - ZukuBum Kids | Canciones Infantiles\"",
+      "\"Aprende [Concepto Educativo] cantando con ZukuBum\"",
+      "\"[Personaje] y la Aventura de [Tema] | ZukuBum TV\""
     ],
     "thumbnail_guidelines": [
-      "Usar personajes 3D expresivos con ojos grandes y colores vibrantes sobre fondos contrastantes.",
-      "Incluir elementos visuales numéricos o educativos grandes directamente en el centro de la miniatura.",
-      "Mantener un diseño limpio y enfocado en un solo personaje de ZukuBum para legibilidad en móviles."
+      "Primeros planos de Zuku, Bumba, Kiki y Lula con expresiones faciales exageradas y alegres",
+      "Uso de colores primarios y pasteles muy saturados con contraste sobre fondos limpios estilo Pixar",
+      "Elementos gráficos grandes y reconocibles (números, frutas o estrellas) flotando alrededor de los personajes"
     ],
     "recommended_hashtags": [
       "#ZukuBumKids",
       "#CancionesInfantiles",
       "#MusicaParaNiños",
-      "#EducacionPreescolar",
+      "#AprendeJugando",
       "#DibujosAnimados3D"
     ],
     "topics_to_double_down": [
-      "Números y conteo divertido con el Tren Azul",
-      "Baile y psicomotricidad infantil con el Cuerpo",
-      "Rutinas de sueño y relajación con las estrellitas"
+      "Números y conteo interactivo con canciones alegres",
+      "Movimiento y psicomotricidad infantil (bailes del cuerpo)",
+      "Rutinas diarias y canciones para dormir o ir a la escuela"
     ],
     "angles_to_avoid": [
-      "Duplicar excesivamente el mismo título sin variaciones de valor claro",
-      "Contenido sin un gancho educativo o interactivo inmediato en los primeros segundos"
+      "Duplicar excesivamente el mismo título y contenido exacto sin variaciones visuales claras",
+      "Videos de felicitación de cumpleaños genéricos de bajo enganche inicial"
     ],
-    "daily_action_summary": "Optimización de metadatos infantiles COPPA aplicando fórmulas de alta retención visual."
+    "estimated_monetization_date": "Nov 2027 – Ene 2028",
+    "estimated_monthly_usd": "$200 – $600 USD/mes",
+    "daily_action_summary": "Optimizado el empaquetado visual y títulos con enfoque en personajes 3D para potenciar el CTR."
   }
 }
