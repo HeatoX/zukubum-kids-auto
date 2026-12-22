@@ -9,7 +9,8 @@
     "El Baile del Cuerpo: Manos Arriba y a Saltar",
     "Pío Pío y Guau Guau: Los Animales de la Granja",
     "A Lavarse los Dientes: Chiqui Chiqui Cha",
-    "Los Días de la Semana con ZukuBum"
+    "Los Días de la Semana con ZukuBum",
+    "¡Zuku-zuku!, el Baile del Perrito con Botas"
   ],
   "history": [
     {
@@ -71,6 +72,12 @@
       "mode": "short",
       "titulo": "Los Días de la Semana con ZukuBum",
       "youtube": "https://youtu.be/GGSbxHD5qxc"
+    },
+    {
+      "date": "2026-12-22T17:21:00",
+      "mode": "short",
+      "titulo": "¡Zuku-zuku!, el Baile del Perrito con Botas",
+      "youtube": "https://youtu.be/DL9EMfm5jj4"
     }
   ],
   "analytics_insights": {
