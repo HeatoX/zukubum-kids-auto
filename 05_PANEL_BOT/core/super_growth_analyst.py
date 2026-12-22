@@ -105,7 +105,7 @@ def _gemini_optimize(summary_payload: Dict[str, Any]) -> Dict[str, Any]:
         f'"angles_to_avoid": ["2 ángulos débiles a evitar"], '
         f'"estimated_monetization_date": "Mes y año aprox. para monetizar según ritmo actual y nicho (ej. Ago–Oct 2027)", "estimated_monthly_usd": "Ingreso mensual estimado en USD al monetizar según nicho/idioma/RPM y tendencia (ej. $400–$1,100 USD/mes)", "daily_action_summary": "1 frase corta (máx 140 chars) con la mejora automática aplicada hoy"}}'
     )
-    for model_id in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"):
+    for model_id in ("gemini-flash-latest", "gemini-flash-lite-latest"):
         for key in keys:
             try:
                 cli = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
