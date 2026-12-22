@@ -7,7 +7,8 @@
     "El Tren Azul de los Números del 1 al 10",
     "Vamos a la Escuela Cantando",
     "El Baile del Cuerpo: Manos Arriba y a Saltar",
-    "Pío Pío y Guau Guau: Los Animales de la Granja"
+    "Pío Pío y Guau Guau: Los Animales de la Granja",
+    "A Lavarse los Dientes: Chiqui Chiqui Cha"
   ],
   "history": [
     {
@@ -57,56 +58,84 @@
       "mode": "short",
       "titulo": "Pío Pío y Guau Guau: Los Animales de la Granja",
       "youtube": "https://youtu.be/-IXrBIsdK3o"
+    },
+    {
+      "date": "2026-12-22T15:42:33",
+      "mode": "short",
+      "titulo": "A Lavarse los Dientes: Chiqui Chiqui Cha",
+      "youtube": "https://youtu.be/65skWPZLl1U"
     }
   ],
   "analytics_insights": {
-    "updated_at": "2026-12-16T15:30:54",
-    "total_analyzed": 3,
-    "total_views": 4,
+    "updated_at": "2026-12-22T15:32:16",
+    "total_analyzed": 11,
+    "total_views": 16,
     "pillar_weights": {
-      "cumpleanos": 2.27,
-      "baile_cuerpo": 1.24,
-      "rutinas_habitos": 0.78,
-      "alimentacion_colores": 0.78,
+      "cumpleanos": 0.65,
+      "baile_cuerpo": 0.83,
+      "rutinas_habitos": 0.55,
+      "alimentacion_colores": 0.55,
       "educativo_dias": 0.78,
-      "animales_sonidos": 0.78,
-      "numeros_contar": 0.78,
-      "rutina_noche": 0.78,
-      "colores_baile": 0.78
+      "animales_sonidos": 2.8,
+      "numeros_contar": 1.97,
+      "rutina_noche": 0.55,
+      "colores_baile": 0.55
     },
     "top_videos": [
       {
-        "id": "tWHa-HGBNA8",
-        "title": "ZukuBum te felicita por tu Cumpleaños",
-        "pillar": "cumpleanos",
-        "views": 2,
+        "id": "-IXrBIsdK3o",
+        "title": "\"Pío Pío y Guau Guau: Los Animales de la Granja\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "animales_sonidos",
+        "views": 3,
         "likes": 0,
-        "views_per_day": 2.35,
-        "kids_score": 2.89,
-        "duration_s": 32
+        "views_per_day": 3.62,
+        "kids_score": 4.31,
+        "duration_s": 52
+      },
+      {
+        "id": "G2B2nvHe1K4",
+        "title": "\"El Tren Azul de los Números del 1 al 10\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "numeros_contar",
+        "views": 2,
+        "likes": 1,
+        "views_per_day": 0.66,
+        "kids_score": 2.53,
+        "duration_s": 148
+      },
+      {
+        "id": "aVkdMk8UL_0",
+        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "baile_cuerpo",
+        "views": 2,
+        "likes": 1,
+        "views_per_day": 0.51,
+        "kids_score": 2.07,
+        "duration_s": 140
+      },
+      {
+        "id": "7nshraVVd_0",
+        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "baile_cuerpo",
+        "views": 1,
+        "likes": 0,
+        "views_per_day": 0.5,
+        "kids_score": 0.85,
+        "duration_s": 52
       },
       {
         "id": "gHQnrst7nG4",
         "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
         "pillar": "baile_cuerpo",
-        "views": 1,
+        "views": 2,
         "likes": 0,
-        "views_per_day": 1.23,
-        "kids_score": 1.58,
+        "views_per_day": 0.29,
+        "kids_score": 0.84,
         "duration_s": 132
-      },
-      {
-        "id": "Po83xNKgoCc",
-        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
-        "pillar": "baile_cuerpo",
-        "views": 1,
-        "likes": 0,
-        "views_per_day": 1.22,
-        "kids_score": 1.57,
-        "duration_s": 51
       }
     ],
     "compilation_candidates": [
+      "\"El Tren Azul de los Números del 1 al 10\" - ZukuBum Kids | ZukuBum TV",
+      "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
       "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV"
     ]
   },
