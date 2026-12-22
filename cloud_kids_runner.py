@@ -319,21 +319,25 @@ def main() -> None:
     out_thumb: Optional[Path] = None
 
     if args.mode == "short":
-        from core.shorts_kids_v2 import producir_short_kids_v2
+        from core import shorts_kids_engine as ske
         slug = f"zukubum_short_{datetime.datetime.now().strftime('%Y%m%d_%H%M')}"
         out_dir = ROOT / "06_SALIDA_KIDS" / slug
         out_dir.mkdir(parents=True, exist_ok=True)
-        res = producir_short_kids_v2(
+        res = ske.producir_short_kids_independiente(
             titulo_tema=f"{pick['titulo']} ({pick['accion']})",
             output_dir=out_dir,
             pilar=pick["pilar"],
+            estilo_visual="3d_pixar",
+            modo="wan_ia",
+            personaje_voz="zuku",
         )
         if isinstance(res, dict):
-            v = res.get("video_mp4")
+            v = res.get("video_mp4") or res.get("video_path") or res.get("mp4_path") or res.get("video")
+            th = res.get("miniatura_a") or res.get("thumbnail_path") or res.get("miniatura")
             if v:
                 out_video = Path(v)
-            if res.get("titulo_youtube"):
-                title_yt = str(res["titulo_youtube"])[:95]
+            if th:
+                out_thumb = Path(th)
     elif args.mode == "cancion":
         from core.musica_kids_engine import producir_cancion_con_videoclip
         res = producir_cancion_con_videoclip(

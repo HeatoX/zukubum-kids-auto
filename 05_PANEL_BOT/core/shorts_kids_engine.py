@@ -422,24 +422,20 @@ Responde ÚNICAMENTE con JSON válido con este esquema:
             sh["sfx"] = "silbato"
             respuesta_quiz = ops[sh["correcta"]]
 
-        # 2. Si es Celebración / Revelación, euforia y felicitación máxima
+        # 2. Si es Celebración / Revelación, euforia y felicitación máxima (solo si viene de un quiz real del mismo video)
         if sh.get("mecanica_ui") == "celebracion":
             sh["emocion"] = "celebracion"
             sh["sfx"] = "aplausos"
-            # La respuesta celebrada DEBE ser la misma que se ilumina en verde en el quiz
-            val = respuesta_quiz or sh.get("valor_grande", "").replace("¡", "").replace("!", "").strip()
             if respuesta_quiz:
                 sh["valor_grande"] = f"¡{respuesta_quiz.upper()}!"
-            txt_act = _norm_es(sh.get("texto", ""))
-            if val and formato in ("adivinanza", "reto_numeros", "sabias_que") and _norm_es(val) not in txt_act:
-                if formato == "adivinanza":
-                    sh["texto"] = f"¡Síííí! ¡Soy {_con_articulo(val)}! ¡Felicidades, eres súper inteligente, lo adivinaste!"
-                elif formato == "reto_numeros":
-                    sh["texto"] = f"¡Síííí! ¡Son {val}! ¡Felicidades, cuentas súper rápido, eres un campeón!"
-                else:
-                    sh["texto"] = f"¡Síííí! ¡Exacto, es {val}! ¡Increíble, aprendes súper rápido!"
-            elif val and formato == "juego_movimiento" and _norm_es(val) not in txt_act:
-                sh["texto"] = f"¡{val.capitalize()}! ¡Nadie se mueva!… ¡Muy bien, te quedaste congelado como un campeón!"
+                txt_act = _norm_es(sh.get("texto", ""))
+                if formato in ("adivinanza", "reto_numeros", "sabias_que") and _norm_es(respuesta_quiz) not in txt_act:
+                    if formato == "adivinanza":
+                        sh["texto"] = f"¡Síííí! ¡Soy {_con_articulo(respuesta_quiz)}! ¡Felicidades, eres súper inteligente, lo adivinaste!"
+                    elif formato == "reto_numeros":
+                        sh["texto"] = f"¡Síííí! ¡Son {respuesta_quiz}! ¡Felicidades, cuentas súper rápido, eres un campeón!"
+                    else:
+                        sh["texto"] = f"¡Síííí! ¡Exacto, es {respuesta_quiz}! ¡Increíble, aprendes súper rápido!"
 
         sh["texto"] = _sin_emojis(sh["texto"])
 
@@ -1998,7 +1994,7 @@ def producir_short_kids_independiente(
 
     # Ejecutamos desde cwd=output_dir para que ass=subtitles_safe_zone.ass jamás falle por ':' de Windows
     fc_final = (
-        f"[0:v]tpad=stop_mode=clone:stop_duration=2.0[vbase];"
+        f"[0:v]null[vbase];"
         f"[1:v]format=rgba,fade=t=in:st=0.05:d=0.22:alpha=1,fade=t=out:st=2.75:d=0.35:alpha=1[stk];"
         f"[vbase][stk]overlay=0:0:enable='between(t,0.05,3.15)',ass=subtitles_safe_zone.ass[vsub];"
         f"[2:v]scale={W}:{H},setsar=1,format=yuv420p[th];"

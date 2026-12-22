@@ -331,35 +331,14 @@ def generar_musica_short_kids(out_wav, musica_prompt="", dur_objetivo=52.0, usar
     seed_dyn = 2000 + (int(hashlib.md5(f"{out_wav.parent.name}|{pr_mus}".encode("utf-8")).hexdigest()[:6], 16) % 80000)
 
     if usar_ia:
-        try:
-            res, _ = hf_pool.ejecutar_zerogpu(
-                SPACE_ACESTEP,
-                lambda cli: cli.predict(
-                    audio_duration=dur_gen, prompt=pr_mus, lyrics="[instrumental]",
-                    infer_step=28, guidance_scale=11.5, scheduler_type="euler", cfg_type="apg",
-                    omega_scale=10.0, manual_seeds=str(seed_dyn), guidance_interval=0.5,
-                    guidance_interval_decay=0.0, min_guidance_scale=3.0, use_erg_tag=True,
-                    use_erg_lyric=False, use_erg_diffusion=True, oss_steps="",
-                    guidance_scale_text=0.0, guidance_scale_lyric=0.0, audio2audio_enable=False,
-                    ref_audio_strength=0.5, ref_audio_input=None, lora_name_or_path="none",
-                    api_name="/__call__",
-                ),
-                max_intentos=2,
-            )
-            raw_m_s = _extraer_ruta(res)
-            raw_m = Path(raw_m_s) if raw_m_s else None
-            if raw_m and raw_m.exists() and raw_m.stat().st_size > 20000:
-                normalizar_audio(raw_m, tmp_mp3, lufs=-16.0)
-        except Exception:
-            pass
-
+        # Usamos Stable Audio 3 (100% instrumental puro) en vez de ACE-Step, que a veces colaba voces cantadas al final del Short
         if not tmp_mp3.exists():
             try:
                 res, _ = hf_pool.ejecutar_zerogpu(
                     SPACE_STABLE3,
                     lambda cli: cli.predict(
                         variant_key="medium",
-                        prompt=f"{pr_mus}, clean cheerful instrumental children music, no dark sounds",
+                        prompt=f"{pr_mus}, strictly instrumental children cartoon background music, no vocals, no voice, no singing, no speech",
                         duration=dur_gen, steps=8, cfg_scale=1.0, sampler_type="pingpong", seed=seed_dyn, api_name="/infer",
                     ),
                     max_intentos=2,
