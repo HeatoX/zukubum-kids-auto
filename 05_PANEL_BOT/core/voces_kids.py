@@ -129,11 +129,16 @@ def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
     except Exception:
         return False
 
+    # Frases muy cortas (<5 palabras) hacen que Gemini TTS alucine diálogo extra al final; usar Edge-TTS determinista
+    n_palabras = len(str(texto or "").split())
+    if n_palabras < 5:
+        return False
     instruccion = (
         f"Habla con voz femenina juvenil, súper alegre, cariñosa y llena de emoción estilo Disney Junior para niños pequeños (emoción: {emocion}). "
         f"Lee únicamente esta frase exacta, sin agregar palabras extra:\n{texto}"
     )
-    max_dur_esperada = max(6.5, len(str(texto or "")) * 0.20)
+    # Límite estricto anti-alucinación (~0.52s por palabra + 1.1s margen): rechaza cualquier frase inventada extra
+    max_dur_esperada = max(2.2, n_palabras * 0.52 + 1.1)
     for tts_mod in GEMINI_TTS_MODELS:
         for key in keys[:2]:
             raw_tmp = None
