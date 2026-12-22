@@ -8,7 +8,8 @@
     "Vamos a la Escuela Cantando",
     "El Baile del Cuerpo: Manos Arriba y a Saltar",
     "Pío Pío y Guau Guau: Los Animales de la Granja",
-    "A Lavarse los Dientes: Chiqui Chiqui Cha"
+    "A Lavarse los Dientes: Chiqui Chiqui Cha",
+    "Los Días de la Semana con ZukuBum"
   ],
   "history": [
     {
@@ -64,6 +65,12 @@
       "mode": "short",
       "titulo": "A Lavarse los Dientes: Chiqui Chiqui Cha",
       "youtube": "https://youtu.be/65skWPZLl1U"
+    },
+    {
+      "date": "2026-12-22T16:48:54",
+      "mode": "short",
+      "titulo": "Los Días de la Semana con ZukuBum",
+      "youtube": "https://youtu.be/GGSbxHD5qxc"
     }
   ],
   "analytics_insights": {
