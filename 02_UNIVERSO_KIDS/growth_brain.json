@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-21T01:02:29",
+  "updated_at": "2026-12-22T01:02:56",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 11,
-  "delta_views": 0,
-  "video_count": 10,
+  "total_views": 12,
+  "delta_views": 1,
+  "video_count": 11,
   "top_videos": [
     {
       "id": "G2B2nvHe1K4",
@@ -13,17 +13,26 @@
       "published": "2026-12-19",
       "views": 2,
       "likes": 1,
-      "vpd": 1.0,
-      "score": 5.8
+      "vpd": 0.7,
+      "score": 5.3
     },
     {
       "id": "aVkdMk8UL_0",
       "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-18",
-      "views": 1,
+      "views": 2,
       "likes": 1,
-      "vpd": 0.3,
-      "score": 4.5
+      "vpd": 0.5,
+      "score": 4.9
+    },
+    {
+      "id": "-IXrBIsdK3o",
+      "title": "\"Pío Pío y Guau Guau: Los Animales de la Granja\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-21",
+      "views": 1,
+      "likes": 0,
+      "vpd": 1.0,
+      "score": 1.8
     },
     {
       "id": "7nshraVVd_0",
@@ -31,22 +40,13 @@
       "published": "2026-12-20",
       "views": 1,
       "likes": 0,
-      "vpd": 1.0,
-      "score": 1.8
+      "vpd": 0.5,
+      "score": 0.9
     },
     {
       "id": "sa9CXV8ahK4",
       "title": "\"Vamos a la Escuela Cantando\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-19",
-      "views": 1,
-      "likes": 0,
-      "vpd": 0.5,
-      "score": 0.9
-    },
-    {
-      "id": "AXZ1MmilHME",
-      "title": "\"A Dormir con las Estrellitas del Valle\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-18",
       "views": 1,
       "likes": 0,
       "vpd": 0.3,
@@ -69,8 +69,8 @@
       "published": "2026-12-15",
       "views": 1,
       "likes": 0,
-      "vpd": 0.2,
-      "score": 0.4
+      "vpd": 0.1,
+      "score": 0.2
     },
     {
       "id": "raAb_63mIsk",
@@ -82,17 +82,17 @@
       "score": 0.4
     },
     {
-      "id": "tWHa-HGBNA8",
-      "title": "ZukuBum te felicita por tu Cumpleaños",
-      "published": "2026-12-15",
-      "views": 2,
+      "id": "AXZ1MmilHME",
+      "title": "\"A Dormir con las Estrellitas del Valle\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-18",
+      "views": 1,
       "likes": 0,
-      "vpd": 0.3,
-      "score": 0.5
+      "vpd": 0.2,
+      "score": 0.4
     },
     {
-      "id": "gHQnrst7nG4",
-      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "id": "tWHa-HGBNA8",
+      "title": "ZukuBum te felicita por tu Cumpleaños",
       "published": "2026-12-15",
       "views": 2,
       "likes": 0,
@@ -111,33 +111,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"[Título Pegadizo] - ZukuBum Kids | Canciones Infantiles\"",
-      "\"Aprende [Concepto Educativo] cantando con ZukuBum\"",
-      "\"[Personaje] y la Aventura de [Tema] | ZukuBum TV\""
+      "\"[Título Pegadizo] + Canción Infantil + ZukuBum Kids\"",
+      "\"Aprende [Concepto Educativo] bailando con Zuku, Bumba, Kiki y Lula\"",
+      "\"[Canción/Baile] para Niños: [Acción Principal] en Español\""
     ],
     "thumbnail_guidelines": [
-      "Primeros planos de Zuku, Bumba, Kiki y Lula con expresiones faciales exageradas y alegres",
-      "Uso de colores primarios y pasteles muy saturados con contraste sobre fondos limpios estilo Pixar",
-      "Elementos gráficos grandes y reconocibles (números, frutas o estrellas) flotando alrededor de los personajes"
+      "Uso obligatorio de personajes 3D estilo Pixar (Zuku, Bumba, Kiki o Lula) con expresiones faciales muy exageradas y felices.",
+      "Fondos ultra coloridos de alto contraste (tonos pastel vibrantes) con elementos educativos grandes y legibles.",
+      "Inclusión de un elemento de texto corto y dinámico con tipografía redonda y amigable para atraer la mirada de los padres."
     ],
     "recommended_hashtags": [
       "#ZukuBumKids",
       "#CancionesInfantiles",
       "#MusicaParaNiños",
       "#AprendeJugando",
-      "#DibujosAnimados3D"
+      "#DibujosAnimados"
     ],
     "topics_to_double_down": [
-      "Números y conteo interactivo con canciones alegres",
-      "Movimiento y psicomotricidad infantil (bailes del cuerpo)",
-      "Rutinas diarias y canciones para dormir o ir a la escuela"
+      "Números y conteo rítmico con trenes o vehículos animados",
+      "Canciones de motricidad gruesa y baile corporal",
+      "Sonidos de animales de la granja interactivos"
     ],
     "angles_to_avoid": [
-      "Duplicar excesivamente el mismo título y contenido exacto sin variaciones visuales claras",
-      "Videos de felicitación de cumpleaños genéricos de bajo enganche inicial"
+      "Felicitaciones de cumpleaños genéricas sin valor musical recurrente",
+      "Temas de descanso nocturno sin ganchos visuales claros para los más pequeños"
     ],
-    "estimated_monetization_date": "Nov 2027 – Ene 2028",
-    "estimated_monthly_usd": "$200 – $600 USD/mes",
-    "daily_action_summary": "Optimizado el empaquetado visual y títulos con enfoque en personajes 3D para potenciar el CTR."
+    "estimated_monetization_date": "Octubre 2027",
+    "estimated_monthly_usd": "$300–$900 USD/mes",
+    "daily_action_summary": "Optimización de títulos con ganchos musicales y personajes 3D para potenciar la retención infantil."
   }
 }
