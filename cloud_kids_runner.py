@@ -439,31 +439,6 @@ def main() -> None:
             )
         except Exception as _me:
             logger.warning("Music release pack hook skipped: %s", _me)
-        try:
-            from podcast_publisher import publish_podcast_episode
-            publish_podcast_episode(
-                root_dir=ROOT,
-                source_media=out_video,
-                title=title_yt,
-                description=desc,
-                duration_sec=0,
-                youtube_url=yt_url,
-                config={
-                    "slug": "zukubum-kids",
-                    "title": "ZukuBum Kids — Canciones y Rondas Infantiles para Bailar",
-                    "author": "ZukuBum Kids",
-                    "description": "Canciones alegres, educativas y rondas musicales infantiles para cantar, bailar y aprender jugando con Zuku, Bumba, Kiki y Lula.",
-                    "category": "Kids & Family",
-                    "subcategory": "Stories for Kids",
-                    "language": "es",
-                    "email": "pablogonzalez1515@gmail.com",
-                    "github_repo": "HeatoX/zukubum-kids-auto",
-                    "pages_base": "https://heatox.github.io/zukubum-kids-auto",
-                    "website": "https://www.youtube.com/@ZukuBumKids",
-                },
-            )
-        except Exception as _pe:
-            logger.warning("Podcast hook skipped: %s", _pe)
 
     state.setdefault("used_titles", []).append(pick["titulo"])
     state.setdefault("history", []).append({

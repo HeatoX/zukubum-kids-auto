@@ -1,63 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>ZukuBum Kids — Canciones y Rondas Infantiles para Bailar</title>
+    <title>ZukuBum Kids</title>
     <link>https://www.youtube.com/@ZukuBumKids</link>
-    <description>Canciones alegres, educativas y rondas musicales infantiles para cantar, bailar y aprender jugando con Zuku, Bumba, Kiki y Lula.</description>
+    <description>Música oficial infantil de ZukuBum Kids (distribuida vía distribuidor musical).</description>
     <language>es</language>
     <copyright>© 2026 ZukuBum Kids</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 02:55:23 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 03:03:13 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/zukubum-kids-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>ZukuBum Kids</itunes:author>
-    <itunes:summary>Canciones alegres, educativas y rondas musicales infantiles para cantar, bailar y aprender jugando con Zuku, Bumba, Kiki y Lula.</itunes:summary>
+    <itunes:summary>Música oficial infantil de ZukuBum Kids (distribuida vía distribuidor musical).</itunes:summary>
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="https://heatox.github.io/zukubum-kids-auto/cover.jpg"/>
     <image>
       <url>https://heatox.github.io/zukubum-kids-auto/cover.jpg</url>
-      <title>ZukuBum Kids — Canciones y Rondas Infantiles para Bailar</title>
+      <title>ZukuBum Kids</title>
       <link>https://www.youtube.com/@ZukuBumKids</link>
     </image>
     <itunes:owner>
       <itunes:name>ZukuBum Kids</itunes:name>
       <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
     </itunes:owner>
-    <itunes:category text="Kids &amp; Family">
-      <itunes:category text="Stories for Kids"/>
-    </itunes:category>
-    <item>
-      <title>El Baile de Zuku el Dinobebé | Canciones Infantiles ZukuBum Kids</title>
-      <description>¡Canta, salta y baila junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala en Isla Melodía!
-
-YouTube: https://www.youtube.com/@ZukuBumKids</description>
-      <itunes:summary>¡Canta, salta y baila junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala en Isla Melodía!
-
-YouTube: https://www.youtube.com/@ZukuBumKids</itunes:summary>
-      <pubDate>Wed, 23 Dec 2026 02:55:22 +0000</pubDate>
-      <guid isPermaLink="false">zukubum-kids-backfill-el-baile-de-zuku</guid>
-      <enclosure url="https://github.com/HeatoX/zukubum-kids-auto/releases/download/podcast-audio/zukubum_El_Baile_de_Zuku.mp3" length="1639032" type="audio/mpeg"/>
-      <itunes:duration>00:01:42</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <itunes:image href="https://heatox.github.io/zukubum-kids-auto/cover.jpg"/>
-      <link>https://www.youtube.com/@ZukuBumKids</link>
-    </item>
-    <item>
-      <title>¡Bienvenidos a ZukuBum Kids! — Tráiler Oficial</title>
-      <description>Tráiler oficial de ZukuBum Kids. Canciones infantiles alegres y educativas para cantar y bailar.
-
-YouTube: https://www.youtube.com/@ZukuBumKids</description>
-      <itunes:summary>Tráiler oficial de ZukuBum Kids. Canciones infantiles alegres y educativas para cantar y bailar.
-
-YouTube: https://www.youtube.com/@ZukuBumKids</itunes:summary>
-      <pubDate>Wed, 23 Dec 2026 00:47:22 +0000</pubDate>
-      <guid isPermaLink="false">zukubum-kids-20261223_0047-Bienvenidos_a_ZukuBum_Ki</guid>
-      <enclosure url="https://github.com/HeatoX/zukubum-kids-auto/releases/download/podcast-audio/ep_20261223_0047_Bienvenidos_a_ZukuBum_Kids_Tr_iler_Oficial.mp3" length="327461" type="audio/mpeg"/>
-      <itunes:duration>00:00:22</itunes:duration>
-      <itunes:explicit>false</itunes:explicit>
-      <itunes:episodeType>full</itunes:episodeType>
-      <itunes:image href="https://heatox.github.io/zukubum-kids-auto/cover.jpg"/>
-      <link>https://www.youtube.com/@ZukuBumKids</link>
-    </item>
+    <itunes:category text="Kids &amp; Family"/>
   </channel>
 </rss>
