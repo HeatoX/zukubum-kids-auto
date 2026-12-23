@@ -1,20 +1,29 @@
 {
-  "updated_at": "2026-12-22T01:02:56",
+  "updated_at": "2026-12-23T01:02:27",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 12,
-  "delta_views": 1,
-  "video_count": 11,
+  "total_views": 16,
+  "delta_views": 4,
+  "video_count": 13,
   "top_videos": [
+    {
+      "id": "65skWPZLl1U",
+      "title": "\"A Lavarse los Dientes: Chiqui Chiqui Cha\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-22",
+      "views": 4,
+      "likes": 0,
+      "vpd": 4.0,
+      "score": 7.2
+    },
     {
       "id": "G2B2nvHe1K4",
       "title": "\"El Tren Azul de los Números del 1 al 10\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-19",
       "views": 2,
       "likes": 1,
-      "vpd": 0.7,
-      "score": 5.3
+      "vpd": 0.5,
+      "score": 4.9
     },
     {
       "id": "aVkdMk8UL_0",
@@ -22,35 +31,26 @@
       "published": "2026-12-18",
       "views": 2,
       "likes": 1,
-      "vpd": 0.5,
-      "score": 4.9
+      "vpd": 0.4,
+      "score": 4.7
+    },
+    {
+      "id": "DL9EMfm5jj4",
+      "title": "\"¡Zuku-zuku!, el Baile del Perrito con Botas\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-22",
+      "views": 2,
+      "likes": 0,
+      "vpd": 2.0,
+      "score": 3.6
     },
     {
       "id": "-IXrBIsdK3o",
       "title": "\"Pío Pío y Guau Guau: Los Animales de la Granja\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-21",
-      "views": 1,
+      "views": 3,
       "likes": 0,
-      "vpd": 1.0,
-      "score": 1.8
-    },
-    {
-      "id": "7nshraVVd_0",
-      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-20",
-      "views": 1,
-      "likes": 0,
-      "vpd": 0.5,
-      "score": 0.9
-    },
-    {
-      "id": "sa9CXV8ahK4",
-      "title": "\"Vamos a la Escuela Cantando\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-19",
-      "views": 1,
-      "likes": 0,
-      "vpd": 0.3,
-      "score": 0.5
+      "vpd": 1.5,
+      "score": 2.7
     }
   ],
   "weak_videos": [
@@ -78,17 +78,8 @@
       "published": "2026-12-16",
       "views": 1,
       "likes": 0,
-      "vpd": 0.2,
-      "score": 0.4
-    },
-    {
-      "id": "AXZ1MmilHME",
-      "title": "\"A Dormir con las Estrellitas del Valle\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-18",
-      "views": 1,
-      "likes": 0,
-      "vpd": 0.2,
-      "score": 0.4
+      "vpd": 0.1,
+      "score": 0.2
     },
     {
       "id": "tWHa-HGBNA8",
@@ -96,8 +87,17 @@
       "published": "2026-12-15",
       "views": 2,
       "likes": 0,
-      "vpd": 0.3,
-      "score": 0.5
+      "vpd": 0.2,
+      "score": 0.4
+    },
+    {
+      "id": "gHQnrst7nG4",
+      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-15",
+      "views": 2,
+      "likes": 0,
+      "vpd": 0.2,
+      "score": 0.4
     }
   ],
   "top_tags": [],
@@ -111,33 +111,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"[Título Pegadizo] + Canción Infantil + ZukuBum Kids\"",
-      "\"Aprende [Concepto Educativo] bailando con Zuku, Bumba, Kiki y Lula\"",
-      "\"[Canción/Baile] para Niños: [Acción Principal] en Español\""
+      "\"A Lavarse los [Hábito]: [Ritmo/Baile]\" - ZukuBum Kids",
+      "\"El Tren [Color] de los [Concepto] del [Rango]\" - ZukuBum Kids",
+      "\"¡[Sonido Onomatopeya]!, el Baile de [Personaje] con [Objeto]\" - ZukuBum Kids"
     ],
     "thumbnail_guidelines": [
-      "Uso obligatorio de personajes 3D estilo Pixar (Zuku, Bumba, Kiki o Lula) con expresiones faciales muy exageradas y felices.",
-      "Fondos ultra coloridos de alto contraste (tonos pastel vibrantes) con elementos educativos grandes y legibles.",
-      "Inclusión de un elemento de texto corto y dinámico con tipografía redonda y amigable para atraer la mirada de los padres."
+      "Primeros planos exagerados y expresivos de Zuku, Bumba, Kiki y Lula con ojos grandes tipo Pixar y colores ultra saturados.",
+      "Elementos visuales flotantes gigantes en 3D (números, frutas o cepillos de dientes) que generen curiosidad inmediata en niños.",
+      "Uso de fondos limpios pero de alto contraste (amarillos o azules brillantes) para destacar en pantallas móviles pequeñas."
     ],
     "recommended_hashtags": [
       "#ZukuBumKids",
       "#CancionesInfantiles",
       "#MusicaParaNiños",
       "#AprendeJugando",
-      "#DibujosAnimados"
+      "#DibujosAnimados3D"
     ],
     "topics_to_double_down": [
-      "Números y conteo rítmico con trenes o vehículos animados",
-      "Canciones de motricidad gruesa y baile corporal",
-      "Sonidos de animales de la granja interactivos"
+      "Hábitos de higiene y rutinas diarias (cepillarse, dormir, bañarse) con canciones pegadizas.",
+      "Conceptos preescolares básicos (números, colores y formas) en formato de trenes y vehículos en movimiento.",
+      "Bailes y movimiento corporal interactivo que inviten a los niños a saltar frente a la pantalla."
     ],
     "angles_to_avoid": [
-      "Felicitaciones de cumpleaños genéricas sin valor musical recurrente",
-      "Temas de descanso nocturno sin ganchos visuales claros para los más pequeños"
+      "Videos de felicitaciones de cumpleaños personalizados de baja interacción masiva.",
+      "Duplicar exactamente el mismo título y contenido sin variaciones visuales fuertes en corto tiempo."
     ],
-    "estimated_monetization_date": "Octubre 2027",
-    "estimated_monthly_usd": "$300–$900 USD/mes",
-    "daily_action_summary": "Optimización de títulos con ganchos musicales y personajes 3D para potenciar la retención infantil."
+    "estimated_monetization_date": "Dic 2028 – Feb 2029",
+    "estimated_monthly_usd": "$120 – $300 USD/mes",
+    "daily_action_summary": "Optimicé los títulos con ganchos rítmicos y estructuré miniaturas 3D de alta retención para YouTube Kids."
   }
 }
