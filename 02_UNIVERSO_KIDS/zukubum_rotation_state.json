@@ -11,7 +11,8 @@
     "A Lavarse los Dientes: Chiqui Chiqui Cha",
     "Los Días de la Semana con ZukuBum",
     "¡Zuku-zuku!, el Baile del Perrito con Botas",
-    "Estrellita de Algodón"
+    "Estrellita de Algodón",
+    "El Patito Lula Va al Agua"
   ],
   "history": [
     {
@@ -85,6 +86,12 @@
       "mode": "cancion",
       "titulo": "Estrellita de Algodón",
       "youtube": "https://youtu.be/RpWa6U32G5Y"
+    },
+    {
+      "date": "2026-12-23T15:48:21",
+      "mode": "short",
+      "titulo": "El Patito Lula Va al Agua",
+      "youtube": "https://youtu.be/2On5scDssJc"
     }
   ],
   "analytics_insights": {
