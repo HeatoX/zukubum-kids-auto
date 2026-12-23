@@ -10,7 +10,8 @@
     "Pío Pío y Guau Guau: Los Animales de la Granja",
     "A Lavarse los Dientes: Chiqui Chiqui Cha",
     "Los Días de la Semana con ZukuBum",
-    "¡Zuku-zuku!, el Baile del Perrito con Botas"
+    "¡Zuku-zuku!, el Baile del Perrito con Botas",
+    "Estrellita de Algodón"
   ],
   "history": [
     {
@@ -78,6 +79,12 @@
       "mode": "short",
       "titulo": "¡Zuku-zuku!, el Baile del Perrito con Botas",
       "youtube": "https://youtu.be/DL9EMfm5jj4"
+    },
+    {
+      "date": "2026-12-23T14:49:14",
+      "mode": "cancion",
+      "titulo": "Estrellita de Algodón",
+      "youtube": "https://youtu.be/RpWa6U32G5Y"
     }
   ],
   "analytics_insights": {
