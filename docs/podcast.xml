@@ -6,7 +6,7 @@
     <description>Canciones alegres, educativas y rondas musicales infantiles para cantar, bailar y aprender jugando con Zuku, Bumba, Kiki y Lula.</description>
     <language>es</language>
     <copyright>© 2026 ZukuBum Kids</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 00:41:27 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:47:22 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/zukubum-kids-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>ZukuBum Kids</itunes:author>
     <itunes:summary>Canciones alegres, educativas y rondas musicales infantiles para cantar, bailar y aprender jugando con Zuku, Bumba, Kiki y Lula.</itunes:summary>
@@ -25,5 +25,22 @@
     <itunes:category text="Kids &amp; Family">
       <itunes:category text="Stories for Kids"/>
     </itunes:category>
+    <item>
+      <title>¡Bienvenidos a ZukuBum Kids! — Tráiler Oficial</title>
+      <description>Tráiler oficial de ZukuBum Kids. Canciones infantiles alegres y educativas para cantar y bailar.
+
+YouTube: https://www.youtube.com/@ZukuBumKids</description>
+      <itunes:summary>Tráiler oficial de ZukuBum Kids. Canciones infantiles alegres y educativas para cantar y bailar.
+
+YouTube: https://www.youtube.com/@ZukuBumKids</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 00:47:22 +0000</pubDate>
+      <guid isPermaLink="false">zukubum-kids-20261223_0047-Bienvenidos_a_ZukuBum_Ki</guid>
+      <enclosure url="https://github.com/HeatoX/zukubum-kids-auto/releases/download/podcast-audio/ep_20261223_0047_Bienvenidos_a_ZukuBum_Kids_Tr_iler_Oficial.mp3" length="327461" type="audio/mpeg"/>
+      <itunes:duration>00:00:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://heatox.github.io/zukubum-kids-auto/cover.jpg"/>
+      <link>https://www.youtube.com/@ZukuBumKids</link>
+    </item>
   </channel>
 </rss>

@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "guid": "zukubum-kids-20261223_0047-Bienvenidos_a_ZukuBum_Ki",
+    "title": "¡Bienvenidos a ZukuBum Kids! — Tráiler Oficial",
+    "description": "Tráiler oficial de ZukuBum Kids. Canciones infantiles alegres y educativas para cantar y bailar.\n\nYouTube: https://www.youtube.com/@ZukuBumKids",
+    "pub_date": "Wed, 23 Dec 2026 00:47:22 +0000",
+    "audio_url": "https://github.com/HeatoX/zukubum-kids-auto/releases/download/podcast-audio/ep_20261223_0047_Bienvenidos_a_ZukuBum_Kids_Tr_iler_Oficial.mp3",
+    "byte_size": 327461,
+    "duration_hms": "00:00:22",
+    "youtube_url": "https://www.youtube.com/@ZukuBumKids"
+  }
+]
