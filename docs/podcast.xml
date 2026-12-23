@@ -6,7 +6,7 @@
     <description>Canciones alegres, educativas y rondas musicales infantiles para cantar, bailar y aprender jugando con Zuku, Bumba, Kiki y Lula.</description>
     <language>es</language>
     <copyright>© 2026 ZukuBum Kids</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 00:47:22 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 02:55:23 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/zukubum-kids-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>ZukuBum Kids</itunes:author>
     <itunes:summary>Canciones alegres, educativas y rondas musicales infantiles para cantar, bailar y aprender jugando con Zuku, Bumba, Kiki y Lula.</itunes:summary>
@@ -25,6 +25,23 @@
     <itunes:category text="Kids &amp; Family">
       <itunes:category text="Stories for Kids"/>
     </itunes:category>
+    <item>
+      <title>El Baile de Zuku el Dinobebé | Canciones Infantiles ZukuBum Kids</title>
+      <description>¡Canta, salta y baila junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala en Isla Melodía!
+
+YouTube: https://www.youtube.com/@ZukuBumKids</description>
+      <itunes:summary>¡Canta, salta y baila junto a Zuku el Dinobebé, Bumba la Elefantita, Kiki el Monito y Lula la Koala en Isla Melodía!
+
+YouTube: https://www.youtube.com/@ZukuBumKids</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 02:55:22 +0000</pubDate>
+      <guid isPermaLink="false">zukubum-kids-backfill-el-baile-de-zuku</guid>
+      <enclosure url="https://github.com/HeatoX/zukubum-kids-auto/releases/download/podcast-audio/zukubum_El_Baile_de_Zuku.mp3" length="1639032" type="audio/mpeg"/>
+      <itunes:duration>00:01:42</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://heatox.github.io/zukubum-kids-auto/cover.jpg"/>
+      <link>https://www.youtube.com/@ZukuBumKids</link>
+    </item>
     <item>
       <title>¡Bienvenidos a ZukuBum Kids! — Tráiler Oficial</title>
       <description>Tráiler oficial de ZukuBum Kids. Canciones infantiles alegres y educativas para cantar y bailar.
