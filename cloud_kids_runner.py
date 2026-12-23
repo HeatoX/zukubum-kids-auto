@@ -419,6 +419,26 @@ def main() -> None:
             logger.info("🚀 Publicado en YouTube Kids: %s", yt_url)
 
     _notify_telegram(out_video, title_yt, yt_url)
+    if args.mode == "cancion":
+        try:
+            from music_release_packager import publish_music_release_pack
+            publish_music_release_pack(
+                root_dir=ROOT,
+                source_media=out_video,
+                title=pick["titulo"],
+                artist="ZukuBum Kids",
+                genre="Children's Music",
+                secondary_genre="Latin",
+                language="Spanish",
+                instrumental=False,
+                bpm=int(pick.get("bpm", 126)),
+                cover_source=out_thumb if (out_thumb and out_thumb.is_file()) else None,
+                fallback_logo=ROOT / "LOGO_CANAL_YOUTUBE_ORIGINAL.jpg",
+                github_repo="HeatoX/zukubum-kids-auto",
+                max_duration_sec=0,
+            )
+        except Exception as _me:
+            logger.warning("Music release pack hook skipped: %s", _me)
 
     state.setdefault("used_titles", []).append(pick["titulo"])
     state.setdefault("history", []).append({
