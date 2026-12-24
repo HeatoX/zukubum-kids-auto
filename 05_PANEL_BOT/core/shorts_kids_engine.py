@@ -766,7 +766,30 @@ def _generar_imagen_916(prompt_en, out_jpg, seed):
     except Exception:
         pass
 
-    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_en[:580])}?width=576&height=1088&seed={seed}&nologo=true"
+    # Respaldo ZeroGPU Pixar 3D #2 (FLUX.1-dev) antes de tocar Pollinations
+    try:
+        res, _ = hf_pool.ejecutar_zerogpu(
+            "black-forest-labs/FLUX.1-dev",
+            lambda cli: cli.predict(prompt=prompt_en[:1200], seed=seed, randomize_seed=False, width=768, height=1344, guidance_scale=3.5, num_inference_steps=18, api_name="/infer"),
+            max_intentos=4,
+        )
+        raw_p = _extraer_archivo(res)
+        if raw_p and Path(str(raw_p)).exists():
+            tmp_jpg = out_jpg.with_suffix(".conv.jpg")
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw_p),
+                 "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                 "-frames:v", "1", "-q:v", "2", str(tmp_jpg)],
+                check=True
+            )
+            if tmp_jpg.exists() and tmp_jpg.stat().st_size > 10000:
+                D.safe_replace(tmp_jpg, out_jpg)
+                return out_jpg
+            tmp_jpg.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt_en[:580])}?width=768&height=1344&seed={seed}&nologo=true"
     tmp_r = out_jpg.with_suffix(".raw")
     for i in range(3):
         try:

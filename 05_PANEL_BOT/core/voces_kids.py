@@ -107,15 +107,7 @@ async def _edge_tts(texto, v, out):
                     return
             except Exception as e:
                 last_err = e
-    # Respaldo de emergencia si Microsoft Edge-TTS bloquea temporalmente la IP del runner: gTTS -> tono suave
-    try:
-        from gtts import gTTS  # type: ignore
-        gTTS(text=clean, lang="es", tld="com.mx").save(str(out))
-        if Path(out).is_file() and Path(out).stat().st_size > 500:
-            return
-    except Exception:
-        pass
-    raise last_err or RuntimeError("No se pudo sintetizar audio en _edge_tts")
+    raise last_err or RuntimeError("No se pudo sintetizar audio en _edge_tts (gTTS robótico bloqueado)")
 
 
 def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
@@ -140,68 +132,71 @@ def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
     # Margen realista para prosodia expresiva infantil (~0.78s/palabra + 1.8s) sin aceptar alucinaciones largas
     max_dur_esperada = max(3.2, n_palabras * 0.78 + 1.8)
     import time as _t
-    for tts_mod in GEMINI_TTS_MODELS:
-        for key in keys:
-            raw_tmp = None
-            try:
-                client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
-                resp = client.models.generate_content(
-                    model=tts_mod,
-                    contents=instruccion,
-                    config=types.GenerateContentConfig(
-                        response_modalities=["AUDIO"],
-                        speech_config=types.SpeechConfig(
-                            voice_config=types.VoiceConfig(
-                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=gemini_voice or "Aoede")
-                            )
+    for ronda in range(2):
+        for tts_mod in GEMINI_TTS_MODELS:
+            for key in keys:
+                raw_tmp = None
+                try:
+                    client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
+                    resp = client.models.generate_content(
+                        model=tts_mod,
+                        contents=instruccion,
+                        config=types.GenerateContentConfig(
+                            response_modalities=["AUDIO"],
+                            speech_config=types.SpeechConfig(
+                                voice_config=types.VoiceConfig(
+                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=gemini_voice or "Aoede")
+                                )
+                            ),
                         ),
-                    ),
-                )
-                inl = resp.candidates[0].content.parts[0].inline_data
-                audio_bytes = inl.data
-                mime = str(getattr(inl, "mime_type", "") or "").lower()
-                if not audio_bytes or len(audio_bytes) <= 2000:
-                    continue
+                    )
+                    inl = resp.candidates[0].content.parts[0].inline_data
+                    audio_bytes = inl.data
+                    mime = str(getattr(inl, "mime_type", "") or "").lower()
+                    if not audio_bytes or len(audio_bytes) <= 2000:
+                        continue
 
-                es_contenedor = (
-                    audio_bytes[:4] in (b"RIFF", b"OggS", b"ID3\x03", b"ID3\x04", b"\xff\xfb", b"\xff\xf3")
-                    or any(fmt in mime for fmt in ("wav", "mpeg", "mp3", "ogg", "flac"))
-                )
-                conv_tmp = Path(out_mp3).with_suffix(".gtts.conv.mp3")
-                if es_contenedor:
-                    raw_tmp = Path(out_mp3).with_suffix(".gtts.wav")
-                    raw_tmp.write_bytes(audio_bytes)
-                    subprocess.run(
-                        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw_tmp),
-                         "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(conv_tmp)],
-                        check=True
+                    es_contenedor = (
+                        audio_bytes[:4] in (b"RIFF", b"OggS", b"ID3\x03", b"ID3\x04", b"\xff\xfb", b"\xff\xf3")
+                        or any(fmt in mime for fmt in ("wav", "mpeg", "mp3", "ogg", "flac"))
                     )
-                else:
-                    m_rate = re.search(r"rate=(\d+)", mime)
-                    sr = m_rate.group(1) if m_rate else "24000"
-                    raw_tmp = Path(out_mp3).with_suffix(".gtts.pcm")
-                    raw_tmp.write_bytes(audio_bytes)
-                    subprocess.run(
-                        ["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", str(raw_tmp),
-                         "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(conv_tmp)],
-                        check=True
-                    )
-                raw_tmp.unlink(missing_ok=True)
-                if conv_tmp.exists() and conv_tmp.stat().st_size > 2000:
-                    d_gen = duracion(conv_tmp)
-                    if 0.35 <= d_gen <= max_dur_esperada:
-                        D.safe_replace(conv_tmp, out_mp3)
-                        return tts_mod
-                conv_tmp.unlink(missing_ok=True)
-            except Exception as e:
-                if raw_tmp:
+                    conv_tmp = Path(out_mp3).with_suffix(".gtts.conv.mp3")
+                    if es_contenedor:
+                        raw_tmp = Path(out_mp3).with_suffix(".gtts.wav")
+                        raw_tmp.write_bytes(audio_bytes)
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw_tmp),
+                             "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(conv_tmp)],
+                            check=True
+                        )
+                    else:
+                        m_rate = re.search(r"rate=(\d+)", mime)
+                        sr = m_rate.group(1) if m_rate else "24000"
+                        raw_tmp = Path(out_mp3).with_suffix(".gtts.pcm")
+                        raw_tmp.write_bytes(audio_bytes)
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", str(raw_tmp),
+                             "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(conv_tmp)],
+                            check=True
+                        )
                     raw_tmp.unlink(missing_ok=True)
-                if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                    _t.sleep(1.2)
+                    if conv_tmp.exists() and conv_tmp.stat().st_size > 2000:
+                        d_gen = duracion(conv_tmp)
+                        if 0.35 <= d_gen <= max_dur_esperada:
+                            D.safe_replace(conv_tmp, out_mp3)
+                            return tts_mod
+                    conv_tmp.unlink(missing_ok=True)
+                except Exception as e:
+                    if raw_tmp:
+                        raw_tmp.unlink(missing_ok=True)
+                    if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                        _t.sleep(1.5)
+                        continue
+                    if "404" in str(e) or "503" in str(e):
+                        break
                     continue
-                if "404" in str(e) or "503" in str(e):
-                    break
-                continue
+        if ronda == 0:
+            _t.sleep(4.0)
     return False
 
 
