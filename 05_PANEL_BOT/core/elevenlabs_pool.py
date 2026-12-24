@@ -156,7 +156,7 @@ def obtener_gemini_keys():
     with _LOCK:
         data = cargar_pool()
         keys = list(data.get("gemini_keys", []))
-        for env_name in ("GEMINI_API_KEY", "GEMINI_BACKUP_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2"):
+        for env_name in ("GEMINI_API_KEY", "GEMINI_API_KEY_1", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_BACKUP_KEY"):
             ek = (os.environ.get(env_name) or "").strip()
             if ek and ek not in keys:
                 keys.insert(0, ek)

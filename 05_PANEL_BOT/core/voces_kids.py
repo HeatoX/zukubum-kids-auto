@@ -26,19 +26,19 @@ EMOCIONES_EL = {
     "dudoso":      (+0.02, +0.04, 0.96, 0.6, 0.38),
 }
 
-# Ajustes Edge-TTS de respaldo: (delta rate %, delta pitch Hz, volumen dB, pausa s)
+# Ajustes Edge-TTS de respaldo natural (NUNCA subir pitch > +2Hz para evitar voz robótica/metálica)
 EMOCIONES_EDGE = {
-    "celebracion": (+8,  +10, 2.2, 0.22),
-    "euforica":    (+10, +12, 2.4, 0.20),
-    "entusiasta":  (+6,  +6,  1.5, 0.32),
-    "feliz":       (+5,  +5,  1.5, 0.30),
-    "divertida":   (+8,  +8,  1.8, 0.28),
-    "interactiva": (-2,  +5,  1.2, 0.72),
-    "curiosa":     (-2,  +6,  1.0, 0.65),
-    "dulce":       (-3,  +4,  0.8, 0.34),
-    "tierna":      (-5,  +2,  0.6, 0.38),
-    "sabio":       (-8,  -2,  1.0, 0.42),
-    "dudoso":      (-8,  +2,  0.5, 0.45),
+    "celebracion": (+4,  +2, 1.8, 0.22),
+    "euforica":    (+5,  +2, 2.0, 0.20),
+    "entusiasta":  (+3,  +1, 1.2, 0.32),
+    "feliz":       (+2,  +1, 1.2, 0.30),
+    "divertida":   (+4,  +2, 1.4, 0.28),
+    "interactiva": (-2,  +0, 1.0, 0.72),
+    "curiosa":     (-2,  +1, 1.0, 0.65),
+    "dulce":       (-3,  +0, 0.8, 0.34),
+    "tierna":      (-4,  +0, 0.6, 0.38),
+    "sabio":       (-6,  -2, 1.0, 0.42),
+    "dudoso":      (-5,  +0, 0.5, 0.45),
 }
 
 # Pulido acústico infantil luminoso (claridad vocal cristalina y micro-fade de 15ms sin pop inicial)
@@ -129,18 +129,19 @@ def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
     except Exception:
         return False
 
-    # Frases muy cortas (<5 palabras) hacen que Gemini TTS alucine diálogo extra al final; usar Edge-TTS determinista
+    # Permitir Gemini Human TTS desde 3 palabras (evita mezclar voz robótica en exclamaciones cortas)
     n_palabras = len(str(texto or "").split())
-    if n_palabras < 5:
+    if n_palabras < 3:
         return False
     instruccion = (
-        f"Habla con voz femenina juvenil, súper alegre, cariñosa y llena de emoción estilo Disney Junior para niños pequeños (emoción: {emocion}). "
-        f"Lee únicamente esta frase exacta, sin agregar palabras extra:\n{texto}"
+        f"Habla con voz humana juvenil súper cálida, expresiva, natural y alegre estilo Disney Junior para niños pequeños (emoción: {emocion}). "
+        f"Lee únicamente esta frase exacta, sin agregar palabras ni saludos extra:\n{texto}"
     )
-    # Límite estricto anti-alucinación (~0.52s por palabra + 1.1s margen): rechaza cualquier frase inventada extra
-    max_dur_esperada = max(2.2, n_palabras * 0.52 + 1.1)
+    # Margen realista para prosodia expresiva infantil (~0.78s/palabra + 1.8s) sin aceptar alucinaciones largas
+    max_dur_esperada = max(3.2, n_palabras * 0.78 + 1.8)
+    import time as _t
     for tts_mod in GEMINI_TTS_MODELS:
-        for key in keys[:2]:
+        for key in keys:
             raw_tmp = None
             try:
                 client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
@@ -195,6 +196,9 @@ def _gemini_human_tts(texto, gemini_voice, emocion, out_mp3):
             except Exception as e:
                 if raw_tmp:
                     raw_tmp.unlink(missing_ok=True)
+                if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                    _t.sleep(1.2)
+                    continue
                 if "404" in str(e) or "503" in str(e):
                     break
                 continue

@@ -747,8 +747,8 @@ def _generar_imagen_916(prompt_en, out_jpg, seed):
     try:
         res, _ = hf_pool.ejecutar_zerogpu(
             SPACE_FLUX,
-            lambda cli: cli.predict(prompt=prompt_en[:1100], seed=seed, randomize_seed=False, width=576, height=1024, num_inference_steps=4, api_name="/infer"),
-            max_intentos=4,
+            lambda cli: cli.predict(prompt=prompt_en[:1200], seed=seed, randomize_seed=False, width=768, height=1344, num_inference_steps=8, api_name="/infer"),
+            max_intentos=6,
         )
         raw_p = _extraer_archivo(res)
         if raw_p and Path(str(raw_p)).exists():
@@ -1901,14 +1901,15 @@ def producir_short_kids_independiente(
             "magical sparkling celebration shot with confetti and stars",
         ]
         cam_tok = _cam_angles[idx % len(_cam_angles)]
-        # IMPORTANTE: la escena específica del corte va PRIMERO para que nunca se trunque ni se repita entre videos
+        # Calidad cine 3D Pixar genuina (sin recortar rasgos del personaje ni shaders RenderMan/Octane)
         pr_full = ", ".join(x for x in [
+            "Disney Pixar 3D theatrical animated feature film still, ultra-detailed RenderMan CGI, subsurface scattering, soft volumetric sunny lighting, glossy expressive big 3D eyes, rich tactile 3D fur and smooth rounded toy-like geometry",
             sh.get("prompt_916", "colorful playful 3D Pixar kids adventure scene"),
             cam_tok,
-            chars_desc[:220],
+            chars_desc[:420],
             boca_tok,
-            tok_pos[:180],
-            "vertical 9:16 framing, vibrant Pixar 3D render, no text",
+            tok_pos[:260],
+            "vertical 9:16 cinema composition, vibrant saturated colors, shallow depth of field, masterpiece 8K 3D render, no text, no watermark, not 2D flat",
         ] if x)
 
         topic_seed = int(hashlib.md5(f"{titulo_tema}|{idx}|{time.time_ns()}".encode("utf-8", errors="ignore")).hexdigest()[:8], 16) % 900000
