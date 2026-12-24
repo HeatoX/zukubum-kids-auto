@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-23T01:02:27",
+  "updated_at": "2026-12-24T01:02:27",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 16,
-  "delta_views": 4,
-  "video_count": 13,
+  "total_views": 22,
+  "delta_views": 6,
+  "video_count": 15,
   "top_videos": [
     {
-      "id": "65skWPZLl1U",
-      "title": "\"A Lavarse los Dientes: Chiqui Chiqui Cha\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-22",
-      "views": 4,
-      "likes": 0,
-      "vpd": 4.0,
-      "score": 7.2
+      "id": "RpWa6U32G5Y",
+      "title": "\"Estrellita de Algodón\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-23",
+      "views": 1,
+      "likes": 1,
+      "vpd": 1.0,
+      "score": 5.8
     },
     {
       "id": "G2B2nvHe1K4",
@@ -22,8 +22,8 @@
       "published": "2026-12-19",
       "views": 2,
       "likes": 1,
-      "vpd": 0.5,
-      "score": 4.9
+      "vpd": 0.4,
+      "score": 4.7
     },
     {
       "id": "aVkdMk8UL_0",
@@ -31,26 +31,26 @@
       "published": "2026-12-18",
       "views": 2,
       "likes": 1,
-      "vpd": 0.4,
-      "score": 4.7
+      "vpd": 0.3,
+      "score": 4.5
     },
     {
-      "id": "DL9EMfm5jj4",
-      "title": "\"¡Zuku-zuku!, el Baile del Perrito con Botas\" - ZukuBum Kids | ZukuBum TV",
+      "id": "65skWPZLl1U",
+      "title": "\"A Lavarse los Dientes: Chiqui Chiqui Cha\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-22",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "vpd": 2.0,
       "score": 3.6
     },
     {
-      "id": "-IXrBIsdK3o",
-      "title": "\"Pío Pío y Guau Guau: Los Animales de la Granja\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-21",
-      "views": 3,
+      "id": "2On5scDssJc",
+      "title": "\"El Patito Lula Va al Agua\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-23",
+      "views": 1,
       "likes": 0,
-      "vpd": 1.5,
-      "score": 2.7
+      "vpd": 1.0,
+      "score": 1.8
     }
   ],
   "weak_videos": [
@@ -110,34 +110,7 @@
     "subs_gained_28d": null
   },
   "ai_recommendations": {
-    "winning_title_formulas": [
-      "\"A Lavarse los [Hábito]: [Ritmo/Baile]\" - ZukuBum Kids",
-      "\"El Tren [Color] de los [Concepto] del [Rango]\" - ZukuBum Kids",
-      "\"¡[Sonido Onomatopeya]!, el Baile de [Personaje] con [Objeto]\" - ZukuBum Kids"
-    ],
-    "thumbnail_guidelines": [
-      "Primeros planos exagerados y expresivos de Zuku, Bumba, Kiki y Lula con ojos grandes tipo Pixar y colores ultra saturados.",
-      "Elementos visuales flotantes gigantes en 3D (números, frutas o cepillos de dientes) que generen curiosidad inmediata en niños.",
-      "Uso de fondos limpios pero de alto contraste (amarillos o azules brillantes) para destacar en pantallas móviles pequeñas."
-    ],
-    "recommended_hashtags": [
-      "#ZukuBumKids",
-      "#CancionesInfantiles",
-      "#MusicaParaNiños",
-      "#AprendeJugando",
-      "#DibujosAnimados3D"
-    ],
-    "topics_to_double_down": [
-      "Hábitos de higiene y rutinas diarias (cepillarse, dormir, bañarse) con canciones pegadizas.",
-      "Conceptos preescolares básicos (números, colores y formas) en formato de trenes y vehículos en movimiento.",
-      "Bailes y movimiento corporal interactivo que inviten a los niños a saltar frente a la pantalla."
-    ],
-    "angles_to_avoid": [
-      "Videos de felicitaciones de cumpleaños personalizados de baja interacción masiva.",
-      "Duplicar exactamente el mismo título y contenido sin variaciones visuales fuertes en corto tiempo."
-    ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
-    "estimated_monthly_usd": "$120 – $300 USD/mes",
-    "daily_action_summary": "Optimicé los títulos con ganchos rítmicos y estructuré miniaturas 3D de alta retención para YouTube Kids."
+    "estimated_monthly_usd": "$120 – $300 USD/mes"
   }
 }
