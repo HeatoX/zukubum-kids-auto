@@ -13,7 +13,8 @@
     "¡Zuku-zuku!, el Baile del Perrito con Botas",
     "Estrellita de Algodón",
     "El Patito Lula Va al Agua",
-    "Respiro Como el Osito Kiki"
+    "Respiro Como el Osito Kiki",
+    "¡Jupa-jupa-já!, el Pingüino con Sandía"
   ],
   "history": [
     {
@@ -99,6 +100,12 @@
       "mode": "short",
       "titulo": "Respiro Como el Osito Kiki",
       "youtube": "https://youtu.be/YM5NyFf8V0I"
+    },
+    {
+      "date": "2026-12-25T15:56:32",
+      "mode": "short",
+      "titulo": "¡Jupa-jupa-já!, el Pingüino con Sandía",
+      "youtube": "https://youtu.be/Mg1sB-eCy6M"
     }
   ],
   "analytics_insights": {
