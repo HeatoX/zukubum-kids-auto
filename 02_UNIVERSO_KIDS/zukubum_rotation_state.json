@@ -14,7 +14,8 @@
     "Estrellita de Algodón",
     "El Patito Lula Va al Agua",
     "Respiro Como el Osito Kiki",
-    "¡Jupa-jupa-já!, el Pingüino con Sandía"
+    "¡Jupa-jupa-já!, el Pingüino con Sandía",
+    "Arcoíris de Frutas Ricas"
   ],
   "history": [
     {
@@ -106,6 +107,12 @@
       "mode": "short",
       "titulo": "¡Jupa-jupa-já!, el Pingüino con Sandía",
       "youtube": "https://youtu.be/Mg1sB-eCy6M"
+    },
+    {
+      "date": "2026-12-26T14:53:51",
+      "mode": "cancion",
+      "titulo": "Arcoíris de Frutas Ricas",
+      "youtube": "https://youtu.be/aov-_MEf6aI"
     }
   ],
   "analytics_insights": {
