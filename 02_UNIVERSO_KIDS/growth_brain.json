@@ -1,20 +1,29 @@
 {
-  "updated_at": "2026-12-25T01:03:11",
+  "updated_at": "2026-12-26T01:08:00",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 24,
-  "delta_views": 2,
-  "video_count": 16,
+  "total_views": 40,
+  "delta_views": 16,
+  "video_count": 17,
   "top_videos": [
+    {
+      "id": "Mg1sB-eCy6M",
+      "title": "\"¡Jupa-jupa-já!, el Pingüino con Sandía\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-25",
+      "views": 3,
+      "likes": 0,
+      "vpd": 3.0,
+      "score": 5.4
+    },
     {
       "id": "YM5NyFf8V0I",
       "title": "\"Respiro Como el Osito Kiki\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-24",
       "views": 5,
       "likes": 0,
-      "vpd": 5.0,
-      "score": 9.0
+      "vpd": 2.5,
+      "score": 4.5
     },
     {
       "id": "RpWa6U32G5Y",
@@ -22,8 +31,8 @@
       "published": "2026-12-23",
       "views": 1,
       "likes": 1,
-      "vpd": 0.5,
-      "score": 4.9
+      "vpd": 0.3,
+      "score": 4.5
     },
     {
       "id": "G2B2nvHe1K4",
@@ -40,17 +49,8 @@
       "published": "2026-12-18",
       "views": 2,
       "likes": 1,
-      "vpd": 0.3,
-      "score": 4.5
-    },
-    {
-      "id": "65skWPZLl1U",
-      "title": "\"A Lavarse los Dientes: Chiqui Chiqui Cha\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-22",
-      "views": 6,
-      "likes": 0,
-      "vpd": 2.0,
-      "score": 3.6
+      "vpd": 0.2,
+      "score": 4.4
     }
   ],
   "weak_videos": [
@@ -111,33 +111,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"[Acción o Hábito Cotidiano] con [Personaje]: [Frase Rítmica / Onomatopeya]\" - Canciones Infantiles",
-      "\"El Tren / Aventura de [Concepto Educativo: Números/Letras]\" - Canción para Niños ZukuBum Kids",
-      "\"[Emoción o Rutina de Calma / Sueño] con el [Animal / Personaje]\" - Música Relajante Infantil"
+      "\"¡[Acción Divertida/Baile] con [Personaje]!\" - Canciones Infantiles ZukuBum",
+      "\"Aprende los [Números/Colores] con [Personaje] y el Tren Mágico\"",
+      "\"Rutina de [Calma/Sueño] con el Osito [Personaje] | ZukuBum Kids\""
     ],
     "thumbnail_guidelines": [
-      "Primer plano de expresión facial 3D Pixar de Kiki o Lula con ojos grandes y brillantes mirando directamente al espectador.",
-      "Paleta de alto contraste con colores primarios saturados (amarillo, azul cielo, rojo) y fondo simple desenfocado sin saturación visual.",
-      "Cero texto pequeño o recargado: máximo 2 palabras de alto contraste con borde blanco estilo sticker 3D (ej. '¡A DORMIR!' o '1 AL 10')."
+      "Primer plano de Zuku, Bumba, Kiki o Lula con expresiones faciales exageradas y ojos grandes estilo Pixar.",
+      "Colores de fondo ultra saturados y contrastantes (magenta, amarillo brillante o azul cian) para destacar en pantallas móviles.",
+      "Elementos visuales grandes y sencillos relacionados con el título (sandías, estrellas o números flotantes)."
     ],
     "recommended_hashtags": [
       "#ZukuBumKids",
       "#CancionesInfantiles",
-      "#YouTubeKids",
       "#MusicaParaNiños",
-      "#AprenderCantando"
+      "#Animacion3D",
+      "#AprenderJugando"
     ],
     "topics_to_double_down": [
-      "Rutinas de autocuidado y mindfulness para niños pequeños (respiración guiada con Kiki y cepillado de dientes).",
-      "Vehículos interactivos asociados al aprendizaje temprano (trenes de números y medios de transporte cantados).",
-      "Canciones de cuna y nanas 3D con melodías suaves y estrellas para la rutina nocturna."
+      "Canciones interactivas de movimiento y baile corporal con Zuku",
+      "Videos educativos de conteo y números con el tren 3D",
+      "Canciones de relajación y respiración guiada con el Osito Kiki"
     ],
     "angles_to_avoid": [
-      "Títulos genéricos de felicitación sin valor musical o educativo continuo (ej. saludos simples de cumpleaños).",
-      "Canciones abstractas de colores o frutas sin una narrativa o juego de personajes claro que enganche a los más pequeños."
+      "Videos de felicitaciones de cumpleaños genéricos con baja retención",
+      "Títulos demasiado largos y complejos que no atraigan la atención visual rápida de los padres"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$120 – $300 USD/mes",
-    "daily_action_summary": "Optimizados metadatos con foco en rutinas clave (dientes/respiración) y estandarizada miniatura 3D de Kiki con alto contraste."
+    "daily_action_summary": "Optimización de títulos con personajes principales y miniaturas 3D de alto contraste para potenciar el CTR infantil."
   }
 }
