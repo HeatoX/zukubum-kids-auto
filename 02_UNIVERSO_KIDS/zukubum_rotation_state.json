@@ -16,7 +16,8 @@
     "Respiro Como el Osito Kiki",
     "¡Jupa-jupa-já!, el Pingüino con Sandía",
     "Arcoíris de Frutas Ricas",
-    "En la Granja de Mi Tío"
+    "En la Granja de Mi Tío",
+    "¡Estatua! El Juego de Congelarse"
   ],
   "history": [
     {
@@ -120,6 +121,12 @@
       "mode": "short",
       "titulo": "En la Granja de Mi Tío",
       "youtube": "https://youtu.be/PXcpA27F-us"
+    },
+    {
+      "date": "2026-12-27T15:44:57",
+      "mode": "short",
+      "titulo": "¡Estatua! El Juego de Congelarse",
+      "youtube": "https://youtu.be/fadmY8MKfr0"
     }
   ],
   "analytics_insights": {
