@@ -1,29 +1,38 @@
 {
-  "updated_at": "2026-12-26T01:08:00",
+  "updated_at": "2026-12-27T01:06:56",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 40,
-  "delta_views": 16,
-  "video_count": 17,
+  "total_views": 70,
+  "delta_views": 30,
+  "video_count": 19,
   "top_videos": [
+    {
+      "id": "PXcpA27F-us",
+      "title": "\"En la Granja de Mi Tío\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-26",
+      "views": 11,
+      "likes": 0,
+      "vpd": 11.0,
+      "score": 19.8
+    },
+    {
+      "id": "2On5scDssJc",
+      "title": "\"El Patito Lula Va al Agua\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-23",
+      "views": 22,
+      "likes": 0,
+      "vpd": 5.5,
+      "score": 9.9
+    },
     {
       "id": "Mg1sB-eCy6M",
       "title": "\"¡Jupa-jupa-já!, el Pingüino con Sandía\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-25",
-      "views": 3,
+      "views": 9,
       "likes": 0,
-      "vpd": 3.0,
-      "score": 5.4
-    },
-    {
-      "id": "YM5NyFf8V0I",
-      "title": "\"Respiro Como el Osito Kiki\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-24",
-      "views": 5,
-      "likes": 0,
-      "vpd": 2.5,
-      "score": 4.5
+      "vpd": 4.5,
+      "score": 8.1
     },
     {
       "id": "RpWa6U32G5Y",
@@ -31,22 +40,13 @@
       "published": "2026-12-23",
       "views": 1,
       "likes": 1,
-      "vpd": 0.3,
-      "score": 4.5
+      "vpd": 0.2,
+      "score": 4.4
     },
     {
       "id": "G2B2nvHe1K4",
       "title": "\"El Tren Azul de los Números del 1 al 10\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-19",
-      "views": 2,
-      "likes": 1,
-      "vpd": 0.3,
-      "score": 4.5
-    },
-    {
-      "id": "aVkdMk8UL_0",
-      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-18",
       "views": 2,
       "likes": 1,
       "vpd": 0.2,
@@ -91,16 +91,25 @@
       "score": 0.2
     },
     {
-      "id": "tWHa-HGBNA8",
-      "title": "ZukuBum te felicita por tu Cumpleaños",
-      "published": "2026-12-15",
-      "views": 2,
+      "id": "7nshraVVd_0",
+      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-20",
+      "views": 1,
       "likes": 0,
-      "vpd": 0.2,
-      "score": 0.4
+      "vpd": 0.1,
+      "score": 0.2
     }
   ],
-  "top_tags": [],
+  "top_tags": [
+    "youtube kids español",
+    "zukubum kids",
+    "aprender jugando",
+    "baile para niños",
+    "canciones infantiles",
+    "canciones para bailar niños",
+    "cuentos infantiles",
+    "dibujos animados 3d"
+  ],
   "analytics_v2": {
     "available": false,
     "countries": [],
@@ -111,33 +120,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"¡[Acción Divertida/Baile] con [Personaje]!\" - Canciones Infantiles ZukuBum",
-      "\"Aprende los [Números/Colores] con [Personaje] y el Tren Mágico\"",
-      "\"Rutina de [Calma/Sueño] con el Osito [Personaje] | ZukuBum Kids\""
+      "\"[Canción Clásica o Animal Popular] + [Nombre del Personaje 3D]\" - ZukuBum Kids | Canciones Infantiles",
+      "\"[Onomatopeya / Estribillo Pegadizo] + [Aventura del Animal / Personaje]\" - Canción Infantil 3D",
+      "\"[Acción Divertida de Lula / Zuku] en [Lugar Cotidiano: Granja / Agua / Selva]\" | ZukuBum Kids"
     ],
     "thumbnail_guidelines": [
-      "Primer plano de Zuku, Bumba, Kiki o Lula con expresiones faciales exageradas y ojos grandes estilo Pixar.",
-      "Colores de fondo ultra saturados y contrastantes (magenta, amarillo brillante o azul cian) para destacar en pantallas móviles.",
-      "Elementos visuales grandes y sencillos relacionados con el título (sandías, estrellas o números flotantes)."
+      "Primer plano de Lula, Zuku o el animal protagonista con ojos estilo Pixar ultra expresivos mirando directo a cámara.",
+      "Paleta de contraste saturada (fondos amarillo cálido o azul cielo vs. personajes verde/naranja) sin texto sobrecargado.",
+      "Composición limpia con un único elemento focal dinámico (ej. patito chapoteando agua o pingüino mordiendo sandía)."
     ],
     "recommended_hashtags": [
-      "#ZukuBumKids",
       "#CancionesInfantiles",
-      "#MusicaParaNiños",
-      "#Animacion3D",
-      "#AprenderJugando"
+      "#YouTubeKids",
+      "#ZukuBumKids",
+      "#GranjaInfantil",
+      "#EstimulacionTemprana"
     ],
     "topics_to_double_down": [
-      "Canciones interactivas de movimiento y baile corporal con Zuku",
-      "Videos educativos de conteo y números con el tren 3D",
-      "Canciones de relajación y respiración guiada con el Osito Kiki"
+      "Canciones de animales de granja y agua con sonidos onomatopéyicos (vaca, pato, caballo).",
+      "Aventuras cómicas de personajes individuales (Lula la Patita y el Pingüino comelón).",
+      "Rimas repetitivas con juego motriz y ritmo alegre acelerado para primera infancia."
     ],
     "angles_to_avoid": [
-      "Videos de felicitaciones de cumpleaños genéricos con baja retención",
-      "Títulos demasiado largos y complejos que no atraigan la atención visual rápida de los padres"
+      "Títulos abstractos o lentos tipo nana ('A Dormir con las Estrellitas') sin gancho visual para retener a los pequeños.",
+      "Temas genéricos de colores o frutas que no integren a los personajes 3D como hilo conductor de la historia."
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$120 – $300 USD/mes",
-    "daily_action_summary": "Optimización de títulos con personajes principales y miniaturas 3D de alto contraste para potenciar el CTR infantil."
+    "daily_action_summary": "Priorizamos la producción de canciones de animales protagonizadas por Lula y Zuku, optimizando títulos hacia búsquedas orgánicas preescolares."
   }
 }
