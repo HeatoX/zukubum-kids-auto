@@ -1,20 +1,29 @@
 {
-  "updated_at": "2026-12-27T01:06:56",
+  "updated_at": "2026-12-28T01:02:23",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 70,
-  "delta_views": 30,
-  "video_count": 19,
+  "total_views": 110,
+  "delta_views": 40,
+  "video_count": 20,
   "top_videos": [
     {
       "id": "PXcpA27F-us",
       "title": "\"En la Granja de Mi Tío\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-26",
-      "views": 11,
+      "views": 38,
       "likes": 0,
-      "vpd": 11.0,
-      "score": 19.8
+      "vpd": 19.0,
+      "score": 34.2
+    },
+    {
+      "id": "Mg1sB-eCy6M",
+      "title": "\"¡Jupa-jupa-já!, el Pingüino con Sandía\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-25",
+      "views": 16,
+      "likes": 0,
+      "vpd": 5.3,
+      "score": 9.5
     },
     {
       "id": "2On5scDssJc",
@@ -22,17 +31,8 @@
       "published": "2026-12-23",
       "views": 22,
       "likes": 0,
-      "vpd": 5.5,
-      "score": 9.9
-    },
-    {
-      "id": "Mg1sB-eCy6M",
-      "title": "\"¡Jupa-jupa-já!, el Pingüino con Sandía\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-25",
-      "views": 9,
-      "likes": 0,
-      "vpd": 4.5,
-      "score": 8.1
+      "vpd": 4.4,
+      "score": 7.9
     },
     {
       "id": "RpWa6U32G5Y",
@@ -120,33 +120,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"[Canción Clásica o Animal Popular] + [Nombre del Personaje 3D]\" - ZukuBum Kids | Canciones Infantiles",
-      "\"[Onomatopeya / Estribillo Pegadizo] + [Aventura del Animal / Personaje]\" - Canción Infantil 3D",
-      "\"[Acción Divertida de Lula / Zuku] en [Lugar Cotidiano: Granja / Agua / Selva]\" | ZukuBum Kids"
+      "\"[Título Tradicional] + ZukuBum Kids | Canciones Infantiles\"",
+      "\"¡[Acción Divertida]! con [Personaje] | ZukuBum TV\"",
+      "\"Tren/Granja de [Tema Educativo] con [Personaje] 3D\""
     ],
     "thumbnail_guidelines": [
-      "Primer plano de Lula, Zuku o el animal protagonista con ojos estilo Pixar ultra expresivos mirando directo a cámara.",
-      "Paleta de contraste saturada (fondos amarillo cálido o azul cielo vs. personajes verde/naranja) sin texto sobrecargado.",
-      "Composición limpia con un único elemento focal dinámico (ej. patito chapoteando agua o pingüino mordiendo sandía)."
+      "Usa primeros planos ultra expresivos de Zuku, Bumba, Kiki o Lula con ojos grandes y brillantes estilo Pixar.",
+      "Coloca fondos saturados y contrastados (amarillo, azul eléctrico o verde menta) para destacar en pantallas móviles.",
+      "Añade elementos gráficos grandes y reconocibles (frutas, animales o números) con bordes blancos gruesos."
     ],
     "recommended_hashtags": [
-      "#CancionesInfantiles",
-      "#YouTubeKids",
       "#ZukuBumKids",
-      "#GranjaInfantil",
-      "#EstimulacionTemprana"
+      "#CancionesInfantiles",
+      "#AprenderJugando",
+      "#DibujosAnimados3D",
+      "#YouTubeKidsEspañol"
     ],
     "topics_to_double_down": [
-      "Canciones de animales de granja y agua con sonidos onomatopéyicos (vaca, pato, caballo).",
-      "Aventuras cómicas de personajes individuales (Lula la Patita y el Pingüino comelón).",
-      "Rimas repetitivas con juego motriz y ritmo alegre acelerado para primera infancia."
+      "Canciones clásicas de granja y animales con los personajes 3D",
+      "Aventura de números y conteo en trenes o vehículos animados",
+      "Baile y movimiento corporal interactivo para toddlers"
     ],
     "angles_to_avoid": [
-      "Títulos abstractos o lentos tipo nana ('A Dormir con las Estrellitas') sin gancho visual para retener a los pequeños.",
-      "Temas genéricos de colores o frutas que no integren a los personajes 3D como hilo conductor de la historia."
+      "Títulos demasiado abstractos o poéticos sin la marca clara o el personaje principal",
+      "Duplicar exactamente el mismo concepto de baile sin variaciones visuales fuertes en corto plazo"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$120 – $300 USD/mes",
-    "daily_action_summary": "Priorizamos la producción de canciones de animales protagonizadas por Lula y Zuku, optimizando títulos hacia búsquedas orgánicas preescolares."
+    "daily_action_summary": "Optimización masiva de títulos con formato de personajes y colores vibrantes en miniaturas."
   }
 }
