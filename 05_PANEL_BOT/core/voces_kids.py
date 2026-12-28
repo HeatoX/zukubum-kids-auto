@@ -97,7 +97,7 @@ async def _edge_tts(texto, v, out):
     clean = re.sub(r"\s+", " ", clean).strip()
     if not re.search(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]", clean):
         clean = "Hola amiguitos, vamos a cantar y jugar"
-    voices_try = [v.get("edge", "es-MX-DaliaNeural"), "es-MX-DaliaNeural", "es-CO-SalomeNeural", "es-ES-ElviraNeural", "es-US-PalomaNeural"]
+    voices_try = [v.get("edge", "es-MX-DaliaNeural"), "es-MX-DaliaNeural", "es-CO-SalomeNeural", "es-AR-ElenaNeural", "es-US-PalomaNeural"]
     last_err = None
     for vn in dict.fromkeys(voices_try):
         for rate_try in (v.get("rate", "+0%"), "+0%"):
