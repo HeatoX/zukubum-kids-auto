@@ -17,7 +17,8 @@
     "¡Jupa-jupa-já!, el Pingüino con Sandía",
     "Arcoíris de Frutas Ricas",
     "En la Granja de Mi Tío",
-    "¡Estatua! El Juego de Congelarse"
+    "¡Estatua! El Juego de Congelarse",
+    "La Orquesta Loca de la Granja"
   ],
   "history": [
     {
@@ -127,6 +128,12 @@
       "mode": "short",
       "titulo": "¡Estatua! El Juego de Congelarse",
       "youtube": "https://youtu.be/fadmY8MKfr0"
+    },
+    {
+      "date": "2026-12-28T15:52:30",
+      "mode": "short",
+      "titulo": "La Orquesta Loca de la Granja",
+      "youtube": "https://youtu.be/MqnOUjoZKRE"
     }
   ],
   "analytics_insights": {
