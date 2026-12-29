@@ -18,7 +18,8 @@
     "Arcoíris de Frutas Ricas",
     "En la Granja de Mi Tío",
     "¡Estatua! El Juego de Congelarse",
-    "La Orquesta Loca de la Granja"
+    "La Orquesta Loca de la Granja",
+    "Los Colores de Mi Mochila"
   ],
   "history": [
     {
@@ -134,79 +135,87 @@
       "mode": "short",
       "titulo": "La Orquesta Loca de la Granja",
       "youtube": "https://youtu.be/MqnOUjoZKRE"
+    },
+    {
+      "date": "2026-12-29T15:49:24",
+      "mode": "short",
+      "titulo": "Los Colores de Mi Mochila",
+      "youtube": "https://youtu.be/wu9Ead00FH4"
     }
   ],
   "analytics_insights": {
-    "updated_at": "2026-12-22T15:32:16",
-    "total_analyzed": 11,
-    "total_views": 16,
+    "updated_at": "2026-12-29T15:31:14",
+    "total_analyzed": 21,
+    "total_views": 168,
     "pillar_weights": {
-      "cumpleanos": 0.65,
-      "baile_cuerpo": 0.83,
-      "rutinas_habitos": 0.55,
+      "cumpleanos": 0.55,
+      "baile_cuerpo": 1.07,
+      "rutinas_habitos": 1.28,
       "alimentacion_colores": 0.55,
-      "educativo_dias": 0.78,
+      "educativo_dias": 0.55,
       "animales_sonidos": 2.8,
-      "numeros_contar": 1.97,
+      "numeros_contar": 0.56,
       "rutina_noche": 0.55,
       "colores_baile": 0.55
     },
     "top_videos": [
       {
-        "id": "-IXrBIsdK3o",
-        "title": "\"Pío Pío y Guau Guau: Los Animales de la Granja\" - ZukuBum Kids | ZukuBum TV",
+        "id": "PXcpA27F-us",
+        "title": "\"En la Granja de Mi Tío\" - ZukuBum Kids | ZukuBum TV",
         "pillar": "animales_sonidos",
-        "views": 3,
-        "likes": 0,
-        "views_per_day": 3.62,
-        "kids_score": 4.31,
-        "duration_s": 52
-      },
-      {
-        "id": "G2B2nvHe1K4",
-        "title": "\"El Tren Azul de los Números del 1 al 10\" - ZukuBum Kids | ZukuBum TV",
-        "pillar": "numeros_contar",
-        "views": 2,
+        "views": 63,
         "likes": 1,
-        "views_per_day": 0.66,
-        "kids_score": 2.53,
-        "duration_s": 148
+        "views_per_day": 21.1,
+        "kids_score": 26.53,
+        "duration_s": 49
       },
       {
-        "id": "aVkdMk8UL_0",
-        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
-        "pillar": "baile_cuerpo",
-        "views": 2,
+        "id": "fadmY8MKfr0",
+        "title": "\"¡Estatua! El Juego de Congelarse\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "animales_sonidos",
+        "views": 6,
         "likes": 1,
-        "views_per_day": 0.51,
-        "kids_score": 2.07,
-        "duration_s": 140
+        "views_per_day": 3.01,
+        "kids_score": 9.01,
+        "duration_s": 30
       },
       {
-        "id": "7nshraVVd_0",
-        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+        "id": "Mg1sB-eCy6M",
+        "title": "\"¡Jupa-jupa-já!, el Pingüino con Sandía\" - ZukuBum Kids | ZukuBum TV",
         "pillar": "baile_cuerpo",
-        "views": 1,
+        "views": 19,
         "likes": 0,
-        "views_per_day": 0.5,
-        "kids_score": 0.85,
-        "duration_s": 52
+        "views_per_day": 4.77,
+        "kids_score": 6.27,
+        "duration_s": 53
       },
       {
-        "id": "gHQnrst7nG4",
-        "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+        "id": "2On5scDssJc",
+        "title": "\"El Patito Lula Va al Agua\" - ZukuBum Kids | ZukuBum TV",
         "pillar": "baile_cuerpo",
-        "views": 2,
+        "views": 23,
         "likes": 0,
-        "views_per_day": 0.29,
-        "kids_score": 0.84,
-        "duration_s": 132
+        "views_per_day": 3.84,
+        "kids_score": 5.43,
+        "duration_s": 39
+      },
+      {
+        "id": "65skWPZLl1U",
+        "title": "\"A Lavarse los Dientes: Chiqui Chiqui Cha\" - ZukuBum Kids | ZukuBum TV",
+        "pillar": "rutinas_habitos",
+        "views": 14,
+        "likes": 0,
+        "views_per_day": 2.0,
+        "kids_score": 3.36,
+        "duration_s": 37
       }
     ],
     "compilation_candidates": [
       "\"El Tren Azul de los Números del 1 al 10\" - ZukuBum Kids | ZukuBum TV",
       "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
-      "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV"
+      "\"Estrellita de Algodón\" - ZukuBum Kids | ZukuBum TV",
+      "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "\"Arcoíris de Frutas Ricas\" - ZukuBum Kids | ZukuBum TV"
     ]
   },
   "published_youtube_titles": [
