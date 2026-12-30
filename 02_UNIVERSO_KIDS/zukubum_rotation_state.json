@@ -19,7 +19,8 @@
     "En la Granja de Mi Tío",
     "¡Estatua! El Juego de Congelarse",
     "La Orquesta Loca de la Granja",
-    "Los Colores de Mi Mochila"
+    "Los Colores de Mi Mochila",
+    "¡Zaca-zaca!, el Mapache Maraquero"
   ],
   "history": [
     {
@@ -141,6 +142,12 @@
       "mode": "short",
       "titulo": "Los Colores de Mi Mochila",
       "youtube": "https://youtu.be/wu9Ead00FH4"
+    },
+    {
+      "date": "2026-12-30T14:43:22",
+      "mode": "cancion",
+      "titulo": "¡Zaca-zaca!, el Mapache Maraquero",
+      "youtube": "https://youtu.be/W2eDf7xY_6E"
     }
   ],
   "analytics_insights": {
