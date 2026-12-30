@@ -20,7 +20,8 @@
     "¡Estatua! El Juego de Congelarse",
     "La Orquesta Loca de la Granja",
     "Los Colores de Mi Mochila",
-    "¡Zaca-zaca!, el Mapache Maraquero"
+    "¡Zaca-zaca!, el Mapache Maraquero",
+    "Uno, Dos y Tres, ¡Brinca Otra Vez!"
   ],
   "history": [
     {
@@ -148,6 +149,12 @@
       "mode": "cancion",
       "titulo": "¡Zaca-zaca!, el Mapache Maraquero",
       "youtube": "https://youtu.be/W2eDf7xY_6E"
+    },
+    {
+      "date": "2026-12-30T15:49:37",
+      "mode": "short",
+      "titulo": "Uno, Dos y Tres, ¡Brinca Otra Vez!",
+      "youtube": "https://youtu.be/sBJp4J0UJV4"
     }
   ],
   "analytics_insights": {
