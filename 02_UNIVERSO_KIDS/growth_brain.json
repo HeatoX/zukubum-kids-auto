@@ -1,38 +1,47 @@
 {
-  "updated_at": "2026-12-29T01:03:11",
+  "updated_at": "2026-12-30T01:02:23",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 146,
-  "delta_views": 36,
-  "video_count": 21,
+  "total_views": 168,
+  "delta_views": 22,
+  "video_count": 22,
   "top_videos": [
     {
       "id": "PXcpA27F-us",
       "title": "\"En la Granja de Mi Tío\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-26",
-      "views": 56,
+      "views": 78,
       "likes": 1,
-      "vpd": 18.7,
-      "score": 37.7
-    },
-    {
-      "id": "Mg1sB-eCy6M",
-      "title": "\"¡Jupa-jupa-já!, el Pingüino con Sandía\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-25",
-      "views": 18,
-      "likes": 0,
-      "vpd": 4.5,
-      "score": 8.1
+      "vpd": 19.5,
+      "score": 39.1
     },
     {
       "id": "fadmY8MKfr0",
       "title": "\"¡Estatua! El Juego de Congelarse\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-27",
-      "views": 4,
+      "views": 8,
       "likes": 1,
-      "vpd": 2.0,
-      "score": 7.6
+      "vpd": 2.7,
+      "score": 8.9
+    },
+    {
+      "id": "Mg1sB-eCy6M",
+      "title": "\"¡Jupa-jupa-já!, el Pingüino con Sandía\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-25",
+      "views": 23,
+      "likes": 0,
+      "vpd": 4.6,
+      "score": 8.3
+    },
+    {
+      "id": "wu9Ead00FH4",
+      "title": "\"Los Colores de Mi Mochila\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-29",
+      "views": 4,
+      "likes": 0,
+      "vpd": 4.0,
+      "score": 7.2
     },
     {
       "id": "2On5scDssJc",
@@ -40,17 +49,8 @@
       "published": "2026-12-23",
       "views": 23,
       "likes": 0,
-      "vpd": 3.8,
-      "score": 6.8
-    },
-    {
-      "id": "RpWa6U32G5Y",
-      "title": "\"Estrellita de Algodón\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-23",
-      "views": 1,
-      "likes": 1,
-      "vpd": 0.2,
-      "score": 4.4
+      "vpd": 3.3,
+      "score": 5.9
     }
   ],
   "weak_videos": [
@@ -58,15 +58,6 @@
       "id": "j822MkxA1xw",
       "title": "\"La Canción de las Frutas de Colores\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-17",
-      "views": 0,
-      "likes": 0,
-      "vpd": 0.0,
-      "score": 0.0
-    },
-    {
-      "id": "MqnOUjoZKRE",
-      "title": "\"La Orquesta Loca de la Granja\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-28",
       "views": 0,
       "likes": 0,
       "vpd": 0.0,
@@ -98,6 +89,15 @@
       "likes": 0,
       "vpd": 0.1,
       "score": 0.2
+    },
+    {
+      "id": "raAb_63mIsk",
+      "title": "\"El Twist de los Colores del Arcoíris\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-16",
+      "views": 1,
+      "likes": 0,
+      "vpd": 0.1,
+      "score": 0.2
     }
   ],
   "top_tags": [
@@ -120,33 +120,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"{Nombre del Personaje} + {Acción Interactiva} + Canción Infantil 3D | ZukuBum Kids\"",
-      "\"Canciones para Aprender {Tema} con {Personaje} | ZukuBum TV\"",
-      "\"¡Baila y Juega! {Título de la Canción} + {Palabra Gancho} | ZukuBum Kids\""
+      "\"[Título de Acción/Animal]\" - ZukuBum Kids | Canciones Infantiles",
+      "¡[Acción Interactiva]! con Zuku, Bumba, Kiki y Lula",
+      "Aprende los [Concepto Educativo] cantando y bailando 3D"
     ],
     "thumbnail_guidelines": [
-      "Primer plano de Zuku, Bumba, Kiki o Lula con expresiones faciales exageradas y ojos muy grandes de estilo Pixar.",
-      "Uso de fondos con colores primarios ultra saturados y contraste elevado (amarillo brillante, azul cian y magenta).",
-      "Incorporación de elementos gráficos 3D grandes que indiquen interactividad (estrellas brillantes, notas musicales flotantes o un botón de play)."
+      "Usa personajes 3D estilo Pixar con expresiones faciales muy exageradas y felices mirando directamente a cámara.",
+      "Fondo con colores primarios muy saturados y elementos educativos grandes (animales, frutas, números).",
+      "Añade un texto grande y corto con tipografía gruesa y redondeada junto a un elemento brillante de intriga."
     ],
     "recommended_hashtags": [
       "#zukubumkids",
       "#cancionesinfantiles",
       "#aprenderjugando",
-      "#dibujosanimados3d",
-      "#baileparaninos"
+      "#youtubekidsespañol",
+      "#dibujosanimados3d"
     ],
     "topics_to_double_down": [
-      "Canciones de animales y sonidos de la granja con interacción directa (ej. estilo 'En la Granja de Mi Tío').",
-      "Juegos de movimiento y estimulación psicomotriz (ej. 'Estatua' o bailes corporales).",
-      "Videos temáticos con personajes fijos (Zuku, Bumba, Kiki y Lula) para crear familiaridad y lealtad en la audiencia infantil."
+      "Canciones de animales clásicas con granjas y sonidos divertidos",
+      "Juegos de imitación física y movimiento (estatuas, baile del cuerpo)",
+      "Videos interactivos de colores y frutas para la primera infancia"
     ],
     "angles_to_avoid": [
-      "Contenido genérico de felicitaciones de cumpleaños sin gancho visual ni musical fuerte.",
-      "Duplicación de títulos idénticos para el mismo concepto de video que diluye las pocas visualizaciones iniciales."
+      "Contenido genérico o felicitaciones de cumpleaños sin gancho musical fuerte",
+      "Duplicar videos idénticos con el mismo título en fechas muy cercanas"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$120 – $300 USD/mes",
-    "daily_action_summary": "Optimización masiva de títulos con nombres de personajes y formato interactivo COPPA en todos los Shorts."
+    "daily_action_summary": "Optimiza títulos con nombres de animales y personajes principales para enganchar rápido al algoritmo de YouTube Kids."
   }
 }
