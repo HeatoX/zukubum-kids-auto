@@ -1,29 +1,29 @@
 {
-  "updated_at": "2026-12-30T01:02:23",
+  "updated_at": "2026-12-31T01:02:43",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 168,
-  "delta_views": 22,
-  "video_count": 22,
+  "total_views": 200,
+  "delta_views": 32,
+  "video_count": 24,
   "top_videos": [
     {
       "id": "PXcpA27F-us",
       "title": "\"En la Granja de Mi Tío\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-26",
-      "views": 78,
+      "views": 87,
       "likes": 1,
-      "vpd": 19.5,
-      "score": 39.1
+      "vpd": 17.4,
+      "score": 35.3
     },
     {
       "id": "fadmY8MKfr0",
       "title": "\"¡Estatua! El Juego de Congelarse\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-27",
-      "views": 8,
+      "views": 9,
       "likes": 1,
-      "vpd": 2.7,
-      "score": 8.9
+      "vpd": 2.2,
+      "score": 8.0
     },
     {
       "id": "Mg1sB-eCy6M",
@@ -31,17 +31,17 @@
       "published": "2026-12-25",
       "views": 23,
       "likes": 0,
-      "vpd": 4.6,
-      "score": 8.3
+      "vpd": 3.8,
+      "score": 6.8
     },
     {
       "id": "wu9Ead00FH4",
       "title": "\"Los Colores de Mi Mochila\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-29",
-      "views": 4,
+      "views": 6,
       "likes": 0,
-      "vpd": 4.0,
-      "score": 7.2
+      "vpd": 3.0,
+      "score": 5.4
     },
     {
       "id": "2On5scDssJc",
@@ -49,8 +49,8 @@
       "published": "2026-12-23",
       "views": 23,
       "likes": 0,
-      "vpd": 3.3,
-      "score": 5.9
+      "vpd": 2.9,
+      "score": 5.2
     }
   ],
   "weak_videos": [
@@ -58,6 +58,24 @@
       "id": "j822MkxA1xw",
       "title": "\"La Canción de las Frutas de Colores\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-17",
+      "views": 0,
+      "likes": 0,
+      "vpd": 0.0,
+      "score": 0.0
+    },
+    {
+      "id": "W2eDf7xY_6E",
+      "title": "\"¡Zaca-zaca!, el Mapache Maraquero\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-30",
+      "views": 0,
+      "likes": 0,
+      "vpd": 0.0,
+      "score": 0.0
+    },
+    {
+      "id": "sBJp4J0UJV4",
+      "title": "\"Uno, Dos y Tres, ¡Brinca Otra Vez!\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-30",
       "views": 0,
       "likes": 0,
       "vpd": 0.0,
@@ -76,24 +94,6 @@
       "id": "Po83xNKgoCc",
       "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-15",
-      "views": 1,
-      "likes": 0,
-      "vpd": 0.1,
-      "score": 0.2
-    },
-    {
-      "id": "gHQnrst7nG4",
-      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-15",
-      "views": 2,
-      "likes": 0,
-      "vpd": 0.1,
-      "score": 0.2
-    },
-    {
-      "id": "raAb_63mIsk",
-      "title": "\"El Twist de los Colores del Arcoíris\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-16",
       "views": 1,
       "likes": 0,
       "vpd": 0.1,
@@ -119,34 +119,7 @@
     "subs_gained_28d": null
   },
   "ai_recommendations": {
-    "winning_title_formulas": [
-      "\"[Título de Acción/Animal]\" - ZukuBum Kids | Canciones Infantiles",
-      "¡[Acción Interactiva]! con Zuku, Bumba, Kiki y Lula",
-      "Aprende los [Concepto Educativo] cantando y bailando 3D"
-    ],
-    "thumbnail_guidelines": [
-      "Usa personajes 3D estilo Pixar con expresiones faciales muy exageradas y felices mirando directamente a cámara.",
-      "Fondo con colores primarios muy saturados y elementos educativos grandes (animales, frutas, números).",
-      "Añade un texto grande y corto con tipografía gruesa y redondeada junto a un elemento brillante de intriga."
-    ],
-    "recommended_hashtags": [
-      "#zukubumkids",
-      "#cancionesinfantiles",
-      "#aprenderjugando",
-      "#youtubekidsespañol",
-      "#dibujosanimados3d"
-    ],
-    "topics_to_double_down": [
-      "Canciones de animales clásicas con granjas y sonidos divertidos",
-      "Juegos de imitación física y movimiento (estatuas, baile del cuerpo)",
-      "Videos interactivos de colores y frutas para la primera infancia"
-    ],
-    "angles_to_avoid": [
-      "Contenido genérico o felicitaciones de cumpleaños sin gancho musical fuerte",
-      "Duplicar videos idénticos con el mismo título en fechas muy cercanas"
-    ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
-    "estimated_monthly_usd": "$120 – $300 USD/mes",
-    "daily_action_summary": "Optimiza títulos con nombres de animales y personajes principales para enganchar rápido al algoritmo de YouTube Kids."
+    "estimated_monthly_usd": "$120 – $300 USD/mes"
   }
 }
