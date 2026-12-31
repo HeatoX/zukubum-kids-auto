@@ -21,7 +21,8 @@
     "La Orquesta Loca de la Granja",
     "Los Colores de Mi Mochila",
     "¡Zaca-zaca!, el Mapache Maraquero",
-    "Uno, Dos y Tres, ¡Brinca Otra Vez!"
+    "Uno, Dos y Tres, ¡Brinca Otra Vez!",
+    "Por Favor y Muchas Gracias"
   ],
   "history": [
     {
@@ -155,6 +156,12 @@
       "mode": "short",
       "titulo": "Uno, Dos y Tres, ¡Brinca Otra Vez!",
       "youtube": "https://youtu.be/sBJp4J0UJV4"
+    },
+    {
+      "date": "2026-12-31T15:52:47",
+      "mode": "short",
+      "titulo": "Por Favor y Muchas Gracias",
+      "youtube": "https://youtu.be/dbr1rpj4qGw"
     }
   ],
   "analytics_insights": {
