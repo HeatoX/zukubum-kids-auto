@@ -115,7 +115,7 @@ def _pick_next_topic(state: Dict[str, Any]) -> Dict[str, Any]:
         if api_key:
             from google import genai
             from google.genai import types
-            cli = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
+            cli = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta", timeout=45_000))
             avoid = ", ".join(existing[-25:])
             resp = cli.models.generate_content(
                 model="gemini-flash-latest",

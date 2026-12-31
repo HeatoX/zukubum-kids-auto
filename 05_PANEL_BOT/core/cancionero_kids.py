@@ -3466,7 +3466,7 @@ def _llamar_gemini_compositor(prompt_txt, temperature=0.88):
 
             try:
 
-                client = genai.Client(api_key=k, http_options={"api_version": "v1beta"})
+                client = genai.Client(api_key=k, http_options={"api_version": "v1beta", "timeout": 45_000})
 
                 resp = client.models.generate_content(
 

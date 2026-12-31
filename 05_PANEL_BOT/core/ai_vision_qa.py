@@ -103,7 +103,7 @@ Return ONLY valid JSON:
     for mod in GEMINI_VISION_MODELS:
         for k in keys[:6]:
             try:
-                client = genai.Client(api_key=k, http_options={"api_version": "v1beta"})
+                client = genai.Client(api_key=k, http_options={"api_version": "v1beta", "timeout": 45_000})
                 resp = client.models.generate_content(
                     model=mod,
                     contents=[
