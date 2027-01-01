@@ -22,7 +22,8 @@
     "Los Colores de Mi Mochila",
     "¡Zaca-zaca!, el Mapache Maraquero",
     "Uno, Dos y Tres, ¡Brinca Otra Vez!",
-    "Por Favor y Muchas Gracias"
+    "Por Favor y Muchas Gracias",
+    "Las Vocales Salen a Bailar"
   ],
   "history": [
     {
@@ -162,6 +163,12 @@
       "mode": "short",
       "titulo": "Por Favor y Muchas Gracias",
       "youtube": "https://youtu.be/dbr1rpj4qGw"
+    },
+    {
+      "date": "2027-01-01T15:42:31",
+      "mode": "short",
+      "titulo": "Las Vocales Salen a Bailar",
+      "youtube": "https://youtu.be/zTAlztHcYz0"
     }
   ],
   "analytics_insights": {
