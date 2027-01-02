@@ -23,7 +23,8 @@
     "¡Zaca-zaca!, el Mapache Maraquero",
     "Uno, Dos y Tres, ¡Brinca Otra Vez!",
     "Por Favor y Muchas Gracias",
-    "Las Vocales Salen a Bailar"
+    "Las Vocales Salen a Bailar",
+    "El Trencito Chu-Chú de Compartir"
   ],
   "history": [
     {
@@ -169,6 +170,12 @@
       "mode": "short",
       "titulo": "Las Vocales Salen a Bailar",
       "youtube": "https://youtu.be/zTAlztHcYz0"
+    },
+    {
+      "date": "2027-01-02T14:46:00",
+      "mode": "cancion",
+      "titulo": "El Trencito Chu-Chú de Compartir",
+      "youtube": "https://youtu.be/Jqn-Vj1gA8A"
     }
   ],
   "analytics_insights": {
