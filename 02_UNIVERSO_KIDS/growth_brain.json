@@ -1,20 +1,20 @@
 {
-  "updated_at": "2027-01-01T01:02:23",
+  "updated_at": "2027-01-02T01:02:21",
   "channel": "ZukuBum Kids",
   "subscribers": 0,
   "delta_subs": 0,
-  "total_views": 215,
-  "delta_views": 15,
-  "video_count": 25,
+  "total_views": 225,
+  "delta_views": 10,
+  "video_count": 26,
   "top_videos": [
     {
       "id": "PXcpA27F-us",
       "title": "\"En la Granja de Mi Tío\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-26",
-      "views": 90,
+      "views": 95,
       "likes": 1,
-      "vpd": 15.0,
-      "score": 31.0
+      "vpd": 13.6,
+      "score": 28.5
     },
     {
       "id": "fadmY8MKfr0",
@@ -22,8 +22,8 @@
       "published": "2026-12-27",
       "views": 12,
       "likes": 1,
-      "vpd": 2.4,
-      "score": 8.3
+      "vpd": 2.0,
+      "score": 7.6
     },
     {
       "id": "Mg1sB-eCy6M",
@@ -31,17 +31,8 @@
       "published": "2026-12-25",
       "views": 23,
       "likes": 0,
-      "vpd": 3.3,
-      "score": 5.9
-    },
-    {
-      "id": "2On5scDssJc",
-      "title": "\"El Patito Lula Va al Agua\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-23",
-      "views": 24,
-      "likes": 0,
-      "vpd": 2.7,
-      "score": 4.9
+      "vpd": 2.9,
+      "score": 5.2
     },
     {
       "id": "aVkdMk8UL_0",
@@ -51,6 +42,15 @@
       "likes": 1,
       "vpd": 0.3,
       "score": 4.5
+    },
+    {
+      "id": "2On5scDssJc",
+      "title": "\"El Patito Lula Va al Agua\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-23",
+      "views": 24,
+      "likes": 0,
+      "vpd": 2.4,
+      "score": 4.3
     }
   ],
   "weak_videos": [
@@ -73,15 +73,6 @@
       "score": 0.0
     },
     {
-      "id": "dbr1rpj4qGw",
-      "title": "\"Por Favor y Muchas Gracias\" - ZukuBum Kids | ZukuBum TV",
-      "published": "2026-12-31",
-      "views": 0,
-      "likes": 0,
-      "vpd": 0.0,
-      "score": 0.0
-    },
-    {
       "id": "tWHa-HGBNA8",
       "title": "ZukuBum te felicita por tu Cumpleaños",
       "published": "2026-12-15",
@@ -95,6 +86,15 @@
       "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
       "published": "2026-12-15",
       "views": 1,
+      "likes": 0,
+      "vpd": 0.1,
+      "score": 0.2
+    },
+    {
+      "id": "gHQnrst7nG4",
+      "title": "\"El Baile del Cuerpo: Manos Arriba y a Saltar\" - ZukuBum Kids | ZukuBum TV",
+      "published": "2026-12-15",
+      "views": 2,
       "likes": 0,
       "vpd": 0.1,
       "score": 0.2
@@ -120,33 +120,33 @@
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "\"{Personaje} y sus Amigos + {Canción Educativa} | ZukuBum Kids\"",
-      "\"¡A Bailar! {Baile Interactivo} para Niños | ZukuBum TV\"",
-      "\"Canciones Infantiles: {Tema Divertido} | ZukuBum Kids 3D\""
+      "\"[Título de Acción/Baile] + ¡A Bailar y Aprender! | ZukuBum Kids\"",
+      "\"[Animal/Personaje] y Sus Amigos + Canciones Infantiles 3D | ZukuBum TV\"",
+      "\"Aprende [Concepto Educativo] Jugando + 3D Animación | ZukuBum Kids\""
     ],
     "thumbnail_guidelines": [
-      "Primeros planos hiper-expresivos de Zuku, Bumba, Kiki o Lula con ojos grandes y brillantes al estilo Pixar.",
-      "Colores de fondo ultra saturados y contrastantes (magenta, amarillo vibrante, verde brillante) para destacar en pantallas móviles.",
-      "Elementos gráficos grandes y claros que indiquen acción (notas musicales, frutas coloridas, juguetes) sin texto excesivo."
+      "Primeros planos expressivos de Zuku, Bumba, Kiki o Lula con ojos grandes estilo Pixar y colores vibrantes de alto contraste.",
+      "Elementos flotantes brillantes (estrellas, notas musicales, frutas coloridas) que atraigan la atención inmediata de niños menores de 5 años.",
+      "Uso de texto grande, ultra legible y de colores primarios con borde grueso que describa la acción principal del video."
     ],
     "recommended_hashtags": [
-      "#zukubumkids",
-      "#cancionesinfantiles",
-      "#youtubekids",
-      "#aprenderjugando",
-      "#dibujosanimados3d"
+      "#youtube kids español",
+      "#zukubum kids",
+      "#canciones infantiles",
+      "#aprender jugando",
+      "#dibujos animados 3d"
     ],
     "topics_to_double_down": [
-      "Canciones clásicas de granja y animales con arreglos modernos 3D",
-      "Juegos interactivos de movimiento y congelación ('¡Estatua!')",
-      "Hábitos positivos y modales diarios con personajes entrañables"
+      "Canciones de animales interactivos con sonidos y bailes repetitivos",
+      "Videos de movimiento y psicomotricidad infantil (juegos de congelarse y bailar)",
+      "Contenido educativo temprano sobre colores, frutas y rutinas diarias"
     ],
     "angles_to_avoid": [
-      "Videos de felicitación de cumpleaños genéricos con baja interacción",
-      "Duplicación exacta de títulos sin variaciones dinámicas para Shorts y Long-form"
+      "Videos de felicitaciones de cumpleaños personalizados de bajo alcance orgánico inicial",
+      "Duplicación excesiva de un mismo título sin variación clara de contenido o valor visual"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$120 – $300 USD/mes",
-    "daily_action_summary": "Optimización de títulos con nombres de personajes y formato dinámico COPPA-friendly aplicada hoy."
+    "daily_action_summary": "Optimización de títulos con llamadas a la acción visuales y enfoque en canciones de animales y movimiento."
   }
 }
