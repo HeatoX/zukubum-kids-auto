@@ -24,7 +24,8 @@
     "Uno, Dos y Tres, ¡Brinca Otra Vez!",
     "Por Favor y Muchas Gracias",
     "Las Vocales Salen a Bailar",
-    "El Trencito Chu-Chú de Compartir"
+    "El Trencito Chu-Chú de Compartir",
+    "¡Paka-pum! El Mono con Trompeta"
   ],
   "history": [
     {
@@ -176,6 +177,12 @@
       "mode": "cancion",
       "titulo": "El Trencito Chu-Chú de Compartir",
       "youtube": "https://youtu.be/Jqn-Vj1gA8A"
+    },
+    {
+      "date": "2027-01-02T15:48:17",
+      "mode": "short",
+      "titulo": "¡Paka-pum! El Mono con Trompeta",
+      "youtube": "https://youtu.be/qwX1M2657uc"
     }
   ],
   "analytics_insights": {
